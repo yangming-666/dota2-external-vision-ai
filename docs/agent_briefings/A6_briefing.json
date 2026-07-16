@@ -1,0 +1,576 @@
+{
+  "format": "agent_briefing_v1",
+  "agent": {
+    "id": "A6",
+    "name": "Evaluation/QA",
+    "status": "in_progress",
+    "scope": "Offline observation, policy, detection, OCR, overlay, and quality-gate evaluation."
+  },
+  "owned_paths": [
+    "tools/evaluate_observations.py",
+    "tools/evaluation_tables.py",
+    "tools/replay_policy.py",
+    "tools/evaluate_detection_predictions.py",
+    "tools/export_detection_overlays.py",
+    "tools/summarize_quality_gates.py",
+    "tests/"
+  ],
+  "not_responsible_for": [
+    "production strategy",
+    "real input"
+  ],
+  "deliverables": [
+    "observation summary",
+    "Polars/DuckDB evaluation table helper",
+    "policy replay summary",
+    "detection metrics",
+    "overlay images",
+    "supervision overlay backend",
+    "quality_gates_v1"
+  ],
+  "acceptance_commands": [
+    "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py"
+  ],
+  "package_safety_boundary": [
+    "offline_reports_only",
+    "no_real_input"
+  ],
+  "global_safety_boundary": [
+    "no_process_memory_read",
+    "no_packet_or_realtime_game_data",
+    "no_dll_injection",
+    "no_hooks",
+    "no_anti_cheat_bypass",
+    "no_network_match_automation",
+    "dry_run_by_default"
+  ],
+  "open_source_subsystems": [
+    {
+      "id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "status": "json_baseline",
+      "primary_tools": [
+        "pytest",
+        "Polars",
+        "DuckDB",
+        "future Rerun",
+        "future MLflow"
+      ],
+      "fallback_tools": [
+        "plain JSON summaries for early prototype"
+      ],
+      "integration_boundary": "tools produce JSON summaries, overlays, and quality_gates_v1 without running live game input.",
+      "project_code_responsibility": "Metric definitions, fixed sample regression, and QA gate aggregation.",
+      "do_not_build": [
+        "custom dataframe engine",
+        "custom experiment tracker"
+      ],
+      "references": [
+        "OPEN_SOURCE_STACK_zh_CN.md#9-离线评估和实验追踪"
+      ]
+    }
+  ],
+  "dependency_capabilities": [
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "phase": "candidate",
+      "install_after_project_inputs": false,
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "state": "blocked_by_project_inputs",
+      "recommended": [
+        {
+          "tool": "pytest",
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "version": "9.1.1"
+        },
+        {
+          "tool": "Polars",
+          "kind": "python_module",
+          "module": "polars",
+          "available": true,
+          "version": "1.42.1"
+        },
+        {
+          "tool": "DuckDB",
+          "kind": "python_module",
+          "module": "duckdb",
+          "available": true,
+          "version": "1.5.4"
+        }
+      ],
+      "fallback": [
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "kind": "internal_or_stdlib",
+          "available": true
+        },
+        {
+          "tool": "future Rerun",
+          "kind": "python_module",
+          "module": "rerun",
+          "available": false
+        },
+        {
+          "tool": "future MLflow",
+          "kind": "python_module",
+          "module": "mlflow",
+          "available": false
+        }
+      ],
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "missing_python_modules": [
+        "mlflow",
+        "rerun"
+      ],
+      "unmapped_tools": []
+    }
+  ],
+  "dependency_state_counts": {
+    "blocked_by_project_inputs": 1
+  },
+  "dependency_install_actions": [
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "state": "blocked_by_project_inputs",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "recommended_missing_python_modules": [],
+      "missing_python_modules": [
+        "mlflow",
+        "rerun"
+      ],
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "action": "satisfy_project_inputs",
+      "command": null,
+      "reason": "Project inputs or quality gates must be completed before dependency adoption."
+    }
+  ],
+  "dependency_install_action_counts": {
+    "satisfy_project_inputs": 1
+  },
+  "tool_selection_scorecards": [
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "risk_level": "medium",
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "selected_tool": "Polars",
+      "selected_score": 83,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "Polars",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "polars",
+          "available": true,
+          "role": "first_large_eval_dataframe",
+          "why": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+          "verification": [
+            "observation corpus scan speed",
+            "metric aggregation ergonomics",
+            "CSV/Parquet export path"
+          ],
+          "scores": {
+            "technical_fit": 84,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 83,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "DuckDB",
+          "source": "recommended",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "duckdb",
+          "available": true,
+          "role": "queryable_eval_store",
+          "why": "Good local SQL engine for larger observation corpora, best paired after Polars or when ad-hoc queries dominate.",
+          "verification": [
+            "SQL metric queries",
+            "joining observations/predictions",
+            "portable local files"
+          ],
+          "scores": {
+            "technical_fit": 78,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 81,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pytest",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "role": "test_quality_gate",
+          "why": "Established local quality gate for agent acceptance and regression checks; not a runtime AI component.",
+          "verification": [
+            "acceptance command coverage",
+            "fast local failure signal",
+            "fixture clarity"
+          ],
+          "scores": {
+            "technical_fit": 70,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 78,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "early_metrics_artifact_format",
+          "why": "Good first artifact format for small local evaluation outputs before Polars/DuckDB volume justifies richer querying.",
+          "verification": [
+            "schema version fields",
+            "human-readable summaries",
+            "conversion path to tabular reports"
+          ],
+          "scores": {
+            "technical_fit": 56,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 64,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "future Rerun",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "rerun",
+          "available": false,
+          "role": "visual_debug_timeline",
+          "why": "Useful for visual debugging after predictions and OCR samples exist; not required for the first metrics loop.",
+          "verification": [
+            "timeline debugging value",
+            "image/box overlay workflow",
+            "storage footprint"
+          ],
+          "scores": {
+            "technical_fit": 66,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 58,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "future MLflow",
+          "source": "fallback",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "mlflow",
+          "available": false,
+          "role": "experiment_tracking_later",
+          "why": "Useful after repeated model experiments exist, but too heavy before the dataset/evaluation loop has volume.",
+          "verification": [
+            "run metadata schema",
+            "artifact storage path",
+            "model comparison reports"
+          ],
+          "scores": {
+            "technical_fit": 52,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 53,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    }
+  ],
+  "tool_selection_decisions": [
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "selected_tool": "Polars",
+      "selected_role": "first_large_eval_dataframe",
+      "selected_score": 83,
+      "runner_up_score": 81,
+      "score_margin": 2,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "non-trivial observations.jsonl corpus"
+        ]
+      },
+      "verification": [
+        "observation corpus scan speed",
+        "metric aggregation ergonomics",
+        "CSV/Parquet export path"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "DuckDB",
+          "score": 81,
+          "role": "queryable_eval_store",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pytest",
+          "score": 78,
+          "role": "test_quality_gate",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "score": 64,
+          "role": "early_metrics_artifact_format",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits",
+        "risk review finds adapter complexity too high"
+      ]
+    }
+  ],
+  "agent_execution_units": [
+    {
+      "wave": 2,
+      "priority": 2,
+      "input_id": "observations",
+      "title": "Read-only observation corpus",
+      "owner": "A2",
+      "affected_agents": [
+        "A2",
+        "A6"
+      ],
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [
+        "recording_readiness"
+      ],
+      "first_command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1",
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ]
+    },
+    {
+      "wave": 4,
+      "priority": 3,
+      "input_id": "detection_manifest",
+      "title": "Detection manifest",
+      "owner": "A2",
+      "affected_agents": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "live_required": false,
+      "manual_required": true,
+      "depends_on": [
+        "cvat_frames"
+      ],
+      "first_command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json",
+      "missing_inputs": [
+        "dataset/detection_manifest.json"
+      ]
+    },
+    {
+      "wave": 5,
+      "priority": 5,
+      "input_id": "detection_predictions",
+      "title": "Detection prediction stream",
+      "owner": "A3",
+      "affected_agents": [
+        "A3",
+        "A6"
+      ],
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "detection_manifest"
+      ],
+      "first_command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine",
+      "missing_inputs": [
+        "dataset/detection_predictions.json"
+      ]
+    },
+    {
+      "wave": 6,
+      "priority": 6,
+      "input_id": "quality_gates",
+      "title": "Offline quality gate inputs",
+      "owner": "A6",
+      "affected_agents": [
+        "A3",
+        "A6"
+      ],
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "observations",
+        "detection_manifest",
+        "detection_predictions",
+        "ocr_samples"
+      ],
+      "first_command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json",
+      "missing_inputs": [
+        "dataset/detection_eval.json",
+        "dataset/validation_summary.json",
+        "observations/summary.json",
+        "observations/policy_replay.json"
+      ]
+    }
+  ],
+  "pipeline_steps": [
+    {
+      "id": "evaluate_observations",
+      "owner": "A6",
+      "description": "Evaluate HUD stability and action safety from observations.",
+      "status": "blocked",
+      "inputs": [
+        "observations/observations.jsonl"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ],
+      "outputs": [
+        "observations/summary.json"
+      ],
+      "command": "python tools/evaluate_observations.py --input observations/observations.jsonl --out observations/summary.json"
+    },
+    {
+      "id": "replay_policy",
+      "owner": "A6",
+      "description": "Replay current policy against recorded observations.",
+      "status": "blocked",
+      "inputs": [
+        "observations/observations.jsonl",
+        "config.local.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ],
+      "outputs": [
+        "observations/policy_replay.json"
+      ],
+      "command": "python tools/replay_policy.py --input observations/observations.jsonl --config config.local.json --out observations/policy_replay.json"
+    },
+    {
+      "id": "evaluate_detection_predictions",
+      "owner": "A6",
+      "description": "Evaluate detection predictions against annotations.",
+      "status": "blocked",
+      "inputs": [
+        "dataset/detection_manifest.json",
+        "dataset/detection_predictions.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "dataset/detection_manifest.json",
+        "dataset/detection_predictions.json"
+      ],
+      "outputs": [
+        "dataset/detection_eval.json"
+      ],
+      "command": "python tools/evaluate_detection_predictions.py --manifest dataset/detection_manifest.json --predictions dataset/detection_predictions.json --out dataset/detection_eval.json"
+    },
+    {
+      "id": "export_detection_overlays",
+      "owner": "A6",
+      "description": "Render GT/prediction overlay images for manual review.",
+      "status": "blocked",
+      "inputs": [
+        "dataset/detection_manifest.json",
+        "dataset/detection_predictions.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "dataset/detection_manifest.json",
+        "dataset/detection_predictions.json"
+      ],
+      "outputs": [
+        "dataset/detection_overlays/manifest.json"
+      ],
+      "command": "python tools/export_detection_overlays.py --manifest dataset/detection_manifest.json --predictions dataset/detection_predictions.json --out dataset/detection_overlays"
+    },
+    {
+      "id": "summarize_quality_gates",
+      "owner": "A6",
+      "description": "Summarize offline quality gates from generated reports.",
+      "status": "blocked",
+      "inputs": [
+        "dataset/validation_summary.json",
+        "observations/summary.json",
+        "observations/policy_replay.json",
+        "dataset/detection_eval.json",
+        "dataset/ocr_eval.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "dataset/validation_summary.json",
+        "observations/summary.json",
+        "observations/policy_replay.json",
+        "dataset/detection_eval.json"
+      ],
+      "outputs": [
+        "quality_gates.json"
+      ],
+      "command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json"
+    }
+  ],
+  "handoff_rules": [
+    "Work only inside owned paths unless the main agent expands scope.",
+    "Prefer listed open-source tools and thin adapters over new frameworks.",
+    "Preserve dry-run defaults and confidence gates.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run this agent's acceptance command before handoff."
+  ]
+}

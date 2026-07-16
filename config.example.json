@@ -1,0 +1,44 @@
+{
+  "capture": {
+    "backend": "auto",
+    "source": "dota_window",
+    "window_title": "Dota 2",
+    "wait_interval_seconds": 2,
+    "monitor": 1,
+    "fps": 5,
+    "resize_width": 1920
+  },
+  "perception": {
+    "rois": {
+      "health_bar": [432, 930, 328, 18],
+      "mana_bar": [432, 950, 328, 14],
+      "center_play_area": [320, 160, 1280, 720],
+      "minimap": [10, 760, 280, 280]
+    },
+    "health_green_threshold": [70, 90, 70],
+    "enemy_red_threshold": [120, 45, 45]
+  },
+  "strategy": {
+    "retreat_health_ratio": 0.28,
+    "hero_status_min_confidence": 0.8,
+    "attack_candidate_min_confidence": 0.55
+  },
+  "input": {
+    "backend": "dry_run",
+    "serial_port": "COM5",
+    "baudrate": 115200
+  },
+  "safety": {
+    "enabled": true,
+    "wait_for_dota_window": true,
+    "wait_for_game_started": true,
+    "game_started_min_bar_ratio": 0.05,
+    "game_started_stable_frames": 3,
+    "max_actions_per_second": 2,
+    "require_active_window_title": "Dota 2"
+  },
+  "logging": {
+    "enabled": false,
+    "events_path": "events/events.jsonl"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "format": "ocr_annotations_v1",
+  "source_config": "config.local.json",
+  "image": "calibration_screenshot.png",
+  "samples": [
+    {
+      "image": "calibration_screenshot.png",
+      "field": "hero_level",
+      "roi": [
+        1210,
+        2016,
+        84,
+        84
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "health_value",
+      "roi": [
+        1526,
+        2049,
+        594,
+        65
+      ],
+      "expected_text": "468 / 692",
+      "visible": true,
+      "source": "health_bar",
+      "roi_confidence": 0.85,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "mana_value",
+      "roi": [
+        1526,
+        2098,
+        594,
+        27
+      ],
+      "expected_text": "246 / 471",
+      "visible": true,
+      "source": "mana_bar",
+      "roi_confidence": 0.85,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_1_cooldown",
+      "roi": [
+        1494,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_2_cooldown",
+      "roi": [
+        1660,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_3_cooldown",
+      "roi": [
+        1826,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_4_cooldown",
+      "roi": [
+        1992,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_5_cooldown",
+      "roi": [
+        2158,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "ability_6_cooldown",
+      "roi": [
+        1703,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.45,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_1_quantity",
+      "roi": [
+        1909,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_2_quantity",
+      "roi": [
+        2067,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_3_quantity",
+      "roi": [
+        2225,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_4_quantity",
+      "roi": [
+        1909,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_5_quantity",
+      "roi": [
+        2067,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "item_6_quantity",
+      "roi": [
+        2225,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.35,
+      "needs_manual_label": false
+    },
+    {
+      "image": "calibration_screenshot.png",
+      "field": "gold",
+      "roi": [
+        2331,
+        2062,
+        210,
+        59
+      ],
+      "expected_text": "",
+      "visible": false,
+      "source": "health_bar_relative",
+      "roi_confidence": 0.25,
+      "needs_manual_label": false
+    }
+  ],
+  "label_source": "ocr_labels.csv",
+  "label_status": "complete"
+}

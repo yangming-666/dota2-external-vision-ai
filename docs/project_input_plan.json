@@ -1,0 +1,291 @@
+{
+  "format": "project_input_plan_v1",
+  "valid": true,
+  "source_pipeline_plan": "offline_pipeline_plan_v1",
+  "blocked_step_count": 14,
+  "input_count": 6,
+  "live_required_count": 2,
+  "manual_required_count": 1,
+  "inputs": [
+    {
+      "id": "recording_readiness",
+      "owner": "A8",
+      "title": "Dota 2 window and HUD readiness",
+      "description": "Confirm Dota 2 is visible and the in-game HUD is stable enough for read-only capture.",
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [],
+      "commands": [
+        {
+          "step_id": "refresh_live_status",
+          "command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json"
+        },
+        {
+          "step_id": "ensure_dota2_window",
+          "command": "python tools/ensure_dota2_window.py --config config.local.json --out dota2_window_ensure.json --diagnostics-out live_window_diagnostics.json --timeout 120 --poll-interval 2 --stable-window-checks 2 --execute"
+        },
+        {
+          "step_id": "wait_for_recording_readiness",
+          "command": "python tools/run_live_readiness.py --config config.local.json --window-out dota2_window_ensure.json --window-diagnostics live_window_diagnostics.json --window-timeout 120 --window-poll-interval 2 --stable-window-checks 2 --launch-window --readiness recording_readiness.json --history recording_readiness_history.jsonl --debug-dir readiness_debug --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --auto-configure-out readiness_auto_configure.json --timeout 0 --poll-interval 2 --record-seconds 300 --record-fps 1 --max-reconfigurations 1 --execute-recording --out live_readiness_run.json"
+        },
+        {
+          "step_id": "live_window_diagnostics",
+          "command": "python tools/export_live_window_diagnostics.py --config config.local.json --out live_window_diagnostics.json"
+        },
+        {
+          "step_id": "bounded_live_readiness_probe",
+          "command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh --live-timeout 30 --live-probe"
+        },
+        {
+          "step_id": "check_recording_readiness",
+          "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+        },
+        {
+          "step_id": "auto_configure_readiness",
+          "command": "python tools/auto_configure_readiness.py --config config.local.json --readiness recording_readiness.json --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --out readiness_auto_configure.json"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "record_observations",
+          "owner": "A2"
+        }
+      ],
+      "missing_inputs": [
+        "recording_readiness.json:ready"
+      ]
+    },
+    {
+      "id": "observations",
+      "owner": "A2",
+      "title": "Read-only observation corpus",
+      "description": "Record screenshots and visible-state observations after readiness is true.",
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [
+        "recording_readiness"
+      ],
+      "commands": [
+        {
+          "step_id": "record_observations",
+          "command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "evaluate_observations",
+          "owner": "A6"
+        },
+        {
+          "step_id": "replay_policy",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_cvat_frames",
+          "owner": "A2"
+        }
+      ],
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ]
+    },
+    {
+      "id": "detection_manifest",
+      "owner": "A2",
+      "title": "Detection manifest",
+      "description": "Build detection_manifest_v1 from exported frames and optional CVAT annotations.",
+      "live_required": false,
+      "manual_required": true,
+      "depends_on": [
+        "cvat_frames"
+      ],
+      "commands": [
+        {
+          "step_id": "build_detection_dataset",
+          "command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json"
+        },
+        {
+          "step_id": "summarize_detection_annotation_plan",
+          "command": "python tools/summarize_detection_annotation_plan.py --manifest dataset/detection_manifest.json --out docs/detection_annotation_plan.json"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "validate_detection_dataset",
+          "owner": "A2"
+        },
+        {
+          "step_id": "summarize_detection_annotation_plan",
+          "owner": "A2"
+        },
+        {
+          "step_id": "export_coco_detection",
+          "owner": "A2"
+        },
+        {
+          "step_id": "export_detection_predictions",
+          "owner": "A3"
+        },
+        {
+          "step_id": "evaluate_detection_predictions",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_detection_overlays",
+          "owner": "A6"
+        },
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        }
+      ],
+      "missing_inputs": [
+        "dataset/detection_manifest.json"
+      ]
+    },
+    {
+      "id": "cvat_frames",
+      "owner": "A2",
+      "title": "CVAT frame export",
+      "description": "Export sampled observation screenshots for external CVAT labeling.",
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "observations"
+      ],
+      "commands": [
+        {
+          "step_id": "export_cvat_frames",
+          "command": "python tools/export_cvat_frames.py --input observations --out dataset/cvat_frames --every 5"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "build_detection_dataset",
+          "owner": "A2"
+        }
+      ],
+      "missing_inputs": [
+        "dataset/cvat_frames/manifest.json"
+      ]
+    },
+    {
+      "id": "detection_predictions",
+      "owner": "A3",
+      "title": "Detection prediction stream",
+      "description": "Run detector adapter predictions after a detection manifest exists.",
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "detection_manifest"
+      ],
+      "commands": [
+        {
+          "step_id": "export_detection_predictions",
+          "command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "evaluate_detection_predictions",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_detection_overlays",
+          "owner": "A6"
+        },
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        }
+      ],
+      "missing_inputs": [
+        "dataset/detection_predictions.json"
+      ]
+    },
+    {
+      "id": "quality_gates",
+      "owner": "A6",
+      "title": "Offline quality gate inputs",
+      "description": "Aggregate observation, detection, OCR, and policy replay reports.",
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "observations",
+        "detection_manifest",
+        "detection_predictions",
+        "ocr_samples"
+      ],
+      "commands": [
+        {
+          "step_id": "summarize_quality_gates",
+          "command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json"
+        }
+      ],
+      "needed_by": [
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        },
+        {
+          "step_id": "summarize_quality_gates",
+          "owner": "A6"
+        }
+      ],
+      "missing_inputs": [
+        "dataset/detection_eval.json",
+        "dataset/validation_summary.json",
+        "observations/summary.json",
+        "observations/policy_replay.json"
+      ]
+    }
+  ],
+  "next_action": {
+    "id": "recording_readiness",
+    "owner": "A8",
+    "title": "Dota 2 window and HUD readiness",
+    "description": "Confirm Dota 2 is visible and the in-game HUD is stable enough for read-only capture.",
+    "live_required": true,
+    "manual_required": false,
+    "depends_on": [],
+    "commands": [
+      {
+        "step_id": "refresh_live_status",
+        "command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json"
+      },
+      {
+        "step_id": "ensure_dota2_window",
+        "command": "python tools/ensure_dota2_window.py --config config.local.json --out dota2_window_ensure.json --diagnostics-out live_window_diagnostics.json --timeout 120 --poll-interval 2 --stable-window-checks 2 --execute"
+      },
+      {
+        "step_id": "wait_for_recording_readiness",
+        "command": "python tools/run_live_readiness.py --config config.local.json --window-out dota2_window_ensure.json --window-diagnostics live_window_diagnostics.json --window-timeout 120 --window-poll-interval 2 --stable-window-checks 2 --launch-window --readiness recording_readiness.json --history recording_readiness_history.jsonl --debug-dir readiness_debug --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --auto-configure-out readiness_auto_configure.json --timeout 0 --poll-interval 2 --record-seconds 300 --record-fps 1 --max-reconfigurations 1 --execute-recording --out live_readiness_run.json"
+      },
+      {
+        "step_id": "live_window_diagnostics",
+        "command": "python tools/export_live_window_diagnostics.py --config config.local.json --out live_window_diagnostics.json"
+      },
+      {
+        "step_id": "bounded_live_readiness_probe",
+        "command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh --live-timeout 30 --live-probe"
+      },
+      {
+        "step_id": "check_recording_readiness",
+        "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+      },
+      {
+        "step_id": "auto_configure_readiness",
+        "command": "python tools/auto_configure_readiness.py --config config.local.json --readiness recording_readiness.json --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --out readiness_auto_configure.json"
+      }
+    ],
+    "needed_by": [
+      {
+        "step_id": "record_observations",
+        "owner": "A2"
+      }
+    ],
+    "missing_inputs": [
+      "recording_readiness.json:ready"
+    ]
+  }
+}

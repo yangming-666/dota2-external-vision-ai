@@ -1,0 +1,273 @@
+{
+  "format": "agent_dispatch_board_v1",
+  "source_work_packages": "work_packages.json",
+  "source_briefings": "docs/agent_briefings/manifest.json",
+  "source_pipeline_plan": "offline_pipeline_plan_v1",
+  "agent_count": 10,
+  "status_counts": {
+    "pipeline_done": 1,
+    "ready": 1,
+    "waiting": 8
+  },
+  "next_ready_agents": [
+    "A8"
+  ],
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A1_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "package_status": "in_progress",
+      "dispatch_status": "pipeline_done",
+      "briefing_path": "docs/agent_briefings/A10_briefing.json",
+      "pipeline_counts": {
+        "done": 7,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A2_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 6
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A3_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 2
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A4_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A5_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_actions.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A6_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 5
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A7_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 3,
+        "safe_command_count": 3,
+        "commands": [
+          {
+            "command": "python tools/validate_open_source_stack.py --input open_source_stack.json",
+            "safe_to_execute": true,
+            "status": "planned"
+          },
+          {
+            "command": "python tools/validate_dependency_decisions.py --input dependency_decisions.json --open-source-stack open_source_stack.json",
+            "safe_to_execute": true,
+            "status": "planned"
+          },
+          {
+            "command": "python -m pytest tests/test_export_dependency_matrix.py tests/test_export_dependency_install_plan.py tests/test_validate_dependency_install_plan.py tests/test_export_license_review_backlog.py tests/test_validate_license_review_backlog.py tests/test_export_technical_selection_backlog.py tests/test_validate_technical_selection_backlog.py tests/test_export_agent_technical_adoption_plan.py tests/test_next_technical_adoption_action.py tests/test_export_architecture_execution_map.py tests/test_export_tool_selection_scorecard.py tests/test_validate_tool_selection_scorecard.py tests/test_export_tool_selection_decisions.py tests/test_validate_tool_selection_decisions.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "package_status": "in_progress",
+      "dispatch_status": "ready",
+      "briefing_path": "docs/agent_briefings/A8_briefing.json",
+      "pipeline_counts": {
+        "done": 4,
+        "ready": 1,
+        "blocked": 1
+      },
+      "ready_pipeline_steps": [
+        {
+          "id": "check_recording_readiness",
+          "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+          "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+        }
+      ],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "package_status": "in_progress",
+      "dispatch_status": "waiting",
+      "briefing_path": "docs/agent_briefings/A9_briefing.json",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      }
+    }
+  ]
+}

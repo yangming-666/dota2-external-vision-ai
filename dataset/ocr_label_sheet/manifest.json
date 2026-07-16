@@ -1,0 +1,265 @@
+{
+  "format": "ocr_label_sheet_v1",
+  "source_annotations": "../../ocr_annotations.json",
+  "entry_count": 16,
+  "entries": [
+    {
+      "id": "000000_hero_level",
+      "field": "hero_level",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/000_hero_level.png",
+      "roi": [
+        1210,
+        2016,
+        84,
+        84
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000001_health_value",
+      "field": "health_value",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/001_health_value.png",
+      "roi": [
+        1526,
+        2049,
+        594,
+        65
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar"
+    },
+    {
+      "id": "000002_mana_value",
+      "field": "mana_value",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/002_mana_value.png",
+      "roi": [
+        1526,
+        2098,
+        594,
+        27
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "mana_bar"
+    },
+    {
+      "id": "000003_ability_1_cooldown",
+      "field": "ability_1_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/003_ability_1_cooldown.png",
+      "roi": [
+        1494,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000004_ability_2_cooldown",
+      "field": "ability_2_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/004_ability_2_cooldown.png",
+      "roi": [
+        1660,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000005_ability_3_cooldown",
+      "field": "ability_3_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/005_ability_3_cooldown.png",
+      "roi": [
+        1826,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000006_ability_4_cooldown",
+      "field": "ability_4_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/006_ability_4_cooldown.png",
+      "roi": [
+        1992,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000007_ability_5_cooldown",
+      "field": "ability_5_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/007_ability_5_cooldown.png",
+      "roi": [
+        2158,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000008_ability_6_cooldown",
+      "field": "ability_6_cooldown",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/008_ability_6_cooldown.png",
+      "roi": [
+        1703,
+        1865,
+        143,
+        143
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000009_item_1_quantity",
+      "field": "item_1_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/009_item_1_quantity.png",
+      "roi": [
+        1909,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000010_item_2_quantity",
+      "field": "item_2_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/010_item_2_quantity.png",
+      "roi": [
+        2067,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000011_item_3_quantity",
+      "field": "item_3_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/011_item_3_quantity.png",
+      "roi": [
+        2225,
+        1897,
+        134,
+        134
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000012_item_4_quantity",
+      "field": "item_4_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/012_item_4_quantity.png",
+      "roi": [
+        1909,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000013_item_5_quantity",
+      "field": "item_5_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/013_item_5_quantity.png",
+      "roi": [
+        2067,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000014_item_6_quantity",
+      "field": "item_6_quantity",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/014_item_6_quantity.png",
+      "roi": [
+        2225,
+        2055,
+        134,
+        105
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    },
+    {
+      "id": "000015_gold",
+      "field": "gold",
+      "image": "../../calibration_screenshot.png",
+      "crop": "crops/015_gold.png",
+      "roi": [
+        2331,
+        2062,
+        210,
+        59
+      ],
+      "expected_text": "",
+      "visible": true,
+      "needs_manual_label": true,
+      "source": "health_bar_relative"
+    }
+  ],
+  "html": "index.html",
+  "labels_template": "labels_template.csv"
+}

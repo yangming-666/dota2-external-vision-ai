@@ -1,0 +1,169 @@
+{
+  "format": "open_source_stack_v1",
+  "policy": {
+    "prefer_existing_tools": true,
+    "thin_adapters_only": true,
+    "avoid_reinventing": [
+      "screen capture backend",
+      "annotation platform",
+      "object detector training framework",
+      "OCR engine",
+      "multi-object tracker",
+      "experiment tracking",
+      "dataframe/query engine"
+    ],
+    "safety_boundary": [
+      "screen_and_offline_files_only",
+      "no_process_memory_read",
+      "no_injection_or_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation"
+    ]
+  },
+  "subsystems": [
+    {
+      "id": "capture",
+      "owner": "A1",
+      "name": "Window and screen capture",
+      "status": "integrated_baseline",
+      "primary_tools": ["mss", "Pillow ImageGrab"],
+      "fallback_tools": ["DXcam", "windows-capture"],
+      "integration_boundary": "vision_ai/screen_capture.py hides capture backend details behind ScreenCapture.",
+      "project_code_responsibility": "Dota 2 window selection, wait logic, ROI capture, frame timestamping.",
+      "do_not_build": ["custom desktop duplication implementation", "render hooks"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#1-窗口截图"]
+    },
+    {
+      "id": "annotation_dataset",
+      "owner": "A2",
+      "name": "Annotation and dataset conversion",
+      "status": "integrated_baseline",
+      "primary_tools": ["CVAT", "COCO"],
+      "fallback_tools": ["Label Studio", "Roboflow supervision"],
+      "integration_boundary": "tools export/import between observations, CVAT frames, detection_manifest_v1, and COCO.",
+      "project_code_responsibility": "Stable manifests, validation, paths, and Dota class labels.",
+      "do_not_build": ["custom annotation platform", "custom training dataset UI"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#5-标注与数据管理"]
+    },
+    {
+      "id": "world_detection",
+      "owner": "A3",
+      "name": "World object detection",
+      "status": "adapter_boundary",
+      "primary_tools": ["RF-DETR"],
+      "fallback_tools": ["MMDetection", "YOLOX", "Ultralytics YOLO"],
+      "integration_boundary": "vision_ai/detectors adapters expose Detector.detect without importing heavy frameworks in the main loop.",
+      "project_code_responsibility": "Dota labels, dataset export, prediction export, detector adapter glue.",
+      "do_not_build": ["custom detector framework", "custom training loop"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#2-检测分割"]
+    },
+    {
+      "id": "tracking",
+      "owner": "A3",
+      "name": "Multi-object tracking",
+      "status": "adapter_boundary",
+      "primary_tools": ["ByteTrack", "Norfair"],
+      "fallback_tools": ["Roboflow supervision trackers"],
+      "integration_boundary": "vision_ai/tracking.py defines track objects, a SimpleTracker protocol fixture, and a lazy NorfairTracker adapter.",
+      "project_code_responsibility": "Convert tracks to Dota-visible candidates and confidence-aware state.",
+      "do_not_build": ["full custom MOT framework"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#3-跟踪"]
+    },
+    {
+      "id": "hud_ocr",
+      "owner": "A10",
+      "name": "HUD OCR",
+      "status": "rapidocr_lazy_adapter",
+      "primary_tools": ["RapidOCR", "PaddleOCR"],
+      "fallback_tools": ["Tesseract for fixed high-contrast numeric ROIs"],
+      "integration_boundary": "vision_ai/ocr_adapters expose OCRReader.read and tools evaluate OCR samples offline.",
+      "project_code_responsibility": "HUD ROI extraction, preprocessing, numeric post-processing, confidence thresholds.",
+      "do_not_build": ["custom OCR engine", "whole-screen OCR strategy"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#4-OCR", "docs/HUD_OCR_PLAN_zh_CN.md"]
+    },
+    {
+      "id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "status": "adapter_boundary",
+      "primary_tools": ["pure Python rule functions", "py_trees"],
+      "fallback_tools": ["rule-engine for configurable predicates"],
+      "integration_boundary": "vision_ai/policy_rules.py keeps rules testable and confidence-gated; vision_ai/policy_tree.py maps those rules into a py_trees selector.",
+      "project_code_responsibility": "Translate Lua bot intent to visible-state rules and action reasons.",
+      "do_not_build": ["online RL controller before reliable observations", "hidden game-state assumptions"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#6-策略决策"]
+    },
+    {
+      "id": "input_safety",
+      "owner": "A5",
+      "name": "Native input and safety gating",
+      "status": "protocol_baseline",
+      "primary_tools": ["Windows SendInput", "dry-run backend"],
+      "fallback_tools": ["pyserial HID bridge only for isolated hardware tests"],
+      "integration_boundary": "vision_ai/input_controller.py consumes typed Action objects and defaults to dry-run.",
+      "project_code_responsibility": "Rate limits, high-risk filtering, uncertainty rejection, and backend isolation.",
+      "do_not_build": ["kernel drivers", "anti-cheat bypass", "network match automation"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#10-输入安全"]
+    },
+    {
+      "id": "state_fusion",
+      "owner": "A9",
+      "name": "Observation state fusion",
+      "status": "protocol_baseline",
+      "primary_tools": ["Python dataclasses", "typed JSON schemas"],
+      "fallback_tools": ["Pydantic models if schema enforcement grows"],
+      "integration_boundary": "vision_ai/state_fusion.py converts HUD OCR, detections, and tracks into GameState.",
+      "project_code_responsibility": "Preserve confidence, timestamps, stale-data flags, and strategy-facing fields.",
+      "do_not_build": ["hidden game-state readers", "memory-based entity synchronization"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#11-状态融合"]
+    },
+    {
+      "id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "status": "json_baseline",
+      "primary_tools": ["pytest", "Polars", "DuckDB", "future Rerun", "future MLflow"],
+      "fallback_tools": ["plain JSON summaries for early prototype"],
+      "integration_boundary": "tools produce JSON summaries, overlays, and quality_gates_v1 without running live game input.",
+      "project_code_responsibility": "Metric definitions, fixed sample regression, and QA gate aggregation.",
+      "do_not_build": ["custom dataframe engine", "custom experiment tracker"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#9-离线评估和实验追踪"]
+    },
+    {
+      "id": "research_governance",
+      "owner": "A7",
+      "name": "Open-source research and dependency governance",
+      "status": "planned",
+      "primary_tools": ["official documentation", "official repositories"],
+      "fallback_tools": ["license files", "release notes", "architecture decision records"],
+      "integration_boundary": "OPEN_SOURCE_STACK_zh_CN.md and docs/adr record dependency decisions before runtime adoption.",
+      "project_code_responsibility": "Track licenses, maintenance risk, integration boundaries, and do-not-build decisions.",
+      "do_not_build": ["unverified dependency claims", "runtime adoption without documented boundary"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#12-研究治理"]
+    },
+    {
+      "id": "pipeline_infra",
+      "owner": "A8",
+      "name": "Config, logging, and pipeline infrastructure",
+      "status": "integrated_baseline",
+      "primary_tools": ["Pydantic", "pytest", "ruff"],
+      "fallback_tools": ["Hydra later for large experiment matrices", "structlog later for richer logging"],
+      "integration_boundary": "vision_ai/config.py, vision_ai/events.py, pyproject.toml, and tools/check_environment.py.",
+      "project_code_responsibility": "Typed config, JSONL event schema, environment checks, offline plan generation.",
+      "do_not_build": ["custom config parser", "custom test framework"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#7-配置日志和测试"]
+    },
+    {
+      "id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "status": "planned",
+      "primary_tools": ["asyncio"],
+      "fallback_tools": ["NATS JetStream", "Redis Streams", "Prefect"],
+      "integration_boundary": "Keep prototype single-process until capture/perception/policy need decoupling.",
+      "project_code_responsibility": "Topic schema, message versions, and replay metadata.",
+      "do_not_build": ["custom message broker", "queueing full image payloads"],
+      "references": ["OPEN_SOURCE_STACK_zh_CN.md#8-事件总线和服务化"]
+    }
+  ]
+}

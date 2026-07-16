@@ -1,0 +1,16 @@
+Pillow>=10.0.0
+mss>=9.0.0
+pydantic>=2.0.0
+
+# Optional, only needed when input.backend is "serial_hid".
+pyserial>=3.5
+
+# Optional OCR backend, only needed when using --engine rapidocr.
+# rapidocr>=3.0.0
+# onnxruntime>=1.18.0
+
+# Development/test tooling.
+pytest>=8.0.0
+
+# Optional linter/formatter. Also listed under pyproject.toml [project.optional-dependencies].dev.
+# ruff>=0.5.0

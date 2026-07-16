@@ -1,0 +1,629 @@
+{
+  "format": "tool_selection_decisions_v1",
+  "valid": true,
+  "source_tool_selection_scorecard": "docs/tool_selection_scorecard.json",
+  "decision_count": 12,
+  "policy": {
+    "license_metadata_advisory_only": true,
+    "score_dimensions": [
+      "technical_fit",
+      "availability",
+      "project_timing",
+      "risk_fit",
+      "source_fit"
+    ],
+    "selected_candidate_must_be_top_ranked": true
+  },
+  "entries": [
+    {
+      "subsystem_id": "capture",
+      "owner": "A1",
+      "selected_tool": "mss",
+      "selected_role": "primary_window_capture_backend",
+      "selected_score": 88,
+      "runner_up_score": 84,
+      "score_margin": 4,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first capture backend because it is lightweight, already available, and keeps multi-monitor screenshots behind the ScreenCapture adapter.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "Dota window crop correctness",
+        "multi-monitor selection",
+        "missing-window fallback"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "Pillow ImageGrab",
+          "score": 84,
+          "role": "capture_fallback_backend",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "DXcam",
+          "score": 74,
+          "role": "capture_performance_candidate",
+          "status": "fallback_candidate"
+        },
+        {
+          "tool": "windows-capture",
+          "score": 63,
+          "role": "capture_backend_later",
+          "status": "install_or_adapter_eval"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "hud_ocr",
+      "owner": "A10",
+      "selected_tool": "RapidOCR",
+      "selected_role": "primary_ocr_engine",
+      "selected_score": 90,
+      "runner_up_score": 62,
+      "score_margin": 28,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "ocr_annotations_v1 labels for current HUD scale"
+        ]
+      },
+      "verification": [
+        "OCR sample exact-match rate",
+        "per-frame latency on cropped HUD ROIs",
+        "confidence calibration on health/mana digits"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "PaddleOCR",
+          "score": 62,
+          "role": "ocr_fallback_or_comparison",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Tesseract for fixed high-contrast numeric ROIs",
+          "score": 57,
+          "role": "simple_fixed_roi_fallback",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits"
+      ]
+    },
+    {
+      "subsystem_id": "annotation_dataset",
+      "owner": "A2",
+      "selected_tool": "CVAT",
+      "selected_role": "primary_annotation_platform",
+      "selected_score": 92,
+      "runner_up_score": 90,
+      "score_margin": 2,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first annotation tool because it is a mature open-source platform and avoids building a custom labeling UI.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "frame export compatibility",
+        "box label workflow",
+        "COCO/detection manifest round trip"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "COCO",
+          "score": 90,
+          "role": "primary_detection_dataset_format",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "Roboflow supervision",
+          "score": 76,
+          "role": "dataset_utility_candidate",
+          "status": "fallback_candidate"
+        },
+        {
+          "tool": "Label Studio",
+          "score": 73,
+          "role": "annotation_platform_fallback",
+          "status": "fallback_candidate"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "selected_tool": "Norfair",
+      "selected_role": "first_tracking_library",
+      "selected_score": 84,
+      "runner_up_score": 73,
+      "score_margin": 11,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "stable detection_predictions_v1 stream"
+        ]
+      },
+      "verification": [
+        "track ID stability on recorded clips",
+        "simple detector-output adapter",
+        "CPU latency per frame"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "ByteTrack",
+          "score": 73,
+          "role": "mot_algorithm_reference",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Roboflow supervision trackers",
+          "score": 68,
+          "role": "tracking_utility_fallback",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "selected_tool": "RF-DETR",
+      "selected_role": "modern_detector_candidate",
+      "selected_score": 76,
+      "runner_up_score": 63,
+      "score_margin": 13,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "labeled detection_manifest_v1 samples",
+          "offline detection evaluation baseline"
+        ]
+      },
+      "verification": [
+        "offline mAP on Dota labels",
+        "small-sample fine-tuning path",
+        "adapter-only inference export"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "YOLOX",
+          "score": 63,
+          "role": "fast_realtime_detector_candidate",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "MMDetection",
+          "score": 62,
+          "role": "broad_detector_framework",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Ultralytics YOLO",
+          "score": 62,
+          "role": "detector_speed_baseline",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "selected_tool": "py_trees",
+      "selected_role": "policy_tree_orchestration",
+      "selected_score": 82,
+      "runner_up_score": 79,
+      "score_margin": 3,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "stable GameState confidence fields"
+        ]
+      },
+      "verification": [
+        "rule parity with current strategy tests",
+        "debug trace readability",
+        "no hidden game-state assumptions"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "pure Python rule functions",
+          "score": 79,
+          "role": "policy_rule_baseline",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "rule-engine for configurable predicates",
+          "score": 58,
+          "role": "configurable_policy_fallback",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits"
+      ]
+    },
+    {
+      "subsystem_id": "input_safety",
+      "owner": "A5",
+      "selected_tool": "dry-run backend",
+      "selected_role": "default_input_safety_backend",
+      "selected_score": 83,
+      "runner_up_score": 76,
+      "score_margin": 7,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "offline quality gates pass",
+          "manual local-practice-only approval"
+        ]
+      },
+      "verification": [
+        "dry-run remains default",
+        "rate limit behavior",
+        "high-risk action rejection"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "Windows SendInput",
+          "score": 76,
+          "role": "gated_local_input_api",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pyserial HID bridge only for isolated hardware tests",
+          "score": 56,
+          "role": "isolated_hid_fallback",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "selected_tool": "Polars",
+      "selected_role": "first_large_eval_dataframe",
+      "selected_score": 83,
+      "runner_up_score": 81,
+      "score_margin": 2,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "non-trivial observations.jsonl corpus"
+        ]
+      },
+      "verification": [
+        "observation corpus scan speed",
+        "metric aggregation ergonomics",
+        "CSV/Parquet export path"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "DuckDB",
+          "score": 81,
+          "role": "queryable_eval_store",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pytest",
+          "score": 78,
+          "role": "test_quality_gate",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "score": 64,
+          "role": "early_metrics_artifact_format",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "research_governance",
+      "owner": "A7",
+      "selected_tool": "official documentation",
+      "selected_role": "primary_research_evidence_source",
+      "selected_score": 94,
+      "runner_up_score": 93,
+      "score_margin": 1,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first research source because dependency claims should be anchored to upstream documentation before secondary commentary.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "source URL traceability",
+        "decision rationale coverage",
+        "version or release context"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "official repositories",
+          "score": 93,
+          "role": "primary_source_code_evidence",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "ADR",
+          "score": 90,
+          "role": "architecture_decision_record",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "release notes",
+          "score": 73,
+          "role": "release_context_fallback",
+          "status": "fallback_candidate"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    },
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "selected_tool": "asyncio",
+      "selected_role": "stdlib_event_loop_baseline",
+      "selected_score": 68,
+      "runner_up_score": 43,
+      "score_margin": 25,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+      "adoption_gate": {
+        "status": "defer",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "measured need for async decoupling"
+        ]
+      },
+      "verification": [
+        "single-process fit",
+        "message boundary clarity",
+        "no external broker dependency"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "NATS JetStream",
+          "score": 43,
+          "role": "event_bus_later",
+          "status": "defer"
+        },
+        {
+          "tool": "Redis Streams",
+          "score": 42,
+          "role": "event_bus_later",
+          "status": "defer"
+        },
+        {
+          "tool": "Prefect",
+          "score": 40,
+          "role": "workflow_orchestration_later",
+          "status": "defer"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "selected_tool": "ruff",
+      "selected_role": "dev_quality_gate",
+      "selected_score": 95,
+      "runner_up_score": 88,
+      "score_margin": 7,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best immediate infrastructure dependency because it is fast, local, and improves multi-agent code quality without runtime coupling.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "repo lint command",
+        "format/check speed",
+        "CI or acceptance integration"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "pytest",
+          "score": 88,
+          "role": "test_quality_gate",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic",
+          "score": 87,
+          "role": "config_validation_candidate",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "structlog later for richer logging",
+          "score": 64,
+          "role": "structured_logging_later",
+          "status": "install_or_adapter_eval"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    },
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "selected_tool": "Python dataclasses",
+      "selected_role": "state_schema_baseline",
+      "selected_score": 92,
+      "runner_up_score": 89,
+      "score_margin": 3,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "GameState serialization",
+        "confidence field preservation",
+        "policy replay compatibility"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "typed JSON schemas",
+          "score": 89,
+          "role": "state_contract_format",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic models if schema enforcement grows",
+          "score": 62,
+          "role": "schema_validation_later",
+          "status": "fallback_candidate"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    }
+  ]
+}

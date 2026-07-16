@@ -1,0 +1,263 @@
+{
+  "format": "agent_briefing_v1",
+  "agent": {
+    "id": "A9",
+    "name": "State Fusion",
+    "status": "in_progress",
+    "scope": "Fuse HUD, detection, and tracking into strategy-facing GameState."
+  },
+  "owned_paths": [
+    "vision_ai/state_fusion.py",
+    "vision_ai/types.py"
+  ],
+  "not_responsible_for": [
+    "detector training",
+    "input backends"
+  ],
+  "deliverables": [
+    "state_fusion_v1",
+    "FusionMetadata",
+    "tracks/detections to visible enemies"
+  ],
+  "acceptance_commands": [
+    "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py"
+  ],
+  "package_safety_boundary": [
+    "confidence_preserving",
+    "no_game_api_assumptions"
+  ],
+  "global_safety_boundary": [
+    "no_process_memory_read",
+    "no_packet_or_realtime_game_data",
+    "no_dll_injection",
+    "no_hooks",
+    "no_anti_cheat_bypass",
+    "no_network_match_automation",
+    "dry_run_by_default"
+  ],
+  "open_source_subsystems": [
+    {
+      "id": "state_fusion",
+      "owner": "A9",
+      "name": "Observation state fusion",
+      "status": "protocol_baseline",
+      "primary_tools": [
+        "Python dataclasses",
+        "typed JSON schemas"
+      ],
+      "fallback_tools": [
+        "Pydantic models if schema enforcement grows"
+      ],
+      "integration_boundary": "vision_ai/state_fusion.py converts HUD OCR, detections, and tracks into GameState.",
+      "project_code_responsibility": "Preserve confidence, timestamps, stale-data flags, and strategy-facing fields.",
+      "do_not_build": [
+        "hidden game-state readers",
+        "memory-based entity synchronization"
+      ],
+      "references": [
+        "OPEN_SOURCE_STACK_zh_CN.md#11-状态融合"
+      ]
+    }
+  ],
+  "dependency_capabilities": [
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "name": "Observation state fusion",
+      "phase": "integrated",
+      "install_after_project_inputs": false,
+      "license_review": "stdlib_or_internal",
+      "risk_level": "low",
+      "state": "ready",
+      "recommended": [
+        {
+          "tool": "Python dataclasses",
+          "kind": "internal_or_stdlib",
+          "available": true
+        },
+        {
+          "tool": "typed JSON schemas",
+          "kind": "internal_or_stdlib",
+          "available": true
+        }
+      ],
+      "fallback": [
+        {
+          "tool": "Pydantic models if schema enforcement grows",
+          "kind": "unmapped",
+          "available": null
+        }
+      ],
+      "blocked_until": [],
+      "missing_python_modules": [],
+      "unmapped_tools": [
+        "Pydantic models if schema enforcement grows"
+      ]
+    }
+  ],
+  "dependency_state_counts": {
+    "ready": 1
+  },
+  "dependency_install_actions": [
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "state": "ready",
+      "license_review": "stdlib_or_internal",
+      "risk_level": "low",
+      "recommended_missing_python_modules": [],
+      "missing_python_modules": [],
+      "blocked_until": [],
+      "action": "none",
+      "command": null,
+      "reason": "No install action is required."
+    }
+  ],
+  "dependency_install_action_counts": {
+    "none": 1
+  },
+  "tool_selection_scorecards": [
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "name": "Observation state fusion",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "Python dataclasses",
+      "selected_score": 92,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "Python dataclasses",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "state_schema_baseline",
+          "why": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+          "verification": [
+            "GameState serialization",
+            "confidence field preservation",
+            "policy replay compatibility"
+          ],
+          "scores": {
+            "technical_fit": 82,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 92,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "typed JSON schemas",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "state_contract_format",
+          "why": "Good contract layer for persisted observations and evaluation artifacts without forcing runtime model dependencies.",
+          "verification": [
+            "artifact version fields",
+            "schema drift detection",
+            "round-trip compatibility"
+          ],
+          "scores": {
+            "technical_fit": 74,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 89,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic models if schema enforcement grows",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "role": "schema_validation_later",
+          "why": "Only adopt in state fusion if dataclasses and typed JSON schemas stop being enough.",
+          "verification": [
+            "schema drift frequency",
+            "runtime validation need",
+            "serialization compatibility"
+          ],
+          "scores": {
+            "technical_fit": 45,
+            "availability": 45,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "fallback_candidate"
+        }
+      ]
+    }
+  ],
+  "tool_selection_decisions": [
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "selected_tool": "Python dataclasses",
+      "selected_role": "state_schema_baseline",
+      "selected_score": 92,
+      "runner_up_score": 89,
+      "score_margin": 3,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "GameState serialization",
+        "confidence field preservation",
+        "policy replay compatibility"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "typed JSON schemas",
+          "score": 89,
+          "role": "state_contract_format",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic models if schema enforcement grows",
+          "score": 62,
+          "role": "schema_validation_later",
+          "status": "fallback_candidate"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    }
+  ],
+  "agent_execution_units": [],
+  "pipeline_steps": [],
+  "handoff_rules": [
+    "Work only inside owned paths unless the main agent expands scope.",
+    "Prefer listed open-source tools and thin adapters over new frameworks.",
+    "Preserve dry-run defaults and confidence gates.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run this agent's acceptance command before handoff."
+  ]
+}

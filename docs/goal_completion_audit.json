@@ -1,0 +1,143 @@
+{
+  "format": "goal_completion_audit_v1",
+  "valid": true,
+  "requirement_count": 8,
+  "proven_count": 6,
+  "incomplete_count": 2,
+  "goal_complete": false,
+  "requirements": [
+    {
+      "id": "subfunction_decomposition",
+      "title": "拆分出各个子功能",
+      "status": "proven",
+      "evidence": [
+        "docs/architecture_execution_map.json: format=architecture_execution_map_v1",
+        "subsystem_count=12",
+        "project_contracts_validation.json: open_source_stack_valid=True",
+        "dependency_decisions_valid=True",
+        "architecture_contracts_valid=True",
+        "subsystem_tool_coverage_valid=True",
+        "dependency_decision_tool_coverage_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "open_source_tool_selection",
+      "title": "每个子功能找现成开源项目、库或工具并评分",
+      "status": "proven",
+      "evidence": [
+        "docs/tool_selection_scorecard.json: format=tool_selection_scorecard_v1",
+        "scorecard_subsystem_count=12",
+        "project_contracts_validation.json: tool_selection_scorecard_valid=True",
+        "tool_selection_scorecard_errors=0",
+        "tool_selection_decisions_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "multi_agent_split",
+      "title": "拆分多个 agent 来完成",
+      "status": "proven",
+      "evidence": [
+        "work_packages.json: format=agent_work_packages_v1",
+        "agent_package_count=10",
+        "project_contracts_validation.json: work_packages_valid=True",
+        "agent_briefings_valid=True",
+        "agent_dispatch_valid=True",
+        "agent_handoffs_valid=True",
+        "agent_runbook_valid=True",
+        "architecture_contracts_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "execution_queue",
+      "title": "多个 agent 有机器可读的可执行队列",
+      "status": "proven",
+      "evidence": [
+        "docs/agent_execution_queue.json: format=agent_execution_queue_v1",
+        "ready_count=1",
+        "default_command=python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+        "project_contracts_validation.json: agent_execution_queue_valid=True",
+        "agent_acceptance_run_valid=True",
+        "project_next_action_valid=True",
+        "project_entrypoints_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "project_contracts",
+      "title": "关键拆分、交接和队列有自动契约验证",
+      "status": "proven",
+      "evidence": [
+        "project_contracts_validation.json: format=project_contracts_validation_v1",
+        "check_count=34",
+        "error_count=0",
+        "required_contract_checks=agent_acceptance_run,agent_acceptance_safety,agent_backlog,agent_briefings,agent_dispatch,agent_execution_queue,agent_handoffs,agent_runbook,agent_status_report,agent_tool_coverage,architecture_contracts,dependency_decision_tool_coverage,dependency_decisions,dependency_install_plan,detection_annotation_input_prep,license_review_backlog,live_readiness_probe_run,live_readiness_run,live_readiness_status,ocr_annotation_input_prep,open_source_stack,project_entrypoints,project_input_plan,project_input_prepare,project_next_action,project_progress_audit,quality_gates,remaining_input_gaps,subsystem_tool_coverage,technical_adoption_alignment,technical_selection_backlog,tool_selection_decisions,tool_selection_scorecard,work_packages",
+        "required_contract_checks_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "safety_boundaries",
+      "title": "技术验证保持外部视觉/本地 dry-run 安全边界",
+      "status": "proven",
+      "evidence": [
+        "work_packages.json: safety_boundary=['no_process_memory_read', 'no_packet_or_realtime_game_data', 'no_dll_injection', 'no_hooks', 'no_anti_cheat_bypass', 'no_network_match_automation', 'dry_run_by_default']",
+        "project_contracts_validation.json: open_source_stack_valid=True",
+        "work_packages_valid=True",
+        "architecture_contracts_valid=True",
+        "agent_acceptance_safety_valid=True"
+      ],
+      "gaps": [],
+      "next_actions": []
+    },
+    {
+      "id": "live_project_inputs",
+      "title": "真实 Dota2 HUD readiness 与观察数据已采集",
+      "status": "incomplete",
+      "evidence": [
+        "docs/project_input_plan.json: live_required_count=2",
+        "missing_input_count=9"
+      ],
+      "gaps": [
+        "recording_readiness.json:ready 尚未证明为 true",
+        "observations/observations.jsonl 尚未形成非平凡观察语料"
+      ],
+      "next_actions": [
+        "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+        "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh --live-timeout 30 --live-probe",
+        "python tools/run_live_readiness.py --config config.local.json --window-out dota2_window_ensure.json --window-diagnostics live_window_diagnostics.json --window-timeout 120 --window-poll-interval 2 --stable-window-checks 2 --launch-window --readiness recording_readiness.json --history recording_readiness_history.jsonl --debug-dir readiness_debug --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --auto-configure-out readiness_auto_configure.json --timeout 0 --poll-interval 2 --record-seconds 300 --record-fps 1 --max-reconfigurations 1 --execute-recording --out live_readiness_run.json",
+        "python tools/prepare_project_inputs.py --execute --all-ready --include-live --out project_input_prepare.json",
+        "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1"
+      ]
+    },
+    {
+      "id": "offline_quality_gates",
+      "title": "检测、OCR、策略回放和质量门禁已用真实样本闭环",
+      "status": "incomplete",
+      "evidence": [
+        "docs/project_input_plan.json: manual_required_count=1",
+        "missing_inputs=['dataset/cvat_frames/manifest.json', 'dataset/detection_eval.json', 'dataset/detection_manifest.json', 'dataset/detection_predictions.json', 'dataset/validation_summary.json', 'observations/observations.jsonl', 'observations/policy_replay.json', 'observations/summary.json']"
+      ],
+      "gaps": [
+        "缺 detection_manifest / detection_predictions / ocr_samples / eval summaries",
+        "质量门禁需要真实 observations 和人工标注后才能证明"
+      ],
+      "next_actions": [
+        "python tools/prepare_project_inputs.py --execute --all-ready --out project_input_prepare.json",
+        "按 docs/project_input_plan.json 的 wave 继续采集 observations、CVAT frames、OCR labels"
+      ]
+    }
+  ],
+  "next_recommended_actions": [
+    "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+    "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh --live-timeout 30 --live-probe",
+    "python tools/prepare_project_inputs.py --execute --all-ready --out project_input_prepare.json"
+  ]
+}

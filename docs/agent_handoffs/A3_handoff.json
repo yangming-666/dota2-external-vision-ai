@@ -1,0 +1,755 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A3",
+    "name": "Detection/Tracking"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A3_detection_tracking.md",
+    "markdown": "# A3: Detection/Tracking\n\nStatus: `in_progress`\n\n## Scope\n\nDetector protocol, adapter boundaries, Norfair tracking adapter, detection prediction export.\n\n## Owned Paths\n\n- `vision_ai/detection.py`\n- `vision_ai/detectors/`\n- `vision_ai/tracking.py`\n- `tools/export_detection_predictions.py`\n- `tools/summarize_detection_technical_eval.py`\n\n## Not Responsible For\n\n- HUD OCR\n- policy\n- input safety\n\n## Open Source Stack\n\n- MMDetection\n- RF-DETR\n- YOLOX\n- ByteTrack\n- Norfair\n\n## Deliverables\n\n- Detector protocol\n- adapter stubs\n- simple tracker protocol fixture\n- NorfairTracker adapter\n- detection_predictions_v1\n- detection_technical_eval_v1\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py`\n\n## Package Safety Boundary\n\n- adapter_boundary_only\n- offline_prediction_export\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "status": "in_progress",
+      "scope": "Detector protocol, adapter boundaries, Norfair tracking adapter, detection prediction export."
+    },
+    "owned_paths": [
+      "vision_ai/detection.py",
+      "vision_ai/detectors/",
+      "vision_ai/tracking.py",
+      "tools/export_detection_predictions.py",
+      "tools/summarize_detection_technical_eval.py"
+    ],
+    "not_responsible_for": [
+      "HUD OCR",
+      "policy",
+      "input safety"
+    ],
+    "deliverables": [
+      "Detector protocol",
+      "adapter stubs",
+      "simple tracker protocol fixture",
+      "NorfairTracker adapter",
+      "detection_predictions_v1",
+      "detection_technical_eval_v1"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py"
+    ],
+    "package_safety_boundary": [
+      "adapter_boundary_only",
+      "offline_prediction_export"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "world_detection",
+        "owner": "A3",
+        "name": "World object detection",
+        "status": "adapter_boundary",
+        "primary_tools": [
+          "RF-DETR"
+        ],
+        "fallback_tools": [
+          "MMDetection",
+          "YOLOX",
+          "Ultralytics YOLO"
+        ],
+        "integration_boundary": "vision_ai/detectors adapters expose Detector.detect without importing heavy frameworks in the main loop.",
+        "project_code_responsibility": "Dota labels, dataset export, prediction export, detector adapter glue.",
+        "do_not_build": [
+          "custom detector framework",
+          "custom training loop"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#2-检测分割"
+        ]
+      },
+      {
+        "id": "tracking",
+        "owner": "A3",
+        "name": "Multi-object tracking",
+        "status": "adapter_boundary",
+        "primary_tools": [
+          "ByteTrack",
+          "Norfair"
+        ],
+        "fallback_tools": [
+          "Roboflow supervision trackers"
+        ],
+        "integration_boundary": "vision_ai/tracking.py defines track objects, a SimpleTracker protocol fixture, and a lazy NorfairTracker adapter.",
+        "project_code_responsibility": "Convert tracks to Dota-visible candidates and confidence-aware state.",
+        "do_not_build": [
+          "full custom MOT framework"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#3-跟踪"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "tracking",
+        "owner": "A3",
+        "name": "Multi-object tracking",
+        "phase": "candidate",
+        "install_after_project_inputs": false,
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "state": "blocked_by_project_inputs",
+        "recommended": [
+          {
+            "tool": "ByteTrack",
+            "kind": "unmapped",
+            "available": null
+          },
+          {
+            "tool": "Norfair",
+            "kind": "python_module",
+            "module": "norfair",
+            "available": true,
+            "constraints": {
+              "numpy": "<2"
+            },
+            "version": "2.3.0"
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "Roboflow supervision trackers",
+            "kind": "python_module",
+            "module": "supervision",
+            "available": true,
+            "version": "0.29.1"
+          }
+        ],
+        "blocked_until": [
+          "stable detection_predictions_v1 stream"
+        ],
+        "missing_python_modules": [],
+        "unmapped_tools": [
+          "ByteTrack"
+        ]
+      },
+      {
+        "subsystem_id": "world_detection",
+        "owner": "A3",
+        "name": "World object detection",
+        "phase": "adapter_boundary",
+        "install_after_project_inputs": true,
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "state": "blocked_by_project_inputs",
+        "recommended": [
+          {
+            "tool": "RF-DETR",
+            "kind": "python_module",
+            "module": "rfdetr",
+            "available": false
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "MMDetection",
+            "kind": "python_module",
+            "module": "mmdet",
+            "available": false
+          },
+          {
+            "tool": "YOLOX",
+            "kind": "python_module",
+            "module": "yolox",
+            "available": false
+          },
+          {
+            "tool": "Ultralytics YOLO",
+            "kind": "unmapped",
+            "available": null
+          }
+        ],
+        "blocked_until": [
+          "labeled detection_manifest_v1 samples",
+          "offline detection evaluation baseline"
+        ],
+        "missing_python_modules": [
+          "mmdet",
+          "rfdetr",
+          "yolox"
+        ],
+        "unmapped_tools": [
+          "Ultralytics YOLO"
+        ]
+      }
+    ],
+    "dependency_state_counts": {
+      "blocked_by_project_inputs": 2
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "tracking",
+        "owner": "A3",
+        "state": "blocked_by_project_inputs",
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [],
+        "blocked_until": [
+          "stable detection_predictions_v1 stream"
+        ],
+        "action": "satisfy_project_inputs",
+        "command": null,
+        "reason": "Project inputs or quality gates must be completed before dependency adoption."
+      },
+      {
+        "subsystem_id": "world_detection",
+        "owner": "A3",
+        "state": "blocked_by_project_inputs",
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "recommended_missing_python_modules": [
+          "rfdetr"
+        ],
+        "missing_python_modules": [
+          "mmdet",
+          "rfdetr",
+          "yolox"
+        ],
+        "blocked_until": [
+          "labeled detection_manifest_v1 samples",
+          "offline detection evaluation baseline"
+        ],
+        "action": "satisfy_project_inputs",
+        "command": null,
+        "reason": "Project inputs or quality gates must be completed before dependency adoption."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "satisfy_project_inputs": 2
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "tracking",
+        "owner": "A3",
+        "name": "Multi-object tracking",
+        "state": "blocked_by_project_inputs",
+        "phase": "candidate",
+        "risk_level": "medium",
+        "blocked_until": [
+          "stable detection_predictions_v1 stream"
+        ],
+        "selected_tool": "Norfair",
+        "selected_score": 84,
+        "selected_status": "wait_for_project_inputs",
+        "candidates": [
+          {
+            "tool": "Norfair",
+            "source": "recommended",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "norfair",
+            "available": true,
+            "role": "first_tracking_library",
+            "why": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+            "verification": [
+              "track ID stability on recorded clips",
+              "simple detector-output adapter",
+              "CPU latency per frame"
+            ],
+            "scores": {
+              "technical_fit": 88,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 100
+            },
+            "final_score": 84,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "ByteTrack",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "unmapped",
+            "module": null,
+            "available": null,
+            "role": "mot_algorithm_reference",
+            "why": "Strong MOT algorithm reference, but current project should adopt it after detector prediction streams are stable.",
+            "verification": [
+              "ID switch rate",
+              "adapter complexity",
+              "confidence threshold behavior"
+            ],
+            "scores": {
+              "technical_fit": 80,
+              "availability": 45,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 100
+            },
+            "final_score": 73,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Roboflow supervision trackers",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "supervision",
+            "available": true,
+            "role": "tracking_utility_fallback",
+            "why": "Convenient utilities for datasets and tracking experiments, but not the first core tracking dependency.",
+            "verification": [
+              "tracker API fit",
+              "overlay/debug utility value",
+              "extra dependency footprint"
+            ],
+            "scores": {
+              "technical_fit": 68,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 68,
+            "recommendation_status": "wait_for_project_inputs"
+          }
+        ]
+      },
+      {
+        "subsystem_id": "world_detection",
+        "owner": "A3",
+        "name": "World object detection",
+        "state": "blocked_by_project_inputs",
+        "phase": "adapter_boundary",
+        "risk_level": "medium",
+        "blocked_until": [
+          "labeled detection_manifest_v1 samples",
+          "offline detection evaluation baseline"
+        ],
+        "selected_tool": "RF-DETR",
+        "selected_score": 76,
+        "selected_status": "wait_for_project_inputs",
+        "candidates": [
+          {
+            "tool": "RF-DETR",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "rfdetr",
+            "available": false,
+            "role": "modern_detector_candidate",
+            "why": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+            "verification": [
+              "offline mAP on Dota labels",
+              "small-sample fine-tuning path",
+              "adapter-only inference export"
+            ],
+            "scores": {
+              "technical_fit": 92,
+              "availability": 35,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 100
+            },
+            "final_score": 76,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "YOLOX",
+            "source": "fallback",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "yolox",
+            "available": false,
+            "role": "fast_realtime_detector_candidate",
+            "why": "Good realtime detector candidate for screen observations and a useful speed baseline for local hardware tests.",
+            "verification": [
+              "offline mAP/latency tradeoff",
+              "Windows setup complexity",
+              "prediction export compatibility"
+            ],
+            "scores": {
+              "technical_fit": 82,
+              "availability": 35,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 63,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "MMDetection",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "mmdet",
+            "available": false,
+            "role": "broad_detector_framework",
+            "why": "Mature detector framework with many models, but heavier than a focused adapter experiment and better as the comparison framework.",
+            "verification": [
+              "training config reproducibility",
+              "model zoo fit for Dota classes",
+              "adapter isolation from main loop"
+            ],
+            "scores": {
+              "technical_fit": 78,
+              "availability": 35,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 62,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Ultralytics YOLO",
+            "source": "fallback",
+            "source_index": 2,
+            "kind": "unmapped",
+            "module": null,
+            "available": null,
+            "role": "detector_speed_baseline",
+            "why": "Strong practical detector baseline for latency comparisons, but keep it as a comparison path behind the detector adapter.",
+            "verification": [
+              "offline mAP/latency baseline",
+              "adapter output parity",
+              "Windows install path"
+            ],
+            "scores": {
+              "technical_fit": 74,
+              "availability": 45,
+              "project_timing": 65,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 62,
+            "recommendation_status": "wait_for_project_inputs"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "tracking",
+        "owner": "A3",
+        "selected_tool": "Norfair",
+        "selected_role": "first_tracking_library",
+        "selected_score": 84,
+        "runner_up_score": 73,
+        "score_margin": 11,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+        "adoption_gate": {
+          "status": "wait_for_project_inputs",
+          "ready_to_use": false,
+          "required_before_runtime": [
+            "stable detection_predictions_v1 stream"
+          ]
+        },
+        "verification": [
+          "track ID stability on recorded clips",
+          "simple detector-output adapter",
+          "CPU latency per frame"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "ByteTrack",
+            "score": 73,
+            "role": "mot_algorithm_reference",
+            "status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Roboflow supervision trackers",
+            "score": 68,
+            "role": "tracking_utility_fallback",
+            "status": "wait_for_project_inputs"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria",
+          "project inputs expose accuracy or latency limits",
+          "risk review finds adapter complexity too high"
+        ]
+      },
+      {
+        "subsystem_id": "world_detection",
+        "owner": "A3",
+        "selected_tool": "RF-DETR",
+        "selected_role": "modern_detector_candidate",
+        "selected_score": 76,
+        "runner_up_score": 63,
+        "score_margin": 13,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+        "adoption_gate": {
+          "status": "wait_for_project_inputs",
+          "ready_to_use": false,
+          "required_before_runtime": [
+            "labeled detection_manifest_v1 samples",
+            "offline detection evaluation baseline"
+          ]
+        },
+        "verification": [
+          "offline mAP on Dota labels",
+          "small-sample fine-tuning path",
+          "adapter-only inference export"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "YOLOX",
+            "score": 63,
+            "role": "fast_realtime_detector_candidate",
+            "status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "MMDetection",
+            "score": 62,
+            "role": "broad_detector_framework",
+            "status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Ultralytics YOLO",
+            "score": 62,
+            "role": "detector_speed_baseline",
+            "status": "wait_for_project_inputs"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria",
+          "project inputs expose accuracy or latency limits",
+          "risk review finds adapter complexity too high"
+        ]
+      }
+    ],
+    "agent_execution_units": [
+      {
+        "wave": 4,
+        "priority": 3,
+        "input_id": "detection_manifest",
+        "title": "Detection manifest",
+        "owner": "A2",
+        "affected_agents": [
+          "A2",
+          "A3",
+          "A6"
+        ],
+        "live_required": false,
+        "manual_required": true,
+        "depends_on": [
+          "cvat_frames"
+        ],
+        "first_command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json",
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ]
+      },
+      {
+        "wave": 5,
+        "priority": 5,
+        "input_id": "detection_predictions",
+        "title": "Detection prediction stream",
+        "owner": "A3",
+        "affected_agents": [
+          "A3",
+          "A6"
+        ],
+        "live_required": false,
+        "manual_required": false,
+        "depends_on": [
+          "detection_manifest"
+        ],
+        "first_command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine",
+        "missing_inputs": [
+          "dataset/detection_predictions.json"
+        ]
+      },
+      {
+        "wave": 6,
+        "priority": 6,
+        "input_id": "quality_gates",
+        "title": "Offline quality gate inputs",
+        "owner": "A6",
+        "affected_agents": [
+          "A3",
+          "A6"
+        ],
+        "live_required": false,
+        "manual_required": false,
+        "depends_on": [
+          "observations",
+          "detection_manifest",
+          "detection_predictions",
+          "ocr_samples"
+        ],
+        "first_command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json",
+        "missing_inputs": [
+          "dataset/detection_eval.json",
+          "dataset/validation_summary.json",
+          "observations/summary.json",
+          "observations/policy_replay.json"
+        ]
+      }
+    ],
+    "pipeline_steps": [
+      {
+        "id": "export_detection_predictions",
+        "owner": "A3",
+        "description": "Run detector adapter and export detection_predictions_v1.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "optional_inputs": [
+          "detector_config.json"
+        ],
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "outputs": [
+          "dataset/detection_predictions.json"
+        ],
+        "command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine"
+      },
+      {
+        "id": "summarize_detection_technical_eval",
+        "owner": "A3",
+        "description": "Summarize RF-DETR detector technical fit and next action.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/detection_manifest.json",
+          "dataset/detection_predictions.json",
+          "dataset/detection_eval.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "dataset/detection_manifest.json",
+          "dataset/detection_predictions.json",
+          "dataset/detection_eval.json"
+        ],
+        "outputs": [
+          "docs/detection_technical_eval.json"
+        ],
+        "command": "python tools/summarize_detection_technical_eval.py --manifest dataset/detection_manifest.json --predictions dataset/detection_predictions.json --eval dataset/detection_eval.json --out docs/detection_technical_eval.json"
+      }
+    ],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A3",
+    "name": "Detection/Tracking",
+    "package_status": "in_progress",
+    "dispatch_status": "waiting",
+    "briefing_path": "docs/agent_briefings/A3_briefing.json",
+    "pipeline_counts": {
+      "done": 0,
+      "ready": 0,
+      "blocked": 2
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "phase": "adapter_boundary",
+      "recommended_tools": [
+        "RF-DETR"
+      ],
+      "fallback_tools": [
+        "MMDetection",
+        "YOLOX",
+        "Ultralytics YOLO"
+      ],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "install_after_project_inputs": true,
+      "rationale": "Use RF-DETR as the first detector candidate behind Detector adapters, but defer heavy model/framework installation until labeled samples exist; keep MMDetection and YOLOX as fallback comparisons.",
+      "evidence_urls": [
+        "https://github.com/roboflow/rf-detr",
+        "https://github.com/open-mmlab/mmdetection",
+        "https://github.com/Megvii-BaseDetection/YOLOX"
+      ],
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "phase": "candidate",
+      "recommended_tools": [
+        "ByteTrack",
+        "Norfair"
+      ],
+      "fallback_tools": [
+        "Roboflow supervision trackers"
+      ],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Adopt Norfair behind the existing tracking protocol as the first lightweight MOT implementation; keep SimpleTracker as a protocol fixture and keep Norfair optional because it currently constrains numpy below the opencv-python 5 line.",
+      "evidence_urls": [
+        "https://github.com/ifzhang/ByteTrack",
+        "https://github.com/tryolabs/norfair"
+      ],
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ]
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

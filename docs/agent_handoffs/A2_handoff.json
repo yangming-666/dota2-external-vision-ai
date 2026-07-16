@@ -1,0 +1,564 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A2",
+    "name": "Dataset/Annotation"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A2_dataset_annotation.md",
+    "markdown": "# A2: Dataset/Annotation\n\nStatus: `in_progress`\n\n## Scope\n\nObservation recording, CVAT frame export, detection manifest validation, COCO export.\n\n## Owned Paths\n\n- `record_observations.py`\n- `tools/export_cvat_frames.py`\n- `tools/build_detection_dataset.py`\n- `tools/validate_detection_dataset.py`\n- `tools/summarize_detection_annotation_plan.py`\n- `tools/export_coco_detection.py`\n\n## Not Responsible For\n\n- model training\n- policy\n- real input\n\n## Open Source Stack\n\n- CVAT\n- COCO\n- future supervision\n\n## Deliverables\n\n- observations.jsonl\n- observation_session_v1\n- CVAT frame manifest\n- detection_manifest_v1\n- detection_annotation_plan_v1\n- validation summary\n- COCO annotations\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py`\n\n## Package Safety Boundary\n\n- offline_files_only\n- no_real_input\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "status": "in_progress",
+      "scope": "Observation recording, CVAT frame export, detection manifest validation, COCO export."
+    },
+    "owned_paths": [
+      "record_observations.py",
+      "tools/export_cvat_frames.py",
+      "tools/build_detection_dataset.py",
+      "tools/validate_detection_dataset.py",
+      "tools/summarize_detection_annotation_plan.py",
+      "tools/export_coco_detection.py"
+    ],
+    "not_responsible_for": [
+      "model training",
+      "policy",
+      "real input"
+    ],
+    "deliverables": [
+      "observations.jsonl",
+      "observation_session_v1",
+      "CVAT frame manifest",
+      "detection_manifest_v1",
+      "detection_annotation_plan_v1",
+      "validation summary",
+      "COCO annotations"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py"
+    ],
+    "package_safety_boundary": [
+      "offline_files_only",
+      "no_real_input"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "annotation_dataset",
+        "owner": "A2",
+        "name": "Annotation and dataset conversion",
+        "status": "integrated_baseline",
+        "primary_tools": [
+          "CVAT",
+          "COCO"
+        ],
+        "fallback_tools": [
+          "Label Studio",
+          "Roboflow supervision"
+        ],
+        "integration_boundary": "tools export/import between observations, CVAT frames, detection_manifest_v1, and COCO.",
+        "project_code_responsibility": "Stable manifests, validation, paths, and Dota class labels.",
+        "do_not_build": [
+          "custom annotation platform",
+          "custom training dataset UI"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#5-标注与数据管理"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "annotation_dataset",
+        "owner": "A2",
+        "name": "Annotation and dataset conversion",
+        "phase": "integrated",
+        "install_after_project_inputs": false,
+        "license_review": "verified_permissive",
+        "risk_level": "low",
+        "state": "ready",
+        "recommended": [
+          {
+            "tool": "CVAT",
+            "kind": "external_service_or_format",
+            "available": null
+          },
+          {
+            "tool": "COCO",
+            "kind": "external_service_or_format",
+            "available": null
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "Label Studio",
+            "kind": "external_service_or_format",
+            "available": null
+          },
+          {
+            "tool": "Roboflow supervision",
+            "kind": "python_module",
+            "module": "supervision",
+            "available": true,
+            "version": "0.29.1"
+          }
+        ],
+        "blocked_until": [],
+        "missing_python_modules": [],
+        "unmapped_tools": []
+      }
+    ],
+    "dependency_state_counts": {
+      "ready": 1
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "annotation_dataset",
+        "owner": "A2",
+        "state": "ready",
+        "license_review": "verified_permissive",
+        "risk_level": "low",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [],
+        "blocked_until": [],
+        "action": "none",
+        "command": null,
+        "reason": "No install action is required."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "none": 1
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "annotation_dataset",
+        "owner": "A2",
+        "name": "Annotation and dataset conversion",
+        "state": "ready",
+        "phase": "integrated",
+        "risk_level": "low",
+        "blocked_until": [],
+        "selected_tool": "CVAT",
+        "selected_score": 92,
+        "selected_status": "adopt_or_keep",
+        "candidates": [
+          {
+            "tool": "CVAT",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "external_service_or_format",
+            "module": null,
+            "available": null,
+            "role": "primary_annotation_platform",
+            "why": "Best first annotation tool because it is a mature open-source platform and avoids building a custom labeling UI.",
+            "verification": [
+              "frame export compatibility",
+              "box label workflow",
+              "COCO/detection manifest round trip"
+            ],
+            "scores": {
+              "technical_fit": 88,
+              "availability": 85,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 100
+            },
+            "final_score": 92,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "COCO",
+            "source": "recommended",
+            "source_index": 1,
+            "kind": "external_service_or_format",
+            "module": null,
+            "available": null,
+            "role": "primary_detection_dataset_format",
+            "why": "Best interchange format for detection labels because it is widely supported by detector frameworks and dataset tools.",
+            "verification": [
+              "COCO export validation",
+              "class mapping stability",
+              "bbox coordinate round trip"
+            ],
+            "scores": {
+              "technical_fit": 82,
+              "availability": 85,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 100
+            },
+            "final_score": 90,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "Roboflow supervision",
+            "source": "fallback",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "supervision",
+            "available": true,
+            "role": "dataset_utility_candidate",
+            "why": "Useful for dataset and overlay utilities, but not needed while CVAT/COCO export remains enough.",
+            "verification": [
+              "COCO utility value",
+              "overlay/debug helpers",
+              "dependency footprint"
+            ],
+            "scores": {
+              "technical_fit": 62,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 40
+            },
+            "final_score": 76,
+            "recommendation_status": "fallback_candidate"
+          },
+          {
+            "tool": "Label Studio",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "external_service_or_format",
+            "module": null,
+            "available": null,
+            "role": "annotation_platform_fallback",
+            "why": "Mature open-source annotation fallback, but CVAT remains a better first fit for detection boxes and COCO-oriented workflows.",
+            "verification": [
+              "bbox labeling workflow",
+              "COCO export parity",
+              "local setup overhead"
+            ],
+            "scores": {
+              "technical_fit": 60,
+              "availability": 85,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 40
+            },
+            "final_score": 73,
+            "recommendation_status": "fallback_candidate"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "annotation_dataset",
+        "owner": "A2",
+        "selected_tool": "CVAT",
+        "selected_role": "primary_annotation_platform",
+        "selected_score": 92,
+        "runner_up_score": 90,
+        "score_margin": 2,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first annotation tool because it is a mature open-source platform and avoids building a custom labeling UI.",
+        "adoption_gate": {
+          "status": "adopt_or_keep",
+          "ready_to_use": true,
+          "required_before_runtime": []
+        },
+        "verification": [
+          "frame export compatibility",
+          "box label workflow",
+          "COCO/detection manifest round trip"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "COCO",
+            "score": 90,
+            "role": "primary_detection_dataset_format",
+            "status": "adopt_or_keep"
+          },
+          {
+            "tool": "Roboflow supervision",
+            "score": 76,
+            "role": "dataset_utility_candidate",
+            "status": "fallback_candidate"
+          },
+          {
+            "tool": "Label Studio",
+            "score": 73,
+            "role": "annotation_platform_fallback",
+            "status": "fallback_candidate"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria"
+        ]
+      }
+    ],
+    "agent_execution_units": [
+      {
+        "wave": 1,
+        "priority": 1,
+        "input_id": "recording_readiness",
+        "title": "Dota 2 window and HUD readiness",
+        "owner": "A8",
+        "affected_agents": [
+          "A2",
+          "A8"
+        ],
+        "live_required": true,
+        "manual_required": false,
+        "depends_on": [],
+        "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json",
+        "missing_inputs": [
+          "recording_readiness.json:ready"
+        ]
+      },
+      {
+        "wave": 2,
+        "priority": 2,
+        "input_id": "observations",
+        "title": "Read-only observation corpus",
+        "owner": "A2",
+        "affected_agents": [
+          "A2",
+          "A6"
+        ],
+        "live_required": true,
+        "manual_required": false,
+        "depends_on": [
+          "recording_readiness"
+        ],
+        "first_command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1",
+        "missing_inputs": [
+          "observations/observations.jsonl"
+        ]
+      },
+      {
+        "wave": 3,
+        "priority": 4,
+        "input_id": "cvat_frames",
+        "title": "CVAT frame export",
+        "owner": "A2",
+        "affected_agents": [
+          "A2"
+        ],
+        "live_required": false,
+        "manual_required": false,
+        "depends_on": [
+          "observations"
+        ],
+        "first_command": "python tools/export_cvat_frames.py --input observations --out dataset/cvat_frames --every 5",
+        "missing_inputs": [
+          "dataset/cvat_frames/manifest.json"
+        ]
+      },
+      {
+        "wave": 4,
+        "priority": 3,
+        "input_id": "detection_manifest",
+        "title": "Detection manifest",
+        "owner": "A2",
+        "affected_agents": [
+          "A2",
+          "A3",
+          "A6"
+        ],
+        "live_required": false,
+        "manual_required": true,
+        "depends_on": [
+          "cvat_frames"
+        ],
+        "first_command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json",
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ]
+      }
+    ],
+    "pipeline_steps": [
+      {
+        "id": "record_observations",
+        "owner": "A2",
+        "description": "Record read-only screenshots and observations.",
+        "status": "blocked",
+        "inputs": [
+          "config.local.json",
+          "recording_readiness.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "recording_readiness.json:ready"
+        ],
+        "outputs": [
+          "observations/observations.jsonl",
+          "observations/manifest.json"
+        ],
+        "command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1"
+      },
+      {
+        "id": "export_cvat_frames",
+        "owner": "A2",
+        "description": "Export sampled screenshots for CVAT annotation.",
+        "status": "blocked",
+        "inputs": [
+          "observations/observations.jsonl"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "observations/observations.jsonl"
+        ],
+        "outputs": [
+          "dataset/cvat_frames/manifest.json"
+        ],
+        "command": "python tools/export_cvat_frames.py --input observations --out dataset/cvat_frames --every 5"
+      },
+      {
+        "id": "build_detection_dataset",
+        "owner": "A2",
+        "description": "Build detection_manifest_v1 from CVAT frames and optional annotations.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/cvat_frames/manifest.json"
+        ],
+        "optional_inputs": [
+          "dataset/cvat_annotations.xml"
+        ],
+        "missing_inputs": [
+          "dataset/cvat_frames/manifest.json"
+        ],
+        "outputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json"
+      },
+      {
+        "id": "validate_detection_dataset",
+        "owner": "A2",
+        "description": "Validate detection manifest before training/export.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "outputs": [
+          "dataset/validation_summary.json"
+        ],
+        "command": "python tools/validate_detection_dataset.py --input dataset/detection_manifest.json --out dataset/validation_summary.json"
+      },
+      {
+        "id": "summarize_detection_annotation_plan",
+        "owner": "A2",
+        "description": "Summarize the next CVAT labeling batch for detector evaluation.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "outputs": [
+          "docs/detection_annotation_plan.json"
+        ],
+        "command": "python tools/summarize_detection_annotation_plan.py --manifest dataset/detection_manifest.json --out docs/detection_annotation_plan.json"
+      },
+      {
+        "id": "export_coco_detection",
+        "owner": "A2",
+        "description": "Export COCO annotations for external training stacks.",
+        "status": "blocked",
+        "inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ],
+        "outputs": [
+          "dataset/coco/annotations.json"
+        ],
+        "command": "python tools/export_coco_detection.py --input dataset/detection_manifest.json --out dataset/coco/annotations.json"
+      }
+    ],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A2",
+    "name": "Dataset/Annotation",
+    "package_status": "in_progress",
+    "dispatch_status": "waiting",
+    "briefing_path": "docs/agent_briefings/A2_briefing.json",
+    "pipeline_counts": {
+      "done": 0,
+      "ready": 0,
+      "blocked": 6
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "annotation_dataset",
+      "owner": "A2",
+      "phase": "integrated",
+      "recommended_tools": [
+        "CVAT",
+        "COCO"
+      ],
+      "fallback_tools": [
+        "Label Studio",
+        "Roboflow supervision"
+      ],
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "rationale": "Use CVAT/COCO instead of building an annotation platform or custom training dataset format.",
+      "evidence_urls": [
+        "https://github.com/cvat-ai/cvat",
+        "https://docs.cvat.ai/docs/getting_started/overview/"
+      ],
+      "blocked_until": []
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

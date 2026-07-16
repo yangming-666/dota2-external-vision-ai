@@ -1,0 +1,176 @@
+{
+  "format": "dependency_decisions_v1",
+  "policy": {
+    "evidence_required": true,
+    "technical_fit_required": true,
+    "license_review_advisory_only": true,
+    "no_heavy_framework_in_main_loop": true,
+    "thin_adapters_only": true
+  },
+  "decisions": [
+    {
+      "subsystem_id": "capture",
+      "owner": "A1",
+      "phase": "integrated",
+      "recommended_tools": ["mss", "Pillow ImageGrab"],
+      "fallback_tools": ["DXcam", "windows-capture"],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Keep capture behind ScreenCapture so the backend can be swapped after HUD and data capture stabilize.",
+      "evidence_urls": ["https://github.com/BoboTiG/python-mss", "https://github.com/ra1nty/DXcam"],
+      "blocked_until": []
+    },
+    {
+      "subsystem_id": "annotation_dataset",
+      "owner": "A2",
+      "phase": "integrated",
+      "recommended_tools": ["CVAT", "COCO"],
+      "fallback_tools": ["Label Studio", "Roboflow supervision"],
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "rationale": "Use CVAT/COCO instead of building an annotation platform or custom training dataset format.",
+      "evidence_urls": ["https://github.com/cvat-ai/cvat", "https://docs.cvat.ai/docs/getting_started/overview/"],
+      "blocked_until": []
+    },
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "phase": "adapter_boundary",
+      "recommended_tools": ["RF-DETR"],
+      "fallback_tools": ["MMDetection", "YOLOX", "Ultralytics YOLO"],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "install_after_project_inputs": true,
+      "rationale": "Use RF-DETR as the first detector candidate behind Detector adapters, but defer heavy model/framework installation until labeled samples exist; keep MMDetection and YOLOX as fallback comparisons.",
+      "evidence_urls": ["https://github.com/roboflow/rf-detr", "https://github.com/open-mmlab/mmdetection", "https://github.com/Megvii-BaseDetection/YOLOX"],
+      "blocked_until": ["labeled detection_manifest_v1 samples", "offline detection evaluation baseline"]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "phase": "candidate",
+      "recommended_tools": ["ByteTrack", "Norfair"],
+      "fallback_tools": ["Roboflow supervision trackers"],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Adopt Norfair behind the existing tracking protocol as the first lightweight MOT implementation; keep SimpleTracker as a protocol fixture and keep Norfair optional because it currently constrains numpy below the opencv-python 5 line.",
+      "evidence_urls": ["https://github.com/ifzhang/ByteTrack", "https://github.com/tryolabs/norfair"],
+      "blocked_until": ["stable detection_predictions_v1 stream"]
+    },
+    {
+      "subsystem_id": "hud_ocr",
+      "owner": "A10",
+      "phase": "adapter_boundary",
+      "recommended_tools": ["RapidOCR"],
+      "fallback_tools": ["PaddleOCR", "Tesseract for fixed high-contrast numeric ROIs"],
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "rationale": "Use OCR engines through OCRReader adapters; this project only owns ROI extraction, preprocessing, and evaluation.",
+      "evidence_urls": ["https://github.com/rapidai/rapidocr", "https://github.com/PaddlePaddle/PaddleOCR"],
+      "blocked_until": ["ocr_annotations_v1 labels for current HUD scale"]
+    },
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "phase": "candidate",
+      "recommended_tools": ["pure Python rule functions", "py_trees"],
+      "fallback_tools": ["rule-engine for configurable predicates"],
+      "license_review": "needs_review",
+      "risk_level": "low",
+      "rationale": "Keep policy as testable rules until visible-state confidence is strong enough to justify behavior tree orchestration.",
+      "evidence_urls": ["https://py-trees.readthedocs.io/"],
+      "blocked_until": ["stable GameState confidence fields"]
+    },
+    {
+      "subsystem_id": "input_safety",
+      "owner": "A5",
+      "phase": "integrated",
+      "recommended_tools": ["dry-run backend", "Windows SendInput"],
+      "fallback_tools": ["pyserial HID bridge only for isolated hardware tests"],
+      "license_review": "stdlib_or_internal",
+      "risk_level": "high",
+      "rationale": "Input is intentionally thin and dry-run by default; any real backend must preserve rate limits and safety gates.",
+      "evidence_urls": ["https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendinput", "https://pyserial.readthedocs.io/"],
+      "blocked_until": ["offline quality gates pass", "manual local-practice-only approval"]
+    },
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "phase": "integrated",
+      "recommended_tools": ["Python dataclasses", "typed JSON schemas"],
+      "fallback_tools": ["Pydantic models if schema enforcement grows"],
+      "license_review": "stdlib_or_internal",
+      "risk_level": "low",
+      "rationale": "Use lightweight typed structures until schema complexity requires runtime validation.",
+      "evidence_urls": ["https://docs.python.org/3/library/dataclasses.html", "https://docs.pydantic.dev/"],
+      "blocked_until": []
+    },
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "phase": "candidate",
+      "recommended_tools": ["pytest", "Polars", "DuckDB"],
+      "fallback_tools": ["plain JSON summaries for early prototype", "future Rerun", "future MLflow"],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Keep first reports as JSON; add dataframe, visualization, and experiment tracking only when sample volume justifies them.",
+      "evidence_urls": ["https://docs.pytest.org/", "https://pola.rs/", "https://duckdb.org/docs/"],
+      "blocked_until": ["non-trivial observations.jsonl corpus"]
+    },
+    {
+      "subsystem_id": "research_governance",
+      "owner": "A7",
+      "phase": "integrated",
+      "recommended_tools": ["official documentation", "official repositories", "ADR"],
+      "fallback_tools": ["release notes", "license files"],
+      "license_review": "stdlib_or_internal",
+      "risk_level": "low",
+      "rationale": "Dependency decisions must be evidence-backed before runtime adoption.",
+      "evidence_urls": ["OPEN_SOURCE_STACK_zh_CN.md", "docs/adr/0001-external-vision-ai-architecture.md"],
+      "blocked_until": []
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "phase": "integrated",
+      "recommended_tools": ["Pydantic", "pytest", "ruff"],
+      "fallback_tools": ["Hydra later for experiment matrices", "structlog later for richer logging"],
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "rationale": "Keep config, testing, and validation explicit before adding orchestration frameworks; official license files show the selected tools are permissive for project infrastructure use.",
+      "evidence_urls": [
+        "https://github.com/pydantic/pydantic/blob/main/LICENSE",
+        "https://github.com/pytest-dev/pytest/blob/main/LICENSE",
+        "https://github.com/astral-sh/ruff/blob/main/LICENSE",
+        "https://github.com/facebookresearch/hydra/blob/main/LICENSE",
+        "https://github.com/hynek/structlog/blob/main/LICENSE-MIT",
+        "https://github.com/hynek/structlog/blob/main/LICENSE-APACHE"
+      ],
+      "blocked_until": []
+    },
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "phase": "defer",
+      "recommended_tools": ["asyncio"],
+      "fallback_tools": ["NATS JetStream", "Redis Streams", "Prefect"],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Do not service-split early; keep a single-process prototype until capture/perception/policy need decoupling.",
+      "evidence_urls": ["https://docs.python.org/3/library/asyncio.html", "https://docs.nats.io/nats-concepts/jetstream", "https://redis.io/docs/latest/develop/data-types/streams/", "https://docs.prefect.io/"],
+      "blocked_until": ["measured need for async decoupling"]
+    },
+    {
+      "subsystem_id": "world_detection_ultralytics_fallback",
+      "owner": "A7",
+      "phase": "fallback_only",
+      "recommended_tools": [],
+      "fallback_tools": ["Ultralytics YOLO"],
+      "license_review": "restrictive_requires_approval",
+      "risk_level": "high",
+      "rationale": "Ultralytics can be useful for quick experiments as a fallback benchmark, but RF-DETR/MMDetection/YOLOX remain the first comparison path until labeled samples prove YOLO-style tooling is technically superior for this project.",
+      "evidence_urls": ["https://docs.ultralytics.com/", "https://www.ultralytics.com/license"],
+      "blocked_until": ["main detector stack comparison", "labeled detection_manifest_v1 samples"]
+    }
+  ]
+}

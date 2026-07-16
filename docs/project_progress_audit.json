@@ -1,0 +1,380 @@
+{
+  "format": "project_progress_audit_v1",
+  "valid": true,
+  "source_work_packages": "work_packages.json",
+  "source_open_source_stack": "open_source_stack.json",
+  "source_dependency_decisions": "dependency_decisions.json",
+  "agent_count": 10,
+  "subsystem_count": 12,
+  "pipeline_counts": {
+    "done": 11,
+    "ready": 1,
+    "blocked": 14
+  },
+  "dependency_state_counts": {
+    "blocked_by_project_inputs": 6,
+    "deferred": 1,
+    "ready": 5
+  },
+  "next_ready": [
+    "check_recording_readiness"
+  ],
+  "error_count": 0,
+  "warning_count": 0,
+  "issues": [],
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 5,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {},
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "ready": 1
+      },
+      "dependency_blockers": []
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 15,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {
+        "done": 7
+      },
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "hud_ocr",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "ocr_annotations_v1 labels for current HUD scale"
+          ],
+          "missing_python_modules": [
+            "paddleocr",
+            "pytesseract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 7,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {
+        "blocked": 6
+      },
+      "ready_steps": [],
+      "blocked_steps": [
+        {
+          "id": "record_observations",
+          "missing_inputs": [
+            "recording_readiness.json:ready"
+          ]
+        },
+        {
+          "id": "export_cvat_frames",
+          "missing_inputs": [
+            "observations/observations.jsonl"
+          ]
+        },
+        {
+          "id": "build_detection_dataset",
+          "missing_inputs": [
+            "dataset/cvat_frames/manifest.json"
+          ]
+        },
+        {
+          "id": "validate_detection_dataset",
+          "missing_inputs": [
+            "dataset/detection_manifest.json"
+          ]
+        },
+        {
+          "id": "summarize_detection_annotation_plan",
+          "missing_inputs": [
+            "dataset/detection_manifest.json"
+          ]
+        },
+        {
+          "id": "export_coco_detection",
+          "missing_inputs": [
+            "dataset/detection_manifest.json"
+          ]
+        }
+      ],
+      "dependency_counts": {
+        "ready": 1
+      },
+      "dependency_blockers": []
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "package_status": "in_progress",
+      "subsystem_count": 2,
+      "deliverable_count": 6,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {
+        "blocked": 2
+      },
+      "ready_steps": [],
+      "blocked_steps": [
+        {
+          "id": "export_detection_predictions",
+          "missing_inputs": [
+            "dataset/detection_manifest.json"
+          ]
+        },
+        {
+          "id": "summarize_detection_technical_eval",
+          "missing_inputs": [
+            "dataset/detection_manifest.json",
+            "dataset/detection_predictions.json",
+            "dataset/detection_eval.json"
+          ]
+        }
+      ],
+      "dependency_counts": {
+        "blocked_by_project_inputs": 2
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "tracking",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "stable detection_predictions_v1 stream"
+          ],
+          "missing_python_modules": []
+        },
+        {
+          "subsystem_id": "world_detection",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "labeled detection_manifest_v1 samples",
+            "offline detection evaluation baseline"
+          ],
+          "missing_python_modules": [
+            "mmdet",
+            "rfdetr",
+            "yolox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 5,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {},
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "policy",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "stable GameState confidence fields"
+          ],
+          "missing_python_modules": [
+            "rule_engine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 4,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {},
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "input_safety",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "offline quality gates pass",
+            "manual local-practice-only approval"
+          ],
+          "missing_python_modules": []
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 7,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {
+        "blocked": 5
+      },
+      "ready_steps": [],
+      "blocked_steps": [
+        {
+          "id": "evaluate_observations",
+          "missing_inputs": [
+            "observations/observations.jsonl"
+          ]
+        },
+        {
+          "id": "replay_policy",
+          "missing_inputs": [
+            "observations/observations.jsonl"
+          ]
+        },
+        {
+          "id": "evaluate_detection_predictions",
+          "missing_inputs": [
+            "dataset/detection_manifest.json",
+            "dataset/detection_predictions.json"
+          ]
+        },
+        {
+          "id": "export_detection_overlays",
+          "missing_inputs": [
+            "dataset/detection_manifest.json",
+            "dataset/detection_predictions.json"
+          ]
+        },
+        {
+          "id": "summarize_quality_gates",
+          "missing_inputs": [
+            "dataset/validation_summary.json",
+            "observations/summary.json",
+            "observations/policy_replay.json",
+            "dataset/detection_eval.json"
+          ]
+        }
+      ],
+      "dependency_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "evaluation",
+          "state": "blocked_by_project_inputs",
+          "blocked_until": [
+            "non-trivial observations.jsonl corpus"
+          ],
+          "missing_python_modules": [
+            "mlflow",
+            "rerun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 18,
+      "acceptance_command_count": 3,
+      "safe_acceptance_command_count": 3,
+      "pipeline_counts": {},
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "ready": 1
+      },
+      "dependency_blockers": []
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "package_status": "in_progress",
+      "subsystem_count": 2,
+      "deliverable_count": 63,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {
+        "blocked": 1,
+        "done": 4,
+        "ready": 1
+      },
+      "ready_steps": [
+        {
+          "id": "check_recording_readiness",
+          "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+        }
+      ],
+      "blocked_steps": [
+        {
+          "id": "suggest_config_from_readiness",
+          "missing_inputs": [
+            "recording_readiness.json:phase=roi_mismatch_recalibration_available"
+          ]
+        }
+      ],
+      "dependency_counts": {
+        "deferred": 1,
+        "ready": 1
+      },
+      "dependency_blockers": [
+        {
+          "subsystem_id": "event_bus",
+          "state": "deferred",
+          "blocked_until": [
+            "measured need for async decoupling"
+          ],
+          "missing_python_modules": [
+            "nats",
+            "prefect",
+            "redis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "package_status": "in_progress",
+      "subsystem_count": 1,
+      "deliverable_count": 3,
+      "acceptance_command_count": 1,
+      "safe_acceptance_command_count": 1,
+      "pipeline_counts": {},
+      "ready_steps": [],
+      "blocked_steps": [],
+      "dependency_counts": {
+        "ready": 1
+      },
+      "dependency_blockers": []
+    }
+  ]
+}

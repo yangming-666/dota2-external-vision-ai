@@ -1,0 +1,255 @@
+{
+  "format": "license_review_backlog_v1",
+  "source_dependency_decisions": "dependency_decisions.json",
+  "valid": true,
+  "review_count": 7,
+  "owner_counts": {
+    "A1": 1,
+    "A3": 2,
+    "A4": 1,
+    "A6": 1,
+    "A7": 1,
+    "A8": 1
+  },
+  "review_action_counts": {
+    "advisory_restrictive_review": 1,
+    "review_license": 6
+  },
+  "risk_counts": {
+    "high": 1,
+    "low": 1,
+    "medium": 5
+  },
+  "entries": [
+    {
+      "subsystem_id": "world_detection_ultralytics_fallback",
+      "owner": "A7",
+      "phase": "fallback_only",
+      "license_review": "restrictive_requires_approval",
+      "risk_level": "high",
+      "priority": 100,
+      "review_action": "advisory_restrictive_review",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [],
+      "fallback_tools": [
+        "Ultralytics YOLO"
+      ],
+      "evidence_urls": [
+        "https://docs.ultralytics.com/",
+        "https://www.ultralytics.com/license"
+      ],
+      "blocked_until": [
+        "main detector stack comparison",
+        "labeled detection_manifest_v1 samples"
+      ],
+      "rationale": "Ultralytics can be useful for quick experiments as a fallback benchmark, but RF-DETR/MMDetection/YOLOX remain the first comparison path until labeled samples prove YOLO-style tooling is technically superior for this project.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "capture",
+      "owner": "A1",
+      "phase": "integrated",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "priority": 80,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "mss",
+        "Pillow ImageGrab"
+      ],
+      "fallback_tools": [
+        "DXcam",
+        "windows-capture"
+      ],
+      "evidence_urls": [
+        "https://github.com/BoboTiG/python-mss",
+        "https://github.com/ra1nty/DXcam"
+      ],
+      "blocked_until": [],
+      "rationale": "Keep capture behind ScreenCapture so the backend can be swapped after HUD and data capture stabilize.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "phase": "candidate",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "priority": 80,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "ByteTrack",
+        "Norfair"
+      ],
+      "fallback_tools": [
+        "Roboflow supervision trackers"
+      ],
+      "evidence_urls": [
+        "https://github.com/ifzhang/ByteTrack",
+        "https://github.com/tryolabs/norfair"
+      ],
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ],
+      "rationale": "Adopt Norfair behind the existing tracking protocol as the first lightweight MOT implementation; keep SimpleTracker as a protocol fixture and keep Norfair optional because it currently constrains numpy below the opencv-python 5 line.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "phase": "adapter_boundary",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "priority": 80,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "RF-DETR"
+      ],
+      "fallback_tools": [
+        "MMDetection",
+        "YOLOX",
+        "Ultralytics YOLO"
+      ],
+      "evidence_urls": [
+        "https://github.com/roboflow/rf-detr",
+        "https://github.com/open-mmlab/mmdetection",
+        "https://github.com/Megvii-BaseDetection/YOLOX"
+      ],
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ],
+      "rationale": "Use RF-DETR as the first detector candidate behind Detector adapters, but defer heavy model/framework installation until labeled samples exist; keep MMDetection and YOLOX as fallback comparisons.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "phase": "candidate",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "priority": 80,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "pytest",
+        "Polars",
+        "DuckDB"
+      ],
+      "fallback_tools": [
+        "plain JSON summaries for early prototype",
+        "future Rerun",
+        "future MLflow"
+      ],
+      "evidence_urls": [
+        "https://docs.pytest.org/",
+        "https://pola.rs/",
+        "https://duckdb.org/docs/"
+      ],
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "rationale": "Keep first reports as JSON; add dataframe, visualization, and experiment tracking only when sample volume justifies them.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "phase": "defer",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "priority": 80,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "asyncio"
+      ],
+      "fallback_tools": [
+        "NATS JetStream",
+        "Redis Streams",
+        "Prefect"
+      ],
+      "evidence_urls": [
+        "https://docs.python.org/3/library/asyncio.html",
+        "https://docs.nats.io/nats-concepts/jetstream",
+        "https://redis.io/docs/latest/develop/data-types/streams/",
+        "https://docs.prefect.io/"
+      ],
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "rationale": "Do not service-split early; keep a single-process prototype until capture/perception/policy need decoupling.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    },
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "phase": "candidate",
+      "license_review": "needs_review",
+      "risk_level": "low",
+      "priority": 60,
+      "review_action": "review_license",
+      "advisory_only": true,
+      "blocks_runtime_adoption": false,
+      "runtime_adoption_allowed": true,
+      "recommended_tools": [
+        "pure Python rule functions",
+        "py_trees"
+      ],
+      "fallback_tools": [
+        "rule-engine for configurable predicates"
+      ],
+      "evidence_urls": [
+        "https://py-trees.readthedocs.io/"
+      ],
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "rationale": "Keep policy as testable rules until visible-state confidence is strong enough to justify behavior tree orchestration.",
+      "recommended_next_steps": [
+        "Treat license metadata as advisory for this private technical validation project.",
+        "Prioritize technical fit, Windows compatibility, runtime performance, and adapter simplicity.",
+        "Do not let license metadata block local technical evaluation."
+      ]
+    }
+  ]
+}

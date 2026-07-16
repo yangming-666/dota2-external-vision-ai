@@ -1,0 +1,351 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A5",
+    "name": "Input/Safety"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A5_input_safety.md",
+    "markdown": "# A5: Input/Safety\n\nStatus: `in_progress`\n\n## Scope\n\nAction queue, dry-run backend, SendInput/HID boundary, rate limits, high-risk filtering.\n\n## Owned Paths\n\n- `vision_ai/actions.py`\n- `vision_ai/input_controller.py`\n\n## Not Responsible For\n\n- vision models\n- policy semantics\n\n## Open Source Stack\n\n- dry-run backend\n- Windows SendInput\n- pyserial optional\n\n## Deliverables\n\n- ActionQueue\n- dry-run default\n- rate limit\n- high-risk uncertainty rejection\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_actions.py`\n\n## Package Safety Boundary\n\n- dry_run_by_default\n- rate_limited\n- no_network_match_automation\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A5",
+      "name": "Input/Safety",
+      "status": "in_progress",
+      "scope": "Action queue, dry-run backend, SendInput/HID boundary, rate limits, high-risk filtering."
+    },
+    "owned_paths": [
+      "vision_ai/actions.py",
+      "vision_ai/input_controller.py"
+    ],
+    "not_responsible_for": [
+      "vision models",
+      "policy semantics"
+    ],
+    "deliverables": [
+      "ActionQueue",
+      "dry-run default",
+      "rate limit",
+      "high-risk uncertainty rejection"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_actions.py"
+    ],
+    "package_safety_boundary": [
+      "dry_run_by_default",
+      "rate_limited",
+      "no_network_match_automation"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "input_safety",
+        "owner": "A5",
+        "name": "Native input and safety gating",
+        "status": "protocol_baseline",
+        "primary_tools": [
+          "Windows SendInput",
+          "dry-run backend"
+        ],
+        "fallback_tools": [
+          "pyserial HID bridge only for isolated hardware tests"
+        ],
+        "integration_boundary": "vision_ai/input_controller.py consumes typed Action objects and defaults to dry-run.",
+        "project_code_responsibility": "Rate limits, high-risk filtering, uncertainty rejection, and backend isolation.",
+        "do_not_build": [
+          "kernel drivers",
+          "anti-cheat bypass",
+          "network match automation"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#10-输入安全"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "input_safety",
+        "owner": "A5",
+        "name": "Native input and safety gating",
+        "phase": "integrated",
+        "install_after_project_inputs": false,
+        "license_review": "stdlib_or_internal",
+        "risk_level": "high",
+        "state": "blocked_by_project_inputs",
+        "recommended": [
+          {
+            "tool": "dry-run backend",
+            "kind": "internal_or_stdlib",
+            "available": true
+          },
+          {
+            "tool": "Windows SendInput",
+            "kind": "internal_or_stdlib",
+            "available": true
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "pyserial HID bridge only for isolated hardware tests",
+            "kind": "python_module",
+            "module": "serial",
+            "available": true
+          }
+        ],
+        "blocked_until": [
+          "offline quality gates pass",
+          "manual local-practice-only approval"
+        ],
+        "missing_python_modules": [],
+        "unmapped_tools": []
+      }
+    ],
+    "dependency_state_counts": {
+      "blocked_by_project_inputs": 1
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "input_safety",
+        "owner": "A5",
+        "state": "blocked_by_project_inputs",
+        "license_review": "stdlib_or_internal",
+        "risk_level": "high",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [],
+        "blocked_until": [
+          "offline quality gates pass",
+          "manual local-practice-only approval"
+        ],
+        "action": "satisfy_project_inputs",
+        "command": null,
+        "reason": "Project inputs or quality gates must be completed before dependency adoption."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "satisfy_project_inputs": 1
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "input_safety",
+        "owner": "A5",
+        "name": "Native input and safety gating",
+        "state": "blocked_by_project_inputs",
+        "phase": "integrated",
+        "risk_level": "high",
+        "blocked_until": [
+          "offline quality gates pass",
+          "manual local-practice-only approval"
+        ],
+        "selected_tool": "dry-run backend",
+        "selected_score": 83,
+        "selected_status": "wait_for_project_inputs",
+        "candidates": [
+          {
+            "tool": "dry-run backend",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "internal_or_stdlib",
+            "module": null,
+            "available": true,
+            "role": "default_input_safety_backend",
+            "why": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+            "verification": [
+              "dry-run remains default",
+              "rate limit behavior",
+              "high-risk action rejection"
+            ],
+            "scores": {
+              "technical_fit": 96,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 40,
+              "source_fit": 100
+            },
+            "final_score": 83,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Windows SendInput",
+            "source": "recommended",
+            "source_index": 1,
+            "kind": "internal_or_stdlib",
+            "module": null,
+            "available": true,
+            "role": "gated_local_input_api",
+            "why": "Native Windows input API for isolated local hardware tests only after offline quality gates and explicit local-practice approval.",
+            "verification": [
+              "dry-run fallback",
+              "manual approval gate",
+              "rate-limited action execution"
+            ],
+            "scores": {
+              "technical_fit": 78,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 40,
+              "source_fit": 100
+            },
+            "final_score": 76,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "pyserial HID bridge only for isolated hardware tests",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "serial",
+            "available": true,
+            "role": "isolated_hid_fallback",
+            "why": "Keep as a fallback for separate hardware-loop experiments; it should not be part of the default software path.",
+            "verification": [
+              "separate hardware test profile",
+              "manual approval gate",
+              "no network match automation"
+            ],
+            "scores": {
+              "technical_fit": 45,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 40,
+              "source_fit": 40
+            },
+            "final_score": 56,
+            "recommendation_status": "wait_for_project_inputs"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "input_safety",
+        "owner": "A5",
+        "selected_tool": "dry-run backend",
+        "selected_role": "default_input_safety_backend",
+        "selected_score": 83,
+        "runner_up_score": 76,
+        "score_margin": 7,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+        "adoption_gate": {
+          "status": "wait_for_project_inputs",
+          "ready_to_use": false,
+          "required_before_runtime": [
+            "offline quality gates pass",
+            "manual local-practice-only approval"
+          ]
+        },
+        "verification": [
+          "dry-run remains default",
+          "rate limit behavior",
+          "high-risk action rejection"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "Windows SendInput",
+            "score": 76,
+            "role": "gated_local_input_api",
+            "status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "pyserial HID bridge only for isolated hardware tests",
+            "score": 56,
+            "role": "isolated_hid_fallback",
+            "status": "wait_for_project_inputs"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria",
+          "project inputs expose accuracy or latency limits",
+          "risk review finds adapter complexity too high"
+        ]
+      }
+    ],
+    "agent_execution_units": [],
+    "pipeline_steps": [],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A5",
+    "name": "Input/Safety",
+    "package_status": "in_progress",
+    "dispatch_status": "waiting",
+    "briefing_path": "docs/agent_briefings/A5_briefing.json",
+    "pipeline_counts": {
+      "done": 0,
+      "ready": 0,
+      "blocked": 0
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_actions.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "input_safety",
+      "owner": "A5",
+      "phase": "integrated",
+      "recommended_tools": [
+        "dry-run backend",
+        "Windows SendInput"
+      ],
+      "fallback_tools": [
+        "pyserial HID bridge only for isolated hardware tests"
+      ],
+      "license_review": "stdlib_or_internal",
+      "risk_level": "high",
+      "rationale": "Input is intentionally thin and dry-run by default; any real backend must preserve rate limits and safety gates.",
+      "evidence_urls": [
+        "https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendinput",
+        "https://pyserial.readthedocs.io/"
+      ],
+      "blocked_until": [
+        "offline quality gates pass",
+        "manual local-practice-only approval"
+      ]
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_actions.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

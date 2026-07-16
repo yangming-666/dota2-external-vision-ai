@@ -1,0 +1,659 @@
+{
+  "format": "architecture_execution_map_v1",
+  "valid": true,
+  "source_formats": {
+    "open_source_stack": "open_source_stack_v1",
+    "work_packages": "agent_work_packages_v1",
+    "dependency_decisions": "dependency_decisions_v1",
+    "project_input_plan": "project_input_plan_v1"
+  },
+  "subsystem_count": 12,
+  "agent_count": 10,
+  "issue_count": 0,
+  "issues": [],
+  "subsystems": [
+    {
+      "id": "capture",
+      "name": "Window and screen capture",
+      "owner": "A1",
+      "subsystem_status": "integrated_baseline",
+      "agent_name": "Capture/HUD",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "mss",
+        "Pillow ImageGrab"
+      ],
+      "fallback_tools": [
+        "DXcam",
+        "windows-capture"
+      ],
+      "do_not_build": [
+        "custom desktop duplication implementation",
+        "render hooks"
+      ],
+      "integration_boundary": "vision_ai/screen_capture.py hides capture backend details behind ScreenCapture.",
+      "decision_phase": "integrated",
+      "risk_level": "medium",
+      "blocked_until": [],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py"
+      ],
+      "owned_paths": [
+        "vision_ai/screen_capture.py",
+        "vision_ai/window_utils.py",
+        "vision_ai/hud_layout.py",
+        "calibrate.py"
+      ]
+    },
+    {
+      "id": "annotation_dataset",
+      "name": "Annotation and dataset conversion",
+      "owner": "A2",
+      "subsystem_status": "integrated_baseline",
+      "agent_name": "Dataset/Annotation",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "CVAT",
+        "COCO"
+      ],
+      "fallback_tools": [
+        "Label Studio",
+        "Roboflow supervision"
+      ],
+      "do_not_build": [
+        "custom annotation platform",
+        "custom training dataset UI"
+      ],
+      "integration_boundary": "tools export/import between observations, CVAT frames, detection_manifest_v1, and COCO.",
+      "decision_phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "current_project_inputs": [
+        {
+          "id": "observations",
+          "owner": "A2",
+          "title": "Read-only observation corpus",
+          "live_required": true,
+          "manual_required": false,
+          "depends_on": [
+            "recording_readiness"
+          ]
+        },
+        {
+          "id": "detection_manifest",
+          "owner": "A2",
+          "title": "Detection manifest",
+          "live_required": false,
+          "manual_required": true,
+          "depends_on": [
+            "cvat_frames"
+          ]
+        },
+        {
+          "id": "cvat_frames",
+          "owner": "A2",
+          "title": "CVAT frame export",
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "observations"
+          ]
+        }
+      ],
+      "acceptance_commands": [
+        "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py"
+      ],
+      "owned_paths": [
+        "record_observations.py",
+        "tools/export_cvat_frames.py",
+        "tools/build_detection_dataset.py",
+        "tools/validate_detection_dataset.py",
+        "tools/summarize_detection_annotation_plan.py",
+        "tools/export_coco_detection.py"
+      ]
+    },
+    {
+      "id": "world_detection",
+      "name": "World object detection",
+      "owner": "A3",
+      "subsystem_status": "adapter_boundary",
+      "agent_name": "Detection/Tracking",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "RF-DETR"
+      ],
+      "fallback_tools": [
+        "MMDetection",
+        "YOLOX",
+        "Ultralytics YOLO"
+      ],
+      "do_not_build": [
+        "custom detector framework",
+        "custom training loop"
+      ],
+      "integration_boundary": "vision_ai/detectors adapters expose Detector.detect without importing heavy frameworks in the main loop.",
+      "decision_phase": "adapter_boundary",
+      "risk_level": "medium",
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ],
+      "current_project_inputs": [
+        {
+          "id": "detection_predictions",
+          "owner": "A3",
+          "title": "Detection prediction stream",
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "detection_manifest"
+          ]
+        }
+      ],
+      "acceptance_commands": [
+        "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py"
+      ],
+      "owned_paths": [
+        "vision_ai/detection.py",
+        "vision_ai/detectors/",
+        "vision_ai/tracking.py",
+        "tools/export_detection_predictions.py",
+        "tools/summarize_detection_technical_eval.py"
+      ]
+    },
+    {
+      "id": "tracking",
+      "name": "Multi-object tracking",
+      "owner": "A3",
+      "subsystem_status": "adapter_boundary",
+      "agent_name": "Detection/Tracking",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "ByteTrack",
+        "Norfair"
+      ],
+      "fallback_tools": [
+        "Roboflow supervision trackers"
+      ],
+      "do_not_build": [
+        "full custom MOT framework"
+      ],
+      "integration_boundary": "vision_ai/tracking.py defines track objects, a SimpleTracker protocol fixture, and a lazy NorfairTracker adapter.",
+      "decision_phase": "candidate",
+      "risk_level": "medium",
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ],
+      "current_project_inputs": [
+        {
+          "id": "detection_predictions",
+          "owner": "A3",
+          "title": "Detection prediction stream",
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "detection_manifest"
+          ]
+        }
+      ],
+      "acceptance_commands": [
+        "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py"
+      ],
+      "owned_paths": [
+        "vision_ai/detection.py",
+        "vision_ai/detectors/",
+        "vision_ai/tracking.py",
+        "tools/export_detection_predictions.py",
+        "tools/summarize_detection_technical_eval.py"
+      ]
+    },
+    {
+      "id": "hud_ocr",
+      "name": "HUD OCR",
+      "owner": "A10",
+      "subsystem_status": "rapidocr_lazy_adapter",
+      "agent_name": "HUD OCR",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "RapidOCR",
+        "PaddleOCR"
+      ],
+      "fallback_tools": [
+        "Tesseract for fixed high-contrast numeric ROIs"
+      ],
+      "do_not_build": [
+        "custom OCR engine",
+        "whole-screen OCR strategy"
+      ],
+      "integration_boundary": "vision_ai/ocr_adapters expose OCRReader.read and tools evaluate OCR samples offline.",
+      "decision_phase": "adapter_boundary",
+      "risk_level": "low",
+      "blocked_until": [
+        "ocr_annotations_v1 labels for current HUD scale"
+      ],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py"
+      ],
+      "owned_paths": [
+        "vision_ai/ocr.py",
+        "vision_ai/ocr_adapters/",
+        "vision_ai/hud_roi_extractor.py",
+        "vision_ai/ocr_preprocess.py",
+        "vision_ai/hud_resource_ocr.py",
+        "tools/seed_ocr_annotations.py",
+        "tools/export_ocr_label_sheet.py",
+        "tools/init_ocr_labels.py",
+        "tools/suggest_ocr_labels.py",
+        "tools/summarize_ocr_label_candidates.py",
+        "tools/export_ocr_label_review.py",
+        "tools/apply_ocr_labels.py",
+        "tools/build_ocr_samples.py",
+        "tools/export_ocr_predictions.py",
+        "tools/evaluate_ocr_samples.py",
+        "tools/summarize_ocr_technical_eval.py"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "Policy and decision logic",
+      "owner": "A4",
+      "subsystem_status": "adapter_boundary",
+      "agent_name": "Policy",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "pure Python rule functions",
+        "py_trees"
+      ],
+      "fallback_tools": [
+        "rule-engine for configurable predicates"
+      ],
+      "do_not_build": [
+        "online RL controller before reliable observations",
+        "hidden game-state assumptions"
+      ],
+      "integration_boundary": "vision_ai/policy_rules.py keeps rules testable and confidence-gated; vision_ai/policy_tree.py maps those rules into a py_trees selector.",
+      "decision_phase": "candidate",
+      "risk_level": "low",
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py"
+      ],
+      "owned_paths": [
+        "vision_ai/strategy.py",
+        "vision_ai/policy_rules.py",
+        "vision_ai/policy_tree.py"
+      ]
+    },
+    {
+      "id": "input_safety",
+      "name": "Native input and safety gating",
+      "owner": "A5",
+      "subsystem_status": "protocol_baseline",
+      "agent_name": "Input/Safety",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "Windows SendInput",
+        "dry-run backend"
+      ],
+      "fallback_tools": [
+        "pyserial HID bridge only for isolated hardware tests"
+      ],
+      "do_not_build": [
+        "kernel drivers",
+        "anti-cheat bypass",
+        "network match automation"
+      ],
+      "integration_boundary": "vision_ai/input_controller.py consumes typed Action objects and defaults to dry-run.",
+      "decision_phase": "integrated",
+      "risk_level": "high",
+      "blocked_until": [
+        "offline quality gates pass",
+        "manual local-practice-only approval"
+      ],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_actions.py"
+      ],
+      "owned_paths": [
+        "vision_ai/actions.py",
+        "vision_ai/input_controller.py"
+      ]
+    },
+    {
+      "id": "state_fusion",
+      "name": "Observation state fusion",
+      "owner": "A9",
+      "subsystem_status": "protocol_baseline",
+      "agent_name": "State Fusion",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "Python dataclasses",
+        "typed JSON schemas"
+      ],
+      "fallback_tools": [
+        "Pydantic models if schema enforcement grows"
+      ],
+      "do_not_build": [
+        "hidden game-state readers",
+        "memory-based entity synchronization"
+      ],
+      "integration_boundary": "vision_ai/state_fusion.py converts HUD OCR, detections, and tracks into GameState.",
+      "decision_phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py"
+      ],
+      "owned_paths": [
+        "vision_ai/state_fusion.py",
+        "vision_ai/types.py"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "name": "Offline evaluation and experiment analysis",
+      "owner": "A6",
+      "subsystem_status": "json_baseline",
+      "agent_name": "Evaluation/QA",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "pytest",
+        "Polars",
+        "DuckDB",
+        "future Rerun",
+        "future MLflow"
+      ],
+      "fallback_tools": [
+        "plain JSON summaries for early prototype"
+      ],
+      "do_not_build": [
+        "custom dataframe engine",
+        "custom experiment tracker"
+      ],
+      "integration_boundary": "tools produce JSON summaries, overlays, and quality_gates_v1 without running live game input.",
+      "decision_phase": "candidate",
+      "risk_level": "medium",
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "current_project_inputs": [
+        {
+          "id": "quality_gates",
+          "owner": "A6",
+          "title": "Offline quality gate inputs",
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "observations",
+            "detection_manifest",
+            "detection_predictions",
+            "ocr_samples"
+          ]
+        }
+      ],
+      "acceptance_commands": [
+        "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py"
+      ],
+      "owned_paths": [
+        "tools/evaluate_observations.py",
+        "tools/evaluation_tables.py",
+        "tools/replay_policy.py",
+        "tools/evaluate_detection_predictions.py",
+        "tools/export_detection_overlays.py",
+        "tools/summarize_quality_gates.py",
+        "tests/"
+      ]
+    },
+    {
+      "id": "research_governance",
+      "name": "Open-source research and dependency governance",
+      "owner": "A7",
+      "subsystem_status": "planned",
+      "agent_name": "Research Librarian",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "official documentation",
+        "official repositories"
+      ],
+      "fallback_tools": [
+        "license files",
+        "release notes",
+        "architecture decision records"
+      ],
+      "do_not_build": [
+        "unverified dependency claims",
+        "runtime adoption without documented boundary"
+      ],
+      "integration_boundary": "OPEN_SOURCE_STACK_zh_CN.md and docs/adr record dependency decisions before runtime adoption.",
+      "decision_phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python tools/validate_open_source_stack.py --input open_source_stack.json",
+        "python tools/validate_dependency_decisions.py --input dependency_decisions.json --open-source-stack open_source_stack.json",
+        "python -m pytest tests/test_export_dependency_matrix.py tests/test_export_dependency_install_plan.py tests/test_validate_dependency_install_plan.py tests/test_export_license_review_backlog.py tests/test_validate_license_review_backlog.py tests/test_export_technical_selection_backlog.py tests/test_validate_technical_selection_backlog.py tests/test_export_agent_technical_adoption_plan.py tests/test_next_technical_adoption_action.py tests/test_export_architecture_execution_map.py tests/test_export_tool_selection_scorecard.py tests/test_validate_tool_selection_scorecard.py tests/test_export_tool_selection_decisions.py tests/test_validate_tool_selection_decisions.py"
+      ],
+      "owned_paths": [
+        "OPEN_SOURCE_STACK_zh_CN.md",
+        "dependency_decisions.json",
+        "tools/validate_dependency_decisions.py",
+        "tools/export_dependency_matrix.py",
+        "tools/export_dependency_install_plan.py",
+        "tools/validate_dependency_install_plan.py",
+        "tools/export_license_review_backlog.py",
+        "tools/validate_license_review_backlog.py",
+        "tools/export_technical_selection_backlog.py",
+        "tools/validate_technical_selection_backlog.py",
+        "tools/export_agent_technical_adoption_plan.py",
+        "tools/next_technical_adoption_action.py",
+        "tools/export_architecture_execution_map.py",
+        "tools/export_tool_selection_scorecard.py",
+        "tools/validate_tool_selection_scorecard.py",
+        "tools/export_tool_selection_decisions.py",
+        "tools/validate_tool_selection_decisions.py",
+        "docs/adr/"
+      ]
+    },
+    {
+      "id": "pipeline_infra",
+      "name": "Config, logging, and pipeline infrastructure",
+      "owner": "A8",
+      "subsystem_status": "integrated_baseline",
+      "agent_name": "Pipeline/Infra",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "Pydantic",
+        "pytest",
+        "ruff"
+      ],
+      "fallback_tools": [
+        "Hydra later for large experiment matrices",
+        "structlog later for richer logging"
+      ],
+      "do_not_build": [
+        "custom config parser",
+        "custom test framework"
+      ],
+      "integration_boundary": "vision_ai/config.py, vision_ai/events.py, pyproject.toml, and tools/check_environment.py.",
+      "decision_phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "current_project_inputs": [
+        {
+          "id": "recording_readiness",
+          "owner": "A8",
+          "title": "Dota 2 window and HUD readiness",
+          "live_required": true,
+          "manual_required": false,
+          "depends_on": []
+        }
+      ],
+      "acceptance_commands": [
+        "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py"
+      ],
+      "owned_paths": [
+        "vision_ai/config.py",
+        "vision_ai/events.py",
+        "pyproject.toml",
+        "tools/check_environment.py",
+        "tools/check_code_quality.py",
+        "tools/check_recording_readiness.py",
+        "tools/ensure_dota2_window.py",
+        "tools/run_live_readiness.py",
+        "tools/validate_live_readiness_run.py",
+        "tools/refresh_live_status.py",
+        "tools/export_live_readiness_status.py",
+        "tools/validate_live_readiness_status.py",
+        "tools/validate_live_readiness_probe_run.py",
+        "tools/suggest_config_from_readiness.py",
+        "tools/suggest_config_from_image.py",
+        "tools/apply_config_suggestion.py",
+        "tools/auto_configure_readiness.py",
+        "tools/wait_for_recording_readiness.py",
+        "tools/plan_offline_pipeline.py",
+        "tools/run_pipeline_step.py",
+        "tools/prepare_project_inputs.py",
+        "tools/prepare_detection_annotation_inputs.py",
+        "tools/validate_detection_annotation_input_prep.py",
+        "tools/prepare_ocr_annotation_inputs.py",
+        "tools/validate_ocr_annotation_input_prep.py",
+        "tools/prepare_agent_dependencies.py",
+        "tools/export_project_input_plan.py",
+        "tools/export_remaining_input_gaps.py",
+        "tools/validate_remaining_input_gaps.py",
+        "tools/export_agent_execution_plan.py",
+        "tools/export_agent_execution_queue.py",
+        "tools/export_agent_runbook.py",
+        "tools/run_agent_execution_queue.py",
+        "tools/export_goal_completion_audit.py",
+        "tools/run_ready_agent.py",
+        "tools/next_project_action.py",
+        "tools/audit_project_progress.py",
+        "tools/validate_project_progress_audit.py",
+        "tools/validate_project_input_prepare.py",
+        "tools/advance_project.py",
+        "tools/run_agent_acceptance.py",
+        "tools/export_agent_briefings.py",
+        "tools/export_agent_dispatch.py",
+        "tools/export_agent_handoffs.py",
+        "tools/export_agent_status_report.py",
+        "tools/validate_agent_status_report.py",
+        "tools/export_agent_backlog.py",
+        "tools/validate_agent_backlog.py",
+        "tools/validate_agent_briefings.py",
+        "tools/validate_agent_dispatch.py",
+        "tools/validate_agent_handoffs.py",
+        "tools/validate_agent_execution_queue.py",
+        "tools/validate_agent_acceptance_run.py",
+        "tools/validate_agent_runbook.py",
+        "tools/validate_technical_adoption_alignment.py",
+        "tools/validate_project_entrypoints.py",
+        "tools/validate_project_next_action.py",
+        "tools/validate_goal_completion_audit.py",
+        "tools/validate_project_contracts.py",
+        "tools/validate_agent_artifacts_refresh.py",
+        "tools/refresh_agent_artifacts.py"
+      ]
+    },
+    {
+      "id": "event_bus",
+      "name": "Event bus and workflow orchestration",
+      "owner": "A8",
+      "subsystem_status": "planned",
+      "agent_name": "Pipeline/Infra",
+      "agent_status": "in_progress",
+      "primary_tools": [
+        "asyncio"
+      ],
+      "fallback_tools": [
+        "NATS JetStream",
+        "Redis Streams",
+        "Prefect"
+      ],
+      "do_not_build": [
+        "custom message broker",
+        "queueing full image payloads"
+      ],
+      "integration_boundary": "Keep prototype single-process until capture/perception/policy need decoupling.",
+      "decision_phase": "defer",
+      "risk_level": "medium",
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "current_project_inputs": [],
+      "acceptance_commands": [
+        "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py"
+      ],
+      "owned_paths": [
+        "vision_ai/config.py",
+        "vision_ai/events.py",
+        "pyproject.toml",
+        "tools/check_environment.py",
+        "tools/check_code_quality.py",
+        "tools/check_recording_readiness.py",
+        "tools/ensure_dota2_window.py",
+        "tools/run_live_readiness.py",
+        "tools/validate_live_readiness_run.py",
+        "tools/refresh_live_status.py",
+        "tools/export_live_readiness_status.py",
+        "tools/validate_live_readiness_status.py",
+        "tools/validate_live_readiness_probe_run.py",
+        "tools/suggest_config_from_readiness.py",
+        "tools/suggest_config_from_image.py",
+        "tools/apply_config_suggestion.py",
+        "tools/auto_configure_readiness.py",
+        "tools/wait_for_recording_readiness.py",
+        "tools/plan_offline_pipeline.py",
+        "tools/run_pipeline_step.py",
+        "tools/prepare_project_inputs.py",
+        "tools/prepare_detection_annotation_inputs.py",
+        "tools/validate_detection_annotation_input_prep.py",
+        "tools/prepare_ocr_annotation_inputs.py",
+        "tools/validate_ocr_annotation_input_prep.py",
+        "tools/prepare_agent_dependencies.py",
+        "tools/export_project_input_plan.py",
+        "tools/export_remaining_input_gaps.py",
+        "tools/validate_remaining_input_gaps.py",
+        "tools/export_agent_execution_plan.py",
+        "tools/export_agent_execution_queue.py",
+        "tools/export_agent_runbook.py",
+        "tools/run_agent_execution_queue.py",
+        "tools/export_goal_completion_audit.py",
+        "tools/run_ready_agent.py",
+        "tools/next_project_action.py",
+        "tools/audit_project_progress.py",
+        "tools/validate_project_progress_audit.py",
+        "tools/validate_project_input_prepare.py",
+        "tools/advance_project.py",
+        "tools/run_agent_acceptance.py",
+        "tools/export_agent_briefings.py",
+        "tools/export_agent_dispatch.py",
+        "tools/export_agent_handoffs.py",
+        "tools/export_agent_status_report.py",
+        "tools/validate_agent_status_report.py",
+        "tools/export_agent_backlog.py",
+        "tools/validate_agent_backlog.py",
+        "tools/validate_agent_briefings.py",
+        "tools/validate_agent_dispatch.py",
+        "tools/validate_agent_handoffs.py",
+        "tools/validate_agent_execution_queue.py",
+        "tools/validate_agent_acceptance_run.py",
+        "tools/validate_agent_runbook.py",
+        "tools/validate_technical_adoption_alignment.py",
+        "tools/validate_project_entrypoints.py",
+        "tools/validate_project_next_action.py",
+        "tools/validate_goal_completion_audit.py",
+        "tools/validate_project_contracts.py",
+        "tools/validate_agent_artifacts_refresh.py",
+        "tools/refresh_agent_artifacts.py"
+      ]
+    }
+  ]
+}

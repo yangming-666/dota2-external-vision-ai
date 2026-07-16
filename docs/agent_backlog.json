@@ -1,0 +1,399 @@
+{
+  "format": "agent_backlog_v1",
+  "source_progress_audit": "project_progress_audit_v1",
+  "valid": true,
+  "agent_count": 10,
+  "task_count": 22,
+  "ready_task_count": 1,
+  "blocked_task_count": 21,
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "task_count": 0,
+      "ready_task_count": 0,
+      "blocked_task_count": 0,
+      "tasks": []
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "task_count": 1,
+      "ready_task_count": 0,
+      "blocked_task_count": 1,
+      "tasks": [
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A10",
+          "agent_name": "HUD OCR",
+          "title": "hud_ocr",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "ocr_annotations_v1 labels for current HUD scale"
+            ],
+            "missing_python_modules": [
+              "paddleocr",
+              "pytesseract"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "task_count": 6,
+      "ready_task_count": 0,
+      "blocked_task_count": 6,
+      "tasks": [
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "build_detection_dataset",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/cvat_frames/manifest.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "export_coco_detection",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "export_cvat_frames",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "observations/observations.jsonl"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "record_observations",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "recording_readiness.json:ready"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "summarize_detection_annotation_plan",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A2",
+          "agent_name": "Dataset/Annotation",
+          "title": "validate_detection_dataset",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "task_count": 4,
+      "ready_task_count": 0,
+      "blocked_task_count": 4,
+      "tasks": [
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A3",
+          "agent_name": "Detection/Tracking",
+          "title": "tracking",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "stable detection_predictions_v1 stream"
+            ],
+            "missing_python_modules": []
+          }
+        },
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A3",
+          "agent_name": "Detection/Tracking",
+          "title": "world_detection",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "labeled detection_manifest_v1 samples",
+              "offline detection evaluation baseline"
+            ],
+            "missing_python_modules": [
+              "mmdet",
+              "rfdetr",
+              "yolox"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A3",
+          "agent_name": "Detection/Tracking",
+          "title": "export_detection_predictions",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A3",
+          "agent_name": "Detection/Tracking",
+          "title": "summarize_detection_technical_eval",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json",
+              "dataset/detection_predictions.json",
+              "dataset/detection_eval.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "task_count": 1,
+      "ready_task_count": 0,
+      "blocked_task_count": 1,
+      "tasks": [
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A4",
+          "agent_name": "Policy",
+          "title": "policy",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "stable GameState confidence fields"
+            ],
+            "missing_python_modules": [
+              "rule_engine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "task_count": 1,
+      "ready_task_count": 0,
+      "blocked_task_count": 1,
+      "tasks": [
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A5",
+          "agent_name": "Input/Safety",
+          "title": "input_safety",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "offline quality gates pass",
+              "manual local-practice-only approval"
+            ],
+            "missing_python_modules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "task_count": 6,
+      "ready_task_count": 0,
+      "blocked_task_count": 6,
+      "tasks": [
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "evaluation",
+          "priority": 70,
+          "detail": {
+            "state": "blocked_by_project_inputs",
+            "blocked_until": [
+              "non-trivial observations.jsonl corpus"
+            ],
+            "missing_python_modules": [
+              "mlflow",
+              "rerun"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "evaluate_detection_predictions",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json",
+              "dataset/detection_predictions.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "evaluate_observations",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "observations/observations.jsonl"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "export_detection_overlays",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/detection_manifest.json",
+              "dataset/detection_predictions.json"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "replay_policy",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "observations/observations.jsonl"
+            ]
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A6",
+          "agent_name": "Evaluation/QA",
+          "title": "summarize_quality_gates",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "dataset/validation_summary.json",
+              "observations/summary.json",
+              "observations/policy_replay.json",
+              "dataset/detection_eval.json"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "task_count": 0,
+      "ready_task_count": 0,
+      "blocked_task_count": 0,
+      "tasks": []
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "task_count": 3,
+      "ready_task_count": 1,
+      "blocked_task_count": 2,
+      "tasks": [
+        {
+          "kind": "ready_pipeline_step",
+          "agent_id": "A8",
+          "agent_name": "Pipeline/Infra",
+          "title": "check_recording_readiness",
+          "priority": 100,
+          "detail": {
+            "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+          }
+        },
+        {
+          "kind": "blocked_pipeline_step",
+          "agent_id": "A8",
+          "agent_name": "Pipeline/Infra",
+          "title": "suggest_config_from_readiness",
+          "priority": 50,
+          "detail": {
+            "missing_inputs": [
+              "recording_readiness.json:phase=roi_mismatch_recalibration_available"
+            ]
+          }
+        },
+        {
+          "kind": "dependency_blocker",
+          "agent_id": "A8",
+          "agent_name": "Pipeline/Infra",
+          "title": "event_bus",
+          "priority": 40,
+          "detail": {
+            "state": "deferred",
+            "blocked_until": [
+              "measured need for async decoupling"
+            ],
+            "missing_python_modules": [
+              "nats",
+              "prefect",
+              "redis"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "task_count": 0,
+      "ready_task_count": 0,
+      "blocked_task_count": 0,
+      "tasks": []
+    }
+  ]
+}

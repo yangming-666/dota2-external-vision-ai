@@ -1,0 +1,384 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A1",
+    "name": "Capture/HUD"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A1_capture_hud.md",
+    "markdown": "# A1: Capture/HUD\n\nStatus: `in_progress`\n\n## Scope\n\nDota 2 window capture, HUD layout, health/mana bars, HUD ROI calibration.\n\n## Owned Paths\n\n- `vision_ai/screen_capture.py`\n- `vision_ai/window_utils.py`\n- `vision_ai/hud_layout.py`\n- `calibrate.py`\n\n## Not Responsible For\n\n- policy\n- input backends\n- model training\n\n## Open Source Stack\n\n- mss\n- Pillow ImageGrab\n- future DXcam\n\n## Deliverables\n\n- HUD layout schema\n- automatic Dota 2 window wait\n- multi-monitor window capture\n- multi-monitor window diagnostics\n- calibration preview\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py`\n\n## Package Safety Boundary\n\n- no_hooks\n- no_process_memory_read\n- screen_capture_only\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "status": "in_progress",
+      "scope": "Dota 2 window capture, HUD layout, health/mana bars, HUD ROI calibration."
+    },
+    "owned_paths": [
+      "vision_ai/screen_capture.py",
+      "vision_ai/window_utils.py",
+      "vision_ai/hud_layout.py",
+      "calibrate.py"
+    ],
+    "not_responsible_for": [
+      "policy",
+      "input backends",
+      "model training"
+    ],
+    "deliverables": [
+      "HUD layout schema",
+      "automatic Dota 2 window wait",
+      "multi-monitor window capture",
+      "multi-monitor window diagnostics",
+      "calibration preview"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py"
+    ],
+    "package_safety_boundary": [
+      "no_hooks",
+      "no_process_memory_read",
+      "screen_capture_only"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "capture",
+        "owner": "A1",
+        "name": "Window and screen capture",
+        "status": "integrated_baseline",
+        "primary_tools": [
+          "mss",
+          "Pillow ImageGrab"
+        ],
+        "fallback_tools": [
+          "DXcam",
+          "windows-capture"
+        ],
+        "integration_boundary": "vision_ai/screen_capture.py hides capture backend details behind ScreenCapture.",
+        "project_code_responsibility": "Dota 2 window selection, wait logic, ROI capture, frame timestamping.",
+        "do_not_build": [
+          "custom desktop duplication implementation",
+          "render hooks"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#1-窗口截图"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "capture",
+        "owner": "A1",
+        "name": "Window and screen capture",
+        "phase": "integrated",
+        "install_after_project_inputs": false,
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "state": "ready",
+        "recommended": [
+          {
+            "tool": "mss",
+            "kind": "python_module",
+            "module": "mss",
+            "available": true,
+            "version": "10.2.0"
+          },
+          {
+            "tool": "Pillow ImageGrab",
+            "kind": "python_module",
+            "module": "PIL",
+            "available": true
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "DXcam",
+            "kind": "python_module",
+            "module": "dxcam",
+            "available": true,
+            "version": "0.3.0"
+          },
+          {
+            "tool": "windows-capture",
+            "kind": "python_module",
+            "module": "windows_capture",
+            "available": false
+          }
+        ],
+        "blocked_until": [],
+        "missing_python_modules": [
+          "windows_capture"
+        ],
+        "unmapped_tools": []
+      }
+    ],
+    "dependency_state_counts": {
+      "ready": 1
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "capture",
+        "owner": "A1",
+        "state": "ready",
+        "license_review": "needs_review",
+        "risk_level": "medium",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [
+          "windows_capture"
+        ],
+        "blocked_until": [],
+        "action": "none",
+        "command": null,
+        "reason": "No install action is required."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "none": 1
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "capture",
+        "owner": "A1",
+        "name": "Window and screen capture",
+        "state": "ready",
+        "phase": "integrated",
+        "risk_level": "medium",
+        "blocked_until": [],
+        "selected_tool": "mss",
+        "selected_score": 88,
+        "selected_status": "adopt_or_keep",
+        "candidates": [
+          {
+            "tool": "mss",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "mss",
+            "available": true,
+            "role": "primary_window_capture_backend",
+            "why": "Best first capture backend because it is lightweight, already available, and keeps multi-monitor screenshots behind the ScreenCapture adapter.",
+            "verification": [
+              "Dota window crop correctness",
+              "multi-monitor selection",
+              "missing-window fallback"
+            ],
+            "scores": {
+              "technical_fit": 78,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 70,
+              "source_fit": 100
+            },
+            "final_score": 88,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "Pillow ImageGrab",
+            "source": "recommended",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "PIL",
+            "available": true,
+            "role": "capture_fallback_backend",
+            "why": "Useful fallback capture path through Pillow, but mss remains the preferred backend for local screen capture throughput.",
+            "verification": [
+              "capture parity with mss",
+              "Windows availability",
+              "ROI crop compatibility"
+            ],
+            "scores": {
+              "technical_fit": 66,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 70,
+              "source_fit": 100
+            },
+            "final_score": 84,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "DXcam",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "dxcam",
+            "available": true,
+            "role": "capture_performance_candidate",
+            "why": "Good follow-up capture backend if mss/Pillow latency becomes the bottleneck on Windows multi-monitor capture.",
+            "verification": [
+              "Dota window crop latency",
+              "multi-monitor correctness",
+              "fallback behavior when the game window is missing"
+            ],
+            "scores": {
+              "technical_fit": 64,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 74,
+            "recommendation_status": "fallback_candidate"
+          },
+          {
+            "tool": "windows-capture",
+            "source": "fallback",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "windows_capture",
+            "available": false,
+            "role": "capture_backend_later",
+            "why": "Windows-native capture candidate, best evaluated only after the existing mss baseline has measured latency limits.",
+            "verification": [
+              "window selection API fit",
+              "frame latency",
+              "adapter complexity"
+            ],
+            "scores": {
+              "technical_fit": 60,
+              "availability": 35,
+              "project_timing": 100,
+              "risk_fit": 70,
+              "source_fit": 40
+            },
+            "final_score": 63,
+            "recommendation_status": "install_or_adapter_eval"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "capture",
+        "owner": "A1",
+        "selected_tool": "mss",
+        "selected_role": "primary_window_capture_backend",
+        "selected_score": 88,
+        "runner_up_score": 84,
+        "score_margin": 4,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first capture backend because it is lightweight, already available, and keeps multi-monitor screenshots behind the ScreenCapture adapter.",
+        "adoption_gate": {
+          "status": "adopt_or_keep",
+          "ready_to_use": true,
+          "required_before_runtime": []
+        },
+        "verification": [
+          "Dota window crop correctness",
+          "multi-monitor selection",
+          "missing-window fallback"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "Pillow ImageGrab",
+            "score": 84,
+            "role": "capture_fallback_backend",
+            "status": "adopt_or_keep"
+          },
+          {
+            "tool": "DXcam",
+            "score": 74,
+            "role": "capture_performance_candidate",
+            "status": "fallback_candidate"
+          },
+          {
+            "tool": "windows-capture",
+            "score": 63,
+            "role": "capture_backend_later",
+            "status": "install_or_adapter_eval"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria",
+          "risk review finds adapter complexity too high"
+        ]
+      }
+    ],
+    "agent_execution_units": [],
+    "pipeline_steps": [],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A1",
+    "name": "Capture/HUD",
+    "package_status": "in_progress",
+    "dispatch_status": "waiting",
+    "briefing_path": "docs/agent_briefings/A1_briefing.json",
+    "pipeline_counts": {
+      "done": 0,
+      "ready": 0,
+      "blocked": 0
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "capture",
+      "owner": "A1",
+      "phase": "integrated",
+      "recommended_tools": [
+        "mss",
+        "Pillow ImageGrab"
+      ],
+      "fallback_tools": [
+        "DXcam",
+        "windows-capture"
+      ],
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "rationale": "Keep capture behind ScreenCapture so the backend can be swapped after HUD and data capture stabilize.",
+      "evidence_urls": [
+        "https://github.com/BoboTiG/python-mss",
+        "https://github.com/ra1nty/DXcam"
+      ],
+      "blocked_until": []
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

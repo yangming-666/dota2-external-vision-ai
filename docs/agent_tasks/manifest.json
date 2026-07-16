@@ -1,0 +1,58 @@
+{
+  "format": "agent_task_cards_v1",
+  "source": "work_packages.json",
+  "output_dir": "docs/agent_tasks",
+  "card_count": 10,
+  "cards": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "path": "docs/agent_tasks/A1_capture_hud.md"
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "path": "docs/agent_tasks/A2_dataset_annotation.md"
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "path": "docs/agent_tasks/A3_detection_tracking.md"
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "path": "docs/agent_tasks/A4_policy.md"
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "path": "docs/agent_tasks/A5_input_safety.md"
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "path": "docs/agent_tasks/A6_evaluation_qa.md"
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "path": "docs/agent_tasks/A7_research_librarian.md"
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "path": "docs/agent_tasks/A8_pipeline_infra.md"
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "path": "docs/agent_tasks/A9_state_fusion.md"
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "path": "docs/agent_tasks/A10_hud_ocr.md"
+    }
+  ]
+}

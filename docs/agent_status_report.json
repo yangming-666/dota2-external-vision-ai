@@ -1,0 +1,724 @@
+{
+  "format": "agent_status_report_v1",
+  "source_dispatch": "docs/agent_dispatch.json",
+  "source_briefings": "docs/agent_briefings/manifest.json",
+  "source_handoffs": "docs/agent_handoffs/manifest.json",
+  "agent_count": 10,
+  "status_counts": {
+    "waiting": 8,
+    "pipeline_done": 1,
+    "ready": 1
+  },
+  "next_ready_agents": [
+    "A8"
+  ],
+  "dependency_install_action_counts": {
+    "none": 5,
+    "satisfy_project_inputs": 6,
+    "defer": 1
+  },
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py"
+      ],
+      "deliverables": [
+        "HUD layout schema",
+        "automatic Dota 2 window wait",
+        "multi-monitor window capture",
+        "multi-monitor window diagnostics",
+        "calibration preview"
+      ],
+      "deliverable_count": 5,
+      "dependency_state_counts": {
+        "ready": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "none": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": []
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A1_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A1_handoff.json"
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "status": "pipeline_done",
+      "dispatch_status": "pipeline_done",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 7,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py"
+      ],
+      "deliverables": [
+        "OCR reader protocol",
+        "RapidOCR lazy adapter",
+        "OCR annotation seeding from calibrated HUD ROI",
+        "OCR label sheet export",
+        "OCR labels CSV initialization",
+        "OCR label candidate suggestions",
+        "OCR crop preprocessing comparison",
+        "HUD resource OCR parser",
+        "OCR label candidate summary",
+        "OCR label review page",
+        "OCR manual labels application",
+        "ocr_samples_v1",
+        "ocr_predictions_v1",
+        "OCR eval",
+        "ocr_technical_eval_v1"
+      ],
+      "deliverable_count": 15,
+      "dependency_state_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "satisfy_project_inputs": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "hud_ocr",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "ocr_annotations_v1 labels for current HUD scale"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A10_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A10_handoff.json"
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 6
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py"
+      ],
+      "deliverables": [
+        "observations.jsonl",
+        "observation_session_v1",
+        "CVAT frame manifest",
+        "detection_manifest_v1",
+        "detection_annotation_plan_v1",
+        "validation summary",
+        "COCO annotations"
+      ],
+      "deliverable_count": 7,
+      "dependency_state_counts": {
+        "ready": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "none": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": []
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A2_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A2_handoff.json"
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 2
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py"
+      ],
+      "deliverables": [
+        "Detector protocol",
+        "adapter stubs",
+        "simple tracker protocol fixture",
+        "NorfairTracker adapter",
+        "detection_predictions_v1",
+        "detection_technical_eval_v1"
+      ],
+      "deliverable_count": 6,
+      "dependency_state_counts": {
+        "blocked_by_project_inputs": 2
+      },
+      "dependency_install": {
+        "action_counts": {
+          "satisfy_project_inputs": 2
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "tracking",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "stable detection_predictions_v1 stream"
+            ]
+          },
+          {
+            "subsystem_id": "world_detection",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "labeled detection_manifest_v1 samples",
+              "offline detection evaluation baseline"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A3_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A3_handoff.json"
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py"
+      ],
+      "deliverables": [
+        "retreat rule",
+        "attack candidate rule",
+        "idle camera rule",
+        "strategy orchestration",
+        "py_trees selector adapter"
+      ],
+      "deliverable_count": 5,
+      "dependency_state_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "satisfy_project_inputs": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "policy",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "stable GameState confidence fields"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A4_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A4_handoff.json"
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_actions.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_actions.py"
+      ],
+      "deliverables": [
+        "ActionQueue",
+        "dry-run default",
+        "rate limit",
+        "high-risk uncertainty rejection"
+      ],
+      "deliverable_count": 4,
+      "dependency_state_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "satisfy_project_inputs": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "input_safety",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "offline quality gates pass",
+              "manual local-practice-only approval"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_actions.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A5_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A5_handoff.json"
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 5
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py"
+      ],
+      "deliverables": [
+        "observation summary",
+        "Polars/DuckDB evaluation table helper",
+        "policy replay summary",
+        "detection metrics",
+        "overlay images",
+        "supervision overlay backend",
+        "quality_gates_v1"
+      ],
+      "deliverable_count": 7,
+      "dependency_state_counts": {
+        "blocked_by_project_inputs": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "satisfy_project_inputs": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "evaluation",
+            "action": "satisfy_project_inputs",
+            "reason": "Project inputs or quality gates must be completed before dependency adoption.",
+            "blocked_until": [
+              "non-trivial observations.jsonl corpus"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A6_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A6_handoff.json"
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 3,
+        "safe_command_count": 3,
+        "commands": [
+          {
+            "command": "python tools/validate_open_source_stack.py --input open_source_stack.json",
+            "safe_to_execute": true,
+            "status": "planned"
+          },
+          {
+            "command": "python tools/validate_dependency_decisions.py --input dependency_decisions.json --open-source-stack open_source_stack.json",
+            "safe_to_execute": true,
+            "status": "planned"
+          },
+          {
+            "command": "python -m pytest tests/test_export_dependency_matrix.py tests/test_export_dependency_install_plan.py tests/test_validate_dependency_install_plan.py tests/test_export_license_review_backlog.py tests/test_validate_license_review_backlog.py tests/test_export_technical_selection_backlog.py tests/test_validate_technical_selection_backlog.py tests/test_export_agent_technical_adoption_plan.py tests/test_next_technical_adoption_action.py tests/test_export_architecture_execution_map.py tests/test_export_tool_selection_scorecard.py tests/test_validate_tool_selection_scorecard.py tests/test_export_tool_selection_decisions.py tests/test_validate_tool_selection_decisions.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python tools/validate_open_source_stack.py --input open_source_stack.json",
+        "python tools/validate_dependency_decisions.py --input dependency_decisions.json --open-source-stack open_source_stack.json",
+        "python -m pytest tests/test_export_dependency_matrix.py tests/test_export_dependency_install_plan.py tests/test_validate_dependency_install_plan.py tests/test_export_license_review_backlog.py tests/test_validate_license_review_backlog.py tests/test_export_technical_selection_backlog.py tests/test_validate_technical_selection_backlog.py tests/test_export_agent_technical_adoption_plan.py tests/test_next_technical_adoption_action.py tests/test_export_architecture_execution_map.py tests/test_export_tool_selection_scorecard.py tests/test_validate_tool_selection_scorecard.py tests/test_export_tool_selection_decisions.py tests/test_validate_tool_selection_decisions.py"
+      ],
+      "deliverables": [
+        "open-source stack matrix",
+        "dependency_decisions_v1",
+        "dependency_capability_matrix_v1",
+        "dependency_install_plan_v1",
+        "dependency_install_plan_validation_v1",
+        "license_review_backlog_v1",
+        "license_review_backlog_validation_v1",
+        "technical_selection_backlog_v1",
+        "technical_selection_backlog_validation_v1",
+        "agent_technical_adoption_plan_v1",
+        "technical_adoption_next_action_v1",
+        "architecture_execution_map_v1",
+        "tool_selection_scorecard_v1",
+        "tool_selection_scorecard_validation_v1",
+        "tool_selection_decisions_v1",
+        "tool_selection_decisions_validation_v1",
+        "technical-fit decision notes",
+        "architecture decision records"
+      ],
+      "deliverable_count": 18,
+      "dependency_state_counts": {
+        "ready": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "none": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": []
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python tools/validate_open_source_stack.py --input open_source_stack.json",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A7_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A7_handoff.json"
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "status": "ready",
+      "dispatch_status": "ready",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 4,
+        "ready": 1,
+        "blocked": 1
+      },
+      "ready_step": {
+        "id": "check_recording_readiness",
+        "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+        "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+      },
+      "ready_pipeline_steps": [
+        {
+          "id": "check_recording_readiness",
+          "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+          "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+        }
+      ],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py"
+      ],
+      "deliverables": [
+        "typed AppConfig",
+        "vision_ai_event_v1",
+        "pyproject config",
+        "environment_check_v1",
+        "code_quality_check_v1",
+        "recording_readiness_v1",
+        "dota2_window_ensure_v1",
+        "live_readiness_run_v1",
+        "live_readiness_run_validation_v1",
+        "live_status_refresh_v1",
+        "live_readiness_status_v1",
+        "live_readiness_status_validation_v1",
+        "live_readiness_probe_run_validation_v1",
+        "recording_readiness_display_diagnostics_v1",
+        "config_suggestion_from_readiness_v1",
+        "config_suggestion_from_image_entrypoint",
+        "config_suggestion_apply_v1",
+        "config_suggestion_rollback_v1",
+        "recording_readiness_auto_configure_v1",
+        "recording_readiness_wait_v1",
+        "offline_pipeline_plan_v1",
+        "pipeline_step_run_v1",
+        "project_input_prepare_v1",
+        "project_input_prepare_validation_v1",
+        "detection_annotation_input_prep_v1",
+        "detection_annotation_input_prep_validation_v1",
+        "ocr_annotation_input_prep_v1",
+        "ocr_annotation_input_prep_validation_v1",
+        "agent_dependency_prepare_v1",
+        "project_input_plan_v1",
+        "remaining_input_gaps_v1",
+        "remaining_input_gaps_validation_v1",
+        "agent_execution_plan_v1",
+        "agent_execution_queue_v1",
+        "agent_runbook_v1",
+        "agent_execution_queue_run_v1",
+        "goal_completion_audit_v1",
+        "ready_agent_run_v1",
+        "project_next_action_v1",
+        "project_progress_audit_v1",
+        "project_progress_audit_validation_v1",
+        "project_advance_v1",
+        "agent_acceptance_plan_v1",
+        "agent_briefing_v1",
+        "agent_dispatch_board_v1",
+        "agent_handoff_v1",
+        "agent_status_report_v1",
+        "agent_status_report_validation_v1",
+        "agent_backlog_v1",
+        "agent_backlog_validation_v1",
+        "agent_briefings_validation_v1",
+        "agent_dispatch_validation_v1",
+        "agent_handoffs_validation_v1",
+        "agent_execution_queue_validation_v1",
+        "agent_acceptance_run_validation_v1",
+        "agent_runbook_validation_v1",
+        "technical_adoption_alignment_validation_v1",
+        "project_entrypoints_validation_v1",
+        "project_next_action_validation_v1",
+        "goal_completion_audit_validation_v1",
+        "project_contracts_validation_v1",
+        "agent_artifacts_refresh_validation_v1",
+        "agent_artifacts_refresh_v1"
+      ],
+      "deliverable_count": 63,
+      "dependency_state_counts": {
+        "deferred": 1,
+        "ready": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "defer": 1,
+          "none": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": [
+          {
+            "subsystem_id": "event_bus",
+            "action": "defer",
+            "reason": "Dependency is intentionally deferred by architecture decision.",
+            "blocked_until": [
+              "measured need for async decoupling"
+            ]
+          }
+        ]
+      },
+      "recommended_next_action": {
+        "kind": "pipeline_step",
+        "id": "check_recording_readiness",
+        "command": "python tools/run_live_readiness.py --config config.local.json --window-out dota2_window_ensure.json --window-diagnostics live_window_diagnostics.json --window-timeout 120 --window-poll-interval 2 --stable-window-checks 2 --launch-window --readiness recording_readiness.json --history recording_readiness_history.jsonl --debug-dir readiness_debug --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --auto-configure-out readiness_auto_configure.json --timeout 0 --poll-interval 2 --record-seconds 300 --record-fps 1 --max-reconfigurations 1 --execute-recording --out live_readiness_run.json",
+        "reason": "Wait for Dota 2 HUD readiness, auto-apply safe config suggestions, then record observations."
+      },
+      "briefing_path": "docs/agent_briefings/A8_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A8_handoff.json"
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "status": "waiting",
+      "dispatch_status": "waiting",
+      "package_status": "in_progress",
+      "pipeline_counts": {
+        "done": 0,
+        "ready": 0,
+        "blocked": 0
+      },
+      "ready_step": null,
+      "ready_pipeline_steps": [],
+      "acceptance": {
+        "command_count": 1,
+        "safe_command_count": 1,
+        "commands": [
+          {
+            "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+            "safe_to_execute": true,
+            "status": "planned"
+          }
+        ]
+      },
+      "acceptance_commands": [
+        "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py"
+      ],
+      "deliverables": [
+        "state_fusion_v1",
+        "FusionMetadata",
+        "tracks/detections to visible enemies"
+      ],
+      "deliverable_count": 3,
+      "dependency_state_counts": {
+        "ready": 1
+      },
+      "dependency_install": {
+        "action_counts": {
+          "none": 1
+        },
+        "install_commands": [],
+        "non_install_blockers": []
+      },
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      },
+      "briefing_path": "docs/agent_briefings/A9_briefing.json",
+      "handoff_path": "docs/agent_handoffs/A9_handoff.json"
+    }
+  ]
+}

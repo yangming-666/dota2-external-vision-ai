@@ -1,0 +1,118 @@
+{
+  "format": "project_advance_v1",
+  "execute": false,
+  "refresh": false,
+  "valid": true,
+  "recommended": {
+    "kind": "agent_execution_queue",
+    "id": "live_readiness",
+    "owner": "A8",
+    "owner_name": "Pipeline/Infra",
+    "description": "Run the live readiness queue for Dota 2 HUD auto-configuration and observation prep.",
+    "command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+    "safe_to_execute": true,
+    "reason": "Runs the unified live readiness queue, which waits for a Dota 2 in-game HUD, auto-repairs safe HUD ROI config, and records observations through the guarded path."
+  },
+  "next_action": {
+    "format": "project_next_action_v1",
+    "source_work_packages": "work_packages.json",
+    "source_pipeline_plan": "offline_pipeline_plan_v1",
+    "pipeline_counts": {
+      "done": 5,
+      "ready": 1,
+      "blocked": 20
+    },
+    "ready_step_count": 1,
+    "blocked_step_count": 20,
+    "recommended": {
+      "kind": "agent_execution_queue",
+      "id": "live_readiness",
+      "owner": "A8",
+      "owner_name": "Pipeline/Infra",
+      "description": "Run the live readiness queue for Dota 2 HUD auto-configuration and observation prep.",
+      "command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+      "safe_to_execute": true,
+      "reason": "Runs the unified live readiness queue, which waits for a Dota 2 in-game HUD, auto-repairs safe HUD ROI config, and records observations through the guarded path."
+    },
+    "ready_alternatives": [
+      {
+        "id": "check_recording_readiness",
+        "owner": "A8",
+        "owner_name": "Pipeline/Infra",
+        "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+        "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug",
+        "safe_to_execute": true,
+        "priority": 70
+      }
+    ],
+    "blocked": [
+      {
+        "id": "record_observations",
+        "owner": "A2",
+        "description": "Record read-only screenshots and observations.",
+        "missing_inputs": [
+          "recording_readiness.json:ready"
+        ]
+      },
+      {
+        "id": "suggest_config_from_readiness",
+        "owner": "A8",
+        "description": "Generate a suggested config from readiness auto-detected HUD bar candidates.",
+        "missing_inputs": [
+          "recording_readiness.json:phase=roi_mismatch_recalibration_available"
+        ]
+      },
+      {
+        "id": "apply_config_suggestion",
+        "owner": "A8",
+        "description": "Apply a generated config suggestion after schema validation and backup.",
+        "missing_inputs": [
+          "config.suggested.json",
+          "config_suggestion.json"
+        ]
+      },
+      {
+        "id": "evaluate_observations",
+        "owner": "A6",
+        "description": "Evaluate HUD stability and action safety from observations.",
+        "missing_inputs": [
+          "observations/observations.jsonl"
+        ]
+      },
+      {
+        "id": "replay_policy",
+        "owner": "A6",
+        "description": "Replay current policy against recorded observations.",
+        "missing_inputs": [
+          "observations/observations.jsonl"
+        ]
+      },
+      {
+        "id": "export_cvat_frames",
+        "owner": "A2",
+        "description": "Export sampled screenshots for CVAT annotation.",
+        "missing_inputs": [
+          "observations/observations.jsonl"
+        ]
+      },
+      {
+        "id": "build_detection_dataset",
+        "owner": "A2",
+        "description": "Build detection_manifest_v1 from CVAT frames and optional annotations.",
+        "missing_inputs": [
+          "dataset/cvat_frames/manifest.json"
+        ]
+      },
+      {
+        "id": "validate_detection_dataset",
+        "owner": "A2",
+        "description": "Validate detection manifest before training/export.",
+        "missing_inputs": [
+          "dataset/detection_manifest.json"
+        ]
+      }
+    ]
+  },
+  "execution": null,
+  "artifact_refresh": null
+}

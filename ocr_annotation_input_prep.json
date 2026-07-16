@@ -1,0 +1,123 @@
+{
+  "format": "ocr_annotation_input_prep_v1",
+  "execute": false,
+  "all_ready": false,
+  "include_manual_labels": false,
+  "valid": true,
+  "complete": true,
+  "ordered_steps": [
+    {
+      "id": "seed_ocr_annotations",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/seed_ocr_annotations.py --config config.local.json --image calibration_screenshot.png --out ocr_annotations.json"
+    },
+    {
+      "id": "export_ocr_label_sheet",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/export_ocr_label_sheet.py --annotations ocr_annotations.json --out dataset/ocr_label_sheet"
+    },
+    {
+      "id": "apply_ocr_labels",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/apply_ocr_labels.py --annotations ocr_annotations.json --labels ocr_labels.csv --out ocr_annotations.json"
+    },
+    {
+      "id": "build_ocr_samples",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/build_ocr_samples.py --annotations ocr_annotations.json --out dataset/ocr_samples.json"
+    },
+    {
+      "id": "export_ocr_predictions",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/export_ocr_predictions.py --samples dataset/ocr_samples.json --engine rapidocr --out dataset/ocr_predictions.json --allow-missing-engine"
+    },
+    {
+      "id": "evaluate_ocr_samples",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/evaluate_ocr_samples.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --out dataset/ocr_eval.json"
+    },
+    {
+      "id": "summarize_ocr_technical_eval",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/summarize_ocr_technical_eval.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --eval dataset/ocr_eval.json --out docs/ocr_technical_eval.json"
+    }
+  ],
+  "initial_ordered_steps": [
+    {
+      "id": "seed_ocr_annotations",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/seed_ocr_annotations.py --config config.local.json --image calibration_screenshot.png --out ocr_annotations.json"
+    },
+    {
+      "id": "export_ocr_label_sheet",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/export_ocr_label_sheet.py --annotations ocr_annotations.json --out dataset/ocr_label_sheet"
+    },
+    {
+      "id": "apply_ocr_labels",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/apply_ocr_labels.py --annotations ocr_annotations.json --labels ocr_labels.csv --out ocr_annotations.json"
+    },
+    {
+      "id": "build_ocr_samples",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/build_ocr_samples.py --annotations ocr_annotations.json --out dataset/ocr_samples.json"
+    },
+    {
+      "id": "export_ocr_predictions",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/export_ocr_predictions.py --samples dataset/ocr_samples.json --engine rapidocr --out dataset/ocr_predictions.json --allow-missing-engine"
+    },
+    {
+      "id": "evaluate_ocr_samples",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/evaluate_ocr_samples.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --out dataset/ocr_eval.json"
+    },
+    {
+      "id": "summarize_ocr_technical_eval",
+      "status": "done",
+      "owner": "A10",
+      "missing_inputs": [],
+      "command": "python tools/summarize_ocr_technical_eval.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --eval dataset/ocr_eval.json --out docs/ocr_technical_eval.json"
+    }
+  ],
+  "next_ready_step": null,
+  "next_blocker": null,
+  "skipped_manual_step": null,
+  "executions": [],
+  "outputs": {
+    "ocr_annotations": "ocr_annotations.json",
+    "ocr_label_sheet": "dataset/ocr_label_sheet/manifest.json",
+    "ocr_labels": "ocr_labels.csv",
+    "ocr_samples": "dataset/ocr_samples.json",
+    "ocr_predictions": "dataset/ocr_predictions.json",
+    "ocr_eval": "dataset/ocr_eval.json",
+    "ocr_technical_eval": "docs/ocr_technical_eval.json"
+  }
+}

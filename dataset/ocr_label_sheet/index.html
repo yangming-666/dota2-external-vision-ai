@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Dota2 HUD OCR Label Sheet</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2933; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d9e2ec; padding: 8px; text-align: left; vertical-align: middle; }
+    th { background: #f0f4f8; }
+    img { max-width: 220px; max-height: 96px; image-rendering: pixelated; background: #111; }
+    code { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Dota2 HUD OCR Label Sheet</h1>
+  <p>Annotations: <code>../../ocr_annotations.json</code></p>
+  <p>Manifest: <code>manifest.json</code></p>
+  <table>
+    <thead>
+      <tr><th>Crop</th><th>Field</th><th>Expected Text</th><th>ROI</th><th>Needs Label</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><img src="crops/000_hero_level.png" alt="hero_level"></td><td><code>hero_level</code></td><td><code></code></td><td><code>[1210, 2016, 84, 84]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/001_health_value.png" alt="health_value"></td><td><code>health_value</code></td><td><code></code></td><td><code>[1526, 2049, 594, 65]</code></td><td>yes</td><td>health_bar</td></tr>
+      <tr><td><img src="crops/002_mana_value.png" alt="mana_value"></td><td><code>mana_value</code></td><td><code></code></td><td><code>[1526, 2098, 594, 27]</code></td><td>yes</td><td>mana_bar</td></tr>
+      <tr><td><img src="crops/003_ability_1_cooldown.png" alt="ability_1_cooldown"></td><td><code>ability_1_cooldown</code></td><td><code></code></td><td><code>[1494, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/004_ability_2_cooldown.png" alt="ability_2_cooldown"></td><td><code>ability_2_cooldown</code></td><td><code></code></td><td><code>[1660, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/005_ability_3_cooldown.png" alt="ability_3_cooldown"></td><td><code>ability_3_cooldown</code></td><td><code></code></td><td><code>[1826, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/006_ability_4_cooldown.png" alt="ability_4_cooldown"></td><td><code>ability_4_cooldown</code></td><td><code></code></td><td><code>[1992, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/007_ability_5_cooldown.png" alt="ability_5_cooldown"></td><td><code>ability_5_cooldown</code></td><td><code></code></td><td><code>[2158, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/008_ability_6_cooldown.png" alt="ability_6_cooldown"></td><td><code>ability_6_cooldown</code></td><td><code></code></td><td><code>[1703, 1865, 143, 143]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/009_item_1_quantity.png" alt="item_1_quantity"></td><td><code>item_1_quantity</code></td><td><code></code></td><td><code>[1909, 1897, 134, 134]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/010_item_2_quantity.png" alt="item_2_quantity"></td><td><code>item_2_quantity</code></td><td><code></code></td><td><code>[2067, 1897, 134, 134]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/011_item_3_quantity.png" alt="item_3_quantity"></td><td><code>item_3_quantity</code></td><td><code></code></td><td><code>[2225, 1897, 134, 134]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/012_item_4_quantity.png" alt="item_4_quantity"></td><td><code>item_4_quantity</code></td><td><code></code></td><td><code>[1909, 2055, 134, 105]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/013_item_5_quantity.png" alt="item_5_quantity"></td><td><code>item_5_quantity</code></td><td><code></code></td><td><code>[2067, 2055, 134, 105]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/014_item_6_quantity.png" alt="item_6_quantity"></td><td><code>item_6_quantity</code></td><td><code></code></td><td><code>[2225, 2055, 134, 105]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+      <tr><td><img src="crops/015_gold.png" alt="gold"></td><td><code>gold</code></td><td><code></code></td><td><code>[2331, 2062, 210, 59]</code></td><td>yes</td><td>health_bar_relative</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "format": "ocr_technical_eval_v1",
+  "candidate": "RapidOCR",
+  "valid": true,
+  "status": "improve_preprocessing_or_fallback",
+  "min_accuracy": 0.8,
+  "sample_manifest": "dataset/ocr_samples.json",
+  "prediction_manifest": "dataset/ocr_predictions.json",
+  "evaluation_manifest": "dataset/ocr_eval.json",
+  "sample_count": 16,
+  "visible_sample_count": 2,
+  "prediction_status": "completed",
+  "prediction_count": 2,
+  "accuracy": 0.5,
+  "digit_accuracy": 0.5,
+  "digit_similarity": 0.9285714285714286,
+  "resource_accuracy": 1.0,
+  "resource_correction_count": 1,
+  "format_only_mismatch_count": 0,
+  "missing_prediction_count": 0,
+  "next_action": {
+    "kind": "improve_preprocessing_or_fallback",
+    "command": null,
+    "reason": "RapidOCR evaluation is below the target; inspect mismatches, preprocessing, ROI crops, or compare PaddleOCR/Tesseract."
+  }
+}

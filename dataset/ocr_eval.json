@@ -1,0 +1,53 @@
+{
+  "sample_count": 16,
+  "visible_sample_count": 2,
+  "prediction_count": 2,
+  "correct_count": 1,
+  "accuracy": 0.5,
+  "digit_match_count": 1,
+  "digit_accuracy": 0.5,
+  "digit_similarity": 0.9285714285714286,
+  "resource_match_count": 2,
+  "resource_accuracy": 1.0,
+  "resource_correction_count": 1,
+  "resource_corrections": [
+    {
+      "id": "000002_mana_value",
+      "field": "mana_value",
+      "expected_text": "246 / 471",
+      "predicted_text": "2461471",
+      "normalized_resource": "246/471",
+      "current": 246,
+      "maximum": 471,
+      "ratio": 0.5222929936305732,
+      "confidence": 0.58,
+      "correction": "delete_digit_3"
+    }
+  ],
+  "format_only_mismatch_count": 0,
+  "format_only_mismatches": [],
+  "missing_prediction_count": 0,
+  "missing_prediction_ids": [],
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "id": "000002_mana_value",
+      "field": "mana_value",
+      "expected_text": "246 / 471",
+      "predicted_text": "2461471"
+    }
+  ],
+  "per_field": {
+    "health_value": {
+      "count": 1,
+      "correct": 1,
+      "accuracy": 1.0
+    },
+    "mana_value": {
+      "count": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "status": "completed"
+}

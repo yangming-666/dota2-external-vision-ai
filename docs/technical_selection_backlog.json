@@ -1,0 +1,593 @@
+{
+  "format": "technical_selection_backlog_v1",
+  "source_dependency_matrix": "dependency_matrix.json",
+  "valid": true,
+  "entry_count": 7,
+  "owner_counts": {
+    "A10": 1,
+    "A3": 2,
+    "A4": 1,
+    "A5": 1,
+    "A6": 1,
+    "A8": 1
+  },
+  "state_counts": {
+    "blocked_by_project_inputs": 6,
+    "deferred": 1
+  },
+  "entries": [
+    {
+      "subsystem_id": "input_safety",
+      "owner": "A5",
+      "name": "Native input and safety gating",
+      "state": "blocked_by_project_inputs",
+      "phase": "integrated",
+      "blocked_until": [
+        "offline quality gates pass",
+        "manual local-practice-only approval"
+      ],
+      "missing_python_modules": [],
+      "unmapped_tools": [],
+      "priority": 86,
+      "recommended_first_tool": "dry-run backend",
+      "recommended_first_role": "default_input_safety_backend",
+      "selection_reason": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+      "verification": [
+        "dry-run remains default",
+        "rate limit behavior",
+        "high-risk action rejection"
+      ],
+      "candidates": [
+        {
+          "tool": "dry-run backend",
+          "source": "recommended",
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "priority": 96,
+          "role": "default_input_safety_backend",
+          "why": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+          "verification": [
+            "dry-run remains default",
+            "rate limit behavior",
+            "high-risk action rejection"
+          ]
+        },
+        {
+          "tool": "Windows SendInput",
+          "source": "recommended",
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "priority": 78,
+          "role": "gated_local_input_api",
+          "why": "Native Windows input API for isolated local hardware tests only after offline quality gates and explicit local-practice approval.",
+          "verification": [
+            "dry-run fallback",
+            "manual approval gate",
+            "rate-limited action execution"
+          ]
+        },
+        {
+          "tool": "pyserial HID bridge only for isolated hardware tests",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "serial",
+          "available": true,
+          "priority": 45,
+          "role": "isolated_hid_fallback",
+          "why": "Keep as a fallback for separate hardware-loop experiments; it should not be part of the default software path.",
+          "verification": [
+            "separate hardware test profile",
+            "manual approval gate",
+            "no network match automation"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "hud_ocr",
+      "owner": "A10",
+      "name": "HUD OCR",
+      "state": "blocked_by_project_inputs",
+      "phase": "adapter_boundary",
+      "blocked_until": [
+        "ocr_annotations_v1 labels for current HUD scale"
+      ],
+      "missing_python_modules": [
+        "paddleocr",
+        "pytesseract"
+      ],
+      "unmapped_tools": [],
+      "priority": 85,
+      "recommended_first_tool": "RapidOCR",
+      "recommended_first_role": "primary_ocr_engine",
+      "selection_reason": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+      "verification": [
+        "OCR sample exact-match rate",
+        "per-frame latency on cropped HUD ROIs",
+        "confidence calibration on health/mana digits"
+      ],
+      "candidates": [
+        {
+          "tool": "RapidOCR",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "rapidocr",
+          "available": true,
+          "priority": 95,
+          "role": "primary_ocr_engine",
+          "why": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+          "verification": [
+            "OCR sample exact-match rate",
+            "per-frame latency on cropped HUD ROIs",
+            "confidence calibration on health/mana digits"
+          ]
+        },
+        {
+          "tool": "PaddleOCR",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "paddleocr",
+          "available": false,
+          "priority": 70,
+          "role": "ocr_fallback_or_comparison",
+          "why": "Strong OCR baseline, but heavier to install and less attractive as the first local technical-validation dependency.",
+          "verification": [
+            "same OCR sample sheet as RapidOCR",
+            "install/runtime footprint",
+            "numeric ROI false positives"
+          ]
+        },
+        {
+          "tool": "Tesseract for fixed high-contrast numeric ROIs",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "pytesseract",
+          "available": false,
+          "priority": 55,
+          "role": "simple_fixed_roi_fallback",
+          "why": "Useful for fixed high-contrast digits, but less flexible for Dota HUD variance and should remain a fallback benchmark.",
+          "verification": [
+            "fixed ROI digit accuracy",
+            "preprocessing sensitivity",
+            "failure cases on glow/combat overlays"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "name": "World object detection",
+      "state": "blocked_by_project_inputs",
+      "phase": "adapter_boundary",
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ],
+      "missing_python_modules": [
+        "mmdet",
+        "rfdetr",
+        "yolox"
+      ],
+      "unmapped_tools": [
+        "Ultralytics YOLO"
+      ],
+      "priority": 82,
+      "recommended_first_tool": "RF-DETR",
+      "recommended_first_role": "modern_detector_candidate",
+      "selection_reason": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+      "verification": [
+        "offline mAP on Dota labels",
+        "small-sample fine-tuning path",
+        "adapter-only inference export"
+      ],
+      "candidates": [
+        {
+          "tool": "RF-DETR",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "rfdetr",
+          "available": false,
+          "priority": 92,
+          "role": "modern_detector_candidate",
+          "why": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+          "verification": [
+            "offline mAP on Dota labels",
+            "small-sample fine-tuning path",
+            "adapter-only inference export"
+          ]
+        },
+        {
+          "tool": "YOLOX",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "yolox",
+          "available": false,
+          "priority": 82,
+          "role": "fast_realtime_detector_candidate",
+          "why": "Good realtime detector candidate for screen observations and a useful speed baseline for local hardware tests.",
+          "verification": [
+            "offline mAP/latency tradeoff",
+            "Windows setup complexity",
+            "prediction export compatibility"
+          ]
+        },
+        {
+          "tool": "MMDetection",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "mmdet",
+          "available": false,
+          "priority": 78,
+          "role": "broad_detector_framework",
+          "why": "Mature detector framework with many models, but heavier than a focused adapter experiment and better as the comparison framework.",
+          "verification": [
+            "training config reproducibility",
+            "model zoo fit for Dota classes",
+            "adapter isolation from main loop"
+          ]
+        },
+        {
+          "tool": "Ultralytics YOLO",
+          "source": "fallback",
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "priority": 74,
+          "role": "detector_speed_baseline",
+          "why": "Strong practical detector baseline for latency comparisons, but keep it as a comparison path behind the detector adapter.",
+          "verification": [
+            "offline mAP/latency baseline",
+            "adapter output parity",
+            "Windows install path"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "name": "Multi-object tracking",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ],
+      "missing_python_modules": [],
+      "unmapped_tools": [
+        "ByteTrack"
+      ],
+      "priority": 78,
+      "recommended_first_tool": "Norfair",
+      "recommended_first_role": "first_tracking_library",
+      "selection_reason": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+      "verification": [
+        "track ID stability on recorded clips",
+        "simple detector-output adapter",
+        "CPU latency per frame"
+      ],
+      "candidates": [
+        {
+          "tool": "Norfair",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "norfair",
+          "available": true,
+          "priority": 88,
+          "role": "first_tracking_library",
+          "why": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+          "verification": [
+            "track ID stability on recorded clips",
+            "simple detector-output adapter",
+            "CPU latency per frame"
+          ]
+        },
+        {
+          "tool": "ByteTrack",
+          "source": "recommended",
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "priority": 80,
+          "role": "mot_algorithm_reference",
+          "why": "Strong MOT algorithm reference, but current project should adopt it after detector prediction streams are stable.",
+          "verification": [
+            "ID switch rate",
+            "adapter complexity",
+            "confidence threshold behavior"
+          ]
+        },
+        {
+          "tool": "Roboflow supervision trackers",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "supervision",
+          "available": true,
+          "priority": 68,
+          "role": "tracking_utility_fallback",
+          "why": "Convenient utilities for datasets and tracking experiments, but not the first core tracking dependency.",
+          "verification": [
+            "tracker API fit",
+            "overlay/debug utility value",
+            "extra dependency footprint"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "missing_python_modules": [
+        "mlflow",
+        "rerun"
+      ],
+      "unmapped_tools": [],
+      "priority": 74,
+      "recommended_first_tool": "Polars",
+      "recommended_first_role": "first_large_eval_dataframe",
+      "selection_reason": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+      "verification": [
+        "observation corpus scan speed",
+        "metric aggregation ergonomics",
+        "CSV/Parquet export path"
+      ],
+      "candidates": [
+        {
+          "tool": "Polars",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "polars",
+          "available": true,
+          "priority": 84,
+          "role": "first_large_eval_dataframe",
+          "why": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+          "verification": [
+            "observation corpus scan speed",
+            "metric aggregation ergonomics",
+            "CSV/Parquet export path"
+          ]
+        },
+        {
+          "tool": "DuckDB",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "duckdb",
+          "available": true,
+          "priority": 78,
+          "role": "queryable_eval_store",
+          "why": "Good local SQL engine for larger observation corpora, best paired after Polars or when ad-hoc queries dominate.",
+          "verification": [
+            "SQL metric queries",
+            "joining observations/predictions",
+            "portable local files"
+          ]
+        },
+        {
+          "tool": "pytest",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "priority": 70,
+          "role": "test_quality_gate",
+          "why": "Established local quality gate for agent acceptance and regression checks; not a runtime AI component.",
+          "verification": [
+            "acceptance command coverage",
+            "fast local failure signal",
+            "fixture clarity"
+          ]
+        },
+        {
+          "tool": "future Rerun",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "rerun",
+          "available": false,
+          "priority": 66,
+          "role": "visual_debug_timeline",
+          "why": "Useful for visual debugging after predictions and OCR samples exist; not required for the first metrics loop.",
+          "verification": [
+            "timeline debugging value",
+            "image/box overlay workflow",
+            "storage footprint"
+          ]
+        },
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "source": "fallback",
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "priority": 56,
+          "role": "early_metrics_artifact_format",
+          "why": "Good first artifact format for small local evaluation outputs before Polars/DuckDB volume justifies richer querying.",
+          "verification": [
+            "schema version fields",
+            "human-readable summaries",
+            "conversion path to tabular reports"
+          ]
+        },
+        {
+          "tool": "future MLflow",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "mlflow",
+          "available": false,
+          "priority": 52,
+          "role": "experiment_tracking_later",
+          "why": "Useful after repeated model experiments exist, but too heavy before the dataset/evaluation loop has volume.",
+          "verification": [
+            "run metadata schema",
+            "artifact storage path",
+            "model comparison reports"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "missing_python_modules": [
+        "rule_engine"
+      ],
+      "unmapped_tools": [],
+      "priority": 62,
+      "recommended_first_tool": "py_trees",
+      "recommended_first_role": "policy_tree_orchestration",
+      "selection_reason": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+      "verification": [
+        "rule parity with current strategy tests",
+        "debug trace readability",
+        "no hidden game-state assumptions"
+      ],
+      "candidates": [
+        {
+          "tool": "py_trees",
+          "source": "recommended",
+          "kind": "python_module",
+          "module": "py_trees",
+          "available": true,
+          "priority": 72,
+          "role": "policy_tree_orchestration",
+          "why": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+          "verification": [
+            "rule parity with current strategy tests",
+            "debug trace readability",
+            "no hidden game-state assumptions"
+          ]
+        },
+        {
+          "tool": "pure Python rule functions",
+          "source": "recommended",
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "priority": 64,
+          "role": "policy_rule_baseline",
+          "why": "Best transparent fallback for Dota-visible-state decisions; py_trees can orchestrate these rules without hiding assumptions.",
+          "verification": [
+            "rule trace readability",
+            "unit-test coverage",
+            "no hidden game-state inputs"
+          ]
+        },
+        {
+          "tool": "rule-engine for configurable predicates",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "rule_engine",
+          "available": false,
+          "priority": 58,
+          "role": "configurable_policy_fallback",
+          "why": "Only useful if designers need editable predicates; pure Python rules are simpler for the current technical validation.",
+          "verification": [
+            "predicate expressiveness",
+            "error messages",
+            "testability of rule configs"
+          ]
+        }
+      ]
+    },
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "state": "deferred",
+      "phase": "defer",
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "missing_python_modules": [
+        "nats",
+        "prefect",
+        "redis"
+      ],
+      "unmapped_tools": [],
+      "priority": 38,
+      "recommended_first_tool": "asyncio",
+      "recommended_first_role": "stdlib_event_loop_baseline",
+      "selection_reason": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+      "verification": [
+        "single-process fit",
+        "message boundary clarity",
+        "no external broker dependency"
+      ],
+      "candidates": [
+        {
+          "tool": "asyncio",
+          "source": "recommended",
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "priority": 68,
+          "role": "stdlib_event_loop_baseline",
+          "why": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+          "verification": [
+            "single-process fit",
+            "message boundary clarity",
+            "no external broker dependency"
+          ]
+        },
+        {
+          "tool": "NATS JetStream",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "nats",
+          "available": false,
+          "priority": 50,
+          "role": "event_bus_later",
+          "why": "Service bus candidate for later decoupling; keep the current prototype single-process until measured pressure appears.",
+          "verification": [
+            "topic schema fit",
+            "replay semantics",
+            "operational overhead"
+          ]
+        },
+        {
+          "tool": "Redis Streams",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "redis",
+          "available": false,
+          "priority": 46,
+          "role": "event_bus_later",
+          "why": "Useful if Redis is already operationally acceptable, but not the first choice for a local single-process prototype.",
+          "verification": [
+            "stream replay fit",
+            "local setup overhead",
+            "message schema ergonomics"
+          ]
+        },
+        {
+          "tool": "Prefect",
+          "source": "fallback",
+          "kind": "python_module",
+          "module": "prefect",
+          "available": false,
+          "priority": 42,
+          "role": "workflow_orchestration_later",
+          "why": "Workflow orchestration is premature until offline datasets and recurring experiment jobs are established.",
+          "verification": [
+            "scheduled evaluation need",
+            "artifact tracking fit",
+            "CLI complexity"
+          ]
+        }
+      ]
+    }
+  ]
+}

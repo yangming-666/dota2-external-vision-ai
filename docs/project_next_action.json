@@ -1,0 +1,163 @@
+{
+  "format": "project_next_action_v1",
+  "source_work_packages": "work_packages.json",
+  "source_live_readiness_status": "live_readiness_status.json",
+  "source_agent_execution_queue": "docs/agent_execution_queue.json",
+  "source_acceptance_run": "agent_acceptance_validation_run.json",
+  "source_pipeline_plan": "offline_pipeline_plan_v1",
+  "pipeline_counts": {
+    "done": 11,
+    "ready": 1,
+    "blocked": 14
+  },
+  "ready_step_count": 1,
+  "blocked_step_count": 14,
+  "recommended": {
+    "kind": "agent_execution_queue",
+    "id": "live_readiness",
+    "owner": "A8",
+    "owner_name": "Pipeline/Infra",
+    "description": "Run the live readiness queue for Dota 2 HUD auto-configuration and observation prep.",
+    "command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh",
+    "bounded_probe_command": "python tools/run_agent_execution_queue.py --group live_readiness --execute --refresh --live-timeout 30 --live-probe",
+    "safe_to_execute": true,
+    "reason": "Runs the unified live readiness queue, which waits for a Dota 2 in-game HUD, auto-repairs safe HUD ROI config, and records observations through the guarded path.",
+    "live_readiness": {
+      "ready": false,
+      "status": "waiting_for_dota_window",
+      "phase": "window_missing",
+      "screen_phase": null,
+      "reason": "Dota 2 window was not found.",
+      "operator_next_action": "open_dota2_or_adjust_config_window_title=\"Dota 2\"",
+      "window_found": false,
+      "window_diagnostics": {
+        "source": "live_window_diagnostics.json",
+        "target_title": "Dota 2",
+        "window_found": false,
+        "monitor_count": 3,
+        "operator_next_action": "open_dota2_or_adjust_config_window_title=\"Dota 2\"",
+        "dota_process_running": false,
+        "steam_process_running": false,
+        "process_window_candidate_count": 0,
+        "matching_window_count": 0,
+        "found_window_title": null
+      },
+      "monitor_count": 3,
+      "hud_detected": false,
+      "hud_stable_frames": 0,
+      "project_input_command_waits_forever": false,
+      "auto_configure_status": "timeout",
+      "auto_configure_final_phase": "window_missing"
+    },
+    "while_waiting_actions": [
+      {
+        "id": "acceptance_validation",
+        "description": "Safe per-agent acceptance checks that can run while waiting for live or manual inputs.",
+        "command": "python tools/run_agent_execution_queue.py --group acceptance_validation --execute --refresh",
+        "safe_to_execute": true,
+        "agent_count": 10,
+        "live_required": false,
+        "manual_required": false,
+        "reason": "Run local per-agent acceptance checks while waiting for Dota 2 live readiness."
+      }
+    ],
+    "latest_acceptance_validation": {
+      "valid": true,
+      "execute": true,
+      "selected_count": 10,
+      "passed_agent_count": 10,
+      "failed_agent_count": 0,
+      "command_count": 12,
+      "passed_agents": [
+        "A1",
+        "A10",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "failed_agents": []
+    }
+  },
+  "ready_alternatives": [
+    {
+      "id": "check_recording_readiness",
+      "owner": "A8",
+      "owner_name": "Pipeline/Infra",
+      "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+      "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug",
+      "safe_to_execute": true,
+      "priority": 70
+    }
+  ],
+  "blocked": [
+    {
+      "id": "record_observations",
+      "owner": "A2",
+      "description": "Record read-only screenshots and observations.",
+      "missing_inputs": [
+        "recording_readiness.json:ready"
+      ]
+    },
+    {
+      "id": "suggest_config_from_readiness",
+      "owner": "A8",
+      "description": "Generate a suggested config from readiness auto-detected HUD bar candidates.",
+      "missing_inputs": [
+        "recording_readiness.json:phase=roi_mismatch_recalibration_available"
+      ]
+    },
+    {
+      "id": "evaluate_observations",
+      "owner": "A6",
+      "description": "Evaluate HUD stability and action safety from observations.",
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ]
+    },
+    {
+      "id": "replay_policy",
+      "owner": "A6",
+      "description": "Replay current policy against recorded observations.",
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ]
+    },
+    {
+      "id": "export_cvat_frames",
+      "owner": "A2",
+      "description": "Export sampled screenshots for CVAT annotation.",
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ]
+    },
+    {
+      "id": "build_detection_dataset",
+      "owner": "A2",
+      "description": "Build detection_manifest_v1 from CVAT frames and optional annotations.",
+      "missing_inputs": [
+        "dataset/cvat_frames/manifest.json"
+      ]
+    },
+    {
+      "id": "validate_detection_dataset",
+      "owner": "A2",
+      "description": "Validate detection manifest before training/export.",
+      "missing_inputs": [
+        "dataset/detection_manifest.json"
+      ]
+    },
+    {
+      "id": "summarize_detection_annotation_plan",
+      "owner": "A2",
+      "description": "Summarize the next CVAT labeling batch for detector evaluation.",
+      "missing_inputs": [
+        "dataset/detection_manifest.json"
+      ]
+    }
+  ]
+}

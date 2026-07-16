@@ -1,0 +1,239 @@
+{
+  "format": "remaining_input_gaps_v1",
+  "valid": true,
+  "gap_count": 6,
+  "unblocked_gap_count": 1,
+  "live_required_count": 2,
+  "manual_required_count": 1,
+  "next_gap": {
+    "id": "recording_readiness",
+    "owner": "A8",
+    "title": "Dota 2 window and HUD readiness",
+    "priority": 1,
+    "live_required": true,
+    "manual_required": false,
+    "depends_on": [],
+    "unblocked": true,
+    "missing_inputs": [
+      "recording_readiness.json:ready"
+    ],
+    "needed_by": [
+      {
+        "step_id": "record_observations",
+        "owner": "A2"
+      }
+    ],
+    "command_count": 7,
+    "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json"
+  },
+  "live_wait_summary": {
+    "stage": "waiting_for_dota_window",
+    "phase": "window_missing",
+    "window_found": false,
+    "hud_detected": false,
+    "stable_frames": 0,
+    "stable_frames_required": 3,
+    "stability_progress": "0/3",
+    "operator_next_action": "open_dota2_or_adjust_config_window_title=\"Dota 2\""
+  },
+  "quality_gate_status": "partial",
+  "quality_gate_missing_inputs": [
+    "dataset_validation",
+    "observation_summary",
+    "policy_replay",
+    "detection_eval"
+  ],
+  "gaps": [
+    {
+      "id": "recording_readiness",
+      "owner": "A8",
+      "title": "Dota 2 window and HUD readiness",
+      "priority": 1,
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [],
+      "unblocked": true,
+      "missing_inputs": [
+        "recording_readiness.json:ready"
+      ],
+      "needed_by": [
+        {
+          "step_id": "record_observations",
+          "owner": "A2"
+        }
+      ],
+      "command_count": 7,
+      "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json"
+    },
+    {
+      "id": "observations",
+      "owner": "A2",
+      "title": "Read-only observation corpus",
+      "priority": 2,
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [
+        "recording_readiness"
+      ],
+      "unblocked": false,
+      "missing_inputs": [
+        "observations/observations.jsonl"
+      ],
+      "needed_by": [
+        {
+          "step_id": "evaluate_observations",
+          "owner": "A6"
+        },
+        {
+          "step_id": "replay_policy",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_cvat_frames",
+          "owner": "A2"
+        }
+      ],
+      "command_count": 1,
+      "first_command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1"
+    },
+    {
+      "id": "detection_manifest",
+      "owner": "A2",
+      "title": "Detection manifest",
+      "priority": 3,
+      "live_required": false,
+      "manual_required": true,
+      "depends_on": [
+        "cvat_frames"
+      ],
+      "unblocked": false,
+      "missing_inputs": [
+        "dataset/detection_manifest.json"
+      ],
+      "needed_by": [
+        {
+          "step_id": "validate_detection_dataset",
+          "owner": "A2"
+        },
+        {
+          "step_id": "summarize_detection_annotation_plan",
+          "owner": "A2"
+        },
+        {
+          "step_id": "export_coco_detection",
+          "owner": "A2"
+        },
+        {
+          "step_id": "export_detection_predictions",
+          "owner": "A3"
+        },
+        {
+          "step_id": "evaluate_detection_predictions",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_detection_overlays",
+          "owner": "A6"
+        },
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        }
+      ],
+      "command_count": 2,
+      "first_command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json"
+    },
+    {
+      "id": "cvat_frames",
+      "owner": "A2",
+      "title": "CVAT frame export",
+      "priority": 4,
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "observations"
+      ],
+      "unblocked": false,
+      "missing_inputs": [
+        "dataset/cvat_frames/manifest.json"
+      ],
+      "needed_by": [
+        {
+          "step_id": "build_detection_dataset",
+          "owner": "A2"
+        }
+      ],
+      "command_count": 1,
+      "first_command": "python tools/export_cvat_frames.py --input observations --out dataset/cvat_frames --every 5"
+    },
+    {
+      "id": "detection_predictions",
+      "owner": "A3",
+      "title": "Detection prediction stream",
+      "priority": 5,
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "detection_manifest"
+      ],
+      "unblocked": false,
+      "missing_inputs": [
+        "dataset/detection_predictions.json"
+      ],
+      "needed_by": [
+        {
+          "step_id": "evaluate_detection_predictions",
+          "owner": "A6"
+        },
+        {
+          "step_id": "export_detection_overlays",
+          "owner": "A6"
+        },
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        }
+      ],
+      "command_count": 1,
+      "first_command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine"
+    },
+    {
+      "id": "quality_gates",
+      "owner": "A6",
+      "title": "Offline quality gate inputs",
+      "priority": 6,
+      "live_required": false,
+      "manual_required": false,
+      "depends_on": [
+        "observations",
+        "detection_manifest",
+        "detection_predictions",
+        "ocr_samples"
+      ],
+      "unblocked": false,
+      "missing_inputs": [
+        "dataset/detection_eval.json",
+        "dataset/validation_summary.json",
+        "observations/summary.json",
+        "observations/policy_replay.json"
+      ],
+      "needed_by": [
+        {
+          "step_id": "summarize_detection_technical_eval",
+          "owner": "A3"
+        },
+        {
+          "step_id": "summarize_quality_gates",
+          "owner": "A6"
+        }
+      ],
+      "command_count": 1,
+      "first_command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json"
+    }
+  ],
+  "sources": {
+    "project_input_plan": "docs/project_input_plan.json",
+    "quality_gates": "quality_gates.json",
+    "live_readiness_status": "live_readiness_status.json"
+  }
+}

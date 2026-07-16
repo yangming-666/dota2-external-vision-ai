@@ -1,0 +1,280 @@
+{
+  "format": "agent_briefing_v1",
+  "agent": {
+    "id": "A4",
+    "name": "Policy",
+    "status": "in_progress",
+    "scope": "Lua bot strategy degradation into confidence-aware rules with optional py_trees orchestration."
+  },
+  "owned_paths": [
+    "vision_ai/strategy.py",
+    "vision_ai/policy_rules.py",
+    "vision_ai/policy_tree.py"
+  ],
+  "not_responsible_for": [
+    "vision models",
+    "input backend implementation"
+  ],
+  "deliverables": [
+    "retreat rule",
+    "attack candidate rule",
+    "idle camera rule",
+    "strategy orchestration",
+    "py_trees selector adapter"
+  ],
+  "acceptance_commands": [
+    "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py"
+  ],
+  "package_safety_boundary": [
+    "no_game_api_assumptions",
+    "confidence_gated_actions"
+  ],
+  "global_safety_boundary": [
+    "no_process_memory_read",
+    "no_packet_or_realtime_game_data",
+    "no_dll_injection",
+    "no_hooks",
+    "no_anti_cheat_bypass",
+    "no_network_match_automation",
+    "dry_run_by_default"
+  ],
+  "open_source_subsystems": [
+    {
+      "id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "status": "adapter_boundary",
+      "primary_tools": [
+        "pure Python rule functions",
+        "py_trees"
+      ],
+      "fallback_tools": [
+        "rule-engine for configurable predicates"
+      ],
+      "integration_boundary": "vision_ai/policy_rules.py keeps rules testable and confidence-gated; vision_ai/policy_tree.py maps those rules into a py_trees selector.",
+      "project_code_responsibility": "Translate Lua bot intent to visible-state rules and action reasons.",
+      "do_not_build": [
+        "online RL controller before reliable observations",
+        "hidden game-state assumptions"
+      ],
+      "references": [
+        "OPEN_SOURCE_STACK_zh_CN.md#6-策略决策"
+      ]
+    }
+  ],
+  "dependency_capabilities": [
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "phase": "candidate",
+      "install_after_project_inputs": false,
+      "license_review": "needs_review",
+      "risk_level": "low",
+      "state": "blocked_by_project_inputs",
+      "recommended": [
+        {
+          "tool": "pure Python rule functions",
+          "kind": "internal_or_stdlib",
+          "available": true
+        },
+        {
+          "tool": "py_trees",
+          "kind": "python_module",
+          "module": "py_trees",
+          "available": true,
+          "version": "2.4.0"
+        }
+      ],
+      "fallback": [
+        {
+          "tool": "rule-engine for configurable predicates",
+          "kind": "python_module",
+          "module": "rule_engine",
+          "available": false
+        }
+      ],
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "missing_python_modules": [
+        "rule_engine"
+      ],
+      "unmapped_tools": []
+    }
+  ],
+  "dependency_state_counts": {
+    "blocked_by_project_inputs": 1
+  },
+  "dependency_install_actions": [
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "state": "blocked_by_project_inputs",
+      "license_review": "needs_review",
+      "risk_level": "low",
+      "recommended_missing_python_modules": [],
+      "missing_python_modules": [
+        "rule_engine"
+      ],
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "action": "satisfy_project_inputs",
+      "command": null,
+      "reason": "Project inputs or quality gates must be completed before dependency adoption."
+    }
+  ],
+  "dependency_install_action_counts": {
+    "satisfy_project_inputs": 1
+  },
+  "tool_selection_scorecards": [
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "risk_level": "low",
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "selected_tool": "py_trees",
+      "selected_score": 82,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "py_trees",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "py_trees",
+          "available": true,
+          "role": "policy_tree_orchestration",
+          "why": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+          "verification": [
+            "rule parity with current strategy tests",
+            "debug trace readability",
+            "no hidden game-state assumptions"
+          ],
+          "scores": {
+            "technical_fit": 72,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 82,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pure Python rule functions",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "policy_rule_baseline",
+          "why": "Best transparent fallback for Dota-visible-state decisions; py_trees can orchestrate these rules without hiding assumptions.",
+          "verification": [
+            "rule trace readability",
+            "unit-test coverage",
+            "no hidden game-state inputs"
+          ],
+          "scores": {
+            "technical_fit": 64,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 79,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "rule-engine for configurable predicates",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "rule_engine",
+          "available": false,
+          "role": "configurable_policy_fallback",
+          "why": "Only useful if designers need editable predicates; pure Python rules are simpler for the current technical validation.",
+          "verification": [
+            "predicate expressiveness",
+            "error messages",
+            "testability of rule configs"
+          ],
+          "scores": {
+            "technical_fit": 58,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 58,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    }
+  ],
+  "tool_selection_decisions": [
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "selected_tool": "py_trees",
+      "selected_role": "policy_tree_orchestration",
+      "selected_score": 82,
+      "runner_up_score": 79,
+      "score_margin": 3,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+      "adoption_gate": {
+        "status": "wait_for_project_inputs",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "stable GameState confidence fields"
+        ]
+      },
+      "verification": [
+        "rule parity with current strategy tests",
+        "debug trace readability",
+        "no hidden game-state assumptions"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "pure Python rule functions",
+          "score": 79,
+          "role": "policy_rule_baseline",
+          "status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "rule-engine for configurable predicates",
+          "score": 58,
+          "role": "configurable_policy_fallback",
+          "status": "wait_for_project_inputs"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "project inputs expose accuracy or latency limits"
+      ]
+    }
+  ],
+  "agent_execution_units": [],
+  "pipeline_steps": [],
+  "handoff_rules": [
+    "Work only inside owned paths unless the main agent expands scope.",
+    "Prefer listed open-source tools and thin adapters over new frameworks.",
+    "Preserve dry-run defaults and confidence gates.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run this agent's acceptance command before handoff."
+  ]
+}

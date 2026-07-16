@@ -1,0 +1,833 @@
+{
+  "format": "agent_briefing_v1",
+  "agent": {
+    "id": "A8",
+    "name": "Pipeline/Infra",
+    "status": "in_progress",
+    "scope": "Typed config, event logging, project metadata, environment checks, pipeline utilities."
+  },
+  "owned_paths": [
+    "vision_ai/config.py",
+    "vision_ai/events.py",
+    "pyproject.toml",
+    "tools/check_environment.py",
+    "tools/check_code_quality.py",
+    "tools/check_recording_readiness.py",
+    "tools/ensure_dota2_window.py",
+    "tools/run_live_readiness.py",
+    "tools/validate_live_readiness_run.py",
+    "tools/refresh_live_status.py",
+    "tools/export_live_readiness_status.py",
+    "tools/validate_live_readiness_status.py",
+    "tools/validate_live_readiness_probe_run.py",
+    "tools/suggest_config_from_readiness.py",
+    "tools/suggest_config_from_image.py",
+    "tools/apply_config_suggestion.py",
+    "tools/auto_configure_readiness.py",
+    "tools/wait_for_recording_readiness.py",
+    "tools/plan_offline_pipeline.py",
+    "tools/run_pipeline_step.py",
+    "tools/prepare_project_inputs.py",
+    "tools/prepare_detection_annotation_inputs.py",
+    "tools/validate_detection_annotation_input_prep.py",
+    "tools/prepare_ocr_annotation_inputs.py",
+    "tools/validate_ocr_annotation_input_prep.py",
+    "tools/prepare_agent_dependencies.py",
+    "tools/export_project_input_plan.py",
+    "tools/export_remaining_input_gaps.py",
+    "tools/validate_remaining_input_gaps.py",
+    "tools/export_agent_execution_plan.py",
+    "tools/export_agent_execution_queue.py",
+    "tools/export_agent_runbook.py",
+    "tools/run_agent_execution_queue.py",
+    "tools/export_goal_completion_audit.py",
+    "tools/run_ready_agent.py",
+    "tools/next_project_action.py",
+    "tools/audit_project_progress.py",
+    "tools/validate_project_progress_audit.py",
+    "tools/validate_project_input_prepare.py",
+    "tools/advance_project.py",
+    "tools/run_agent_acceptance.py",
+    "tools/export_agent_briefings.py",
+    "tools/export_agent_dispatch.py",
+    "tools/export_agent_handoffs.py",
+    "tools/export_agent_status_report.py",
+    "tools/validate_agent_status_report.py",
+    "tools/export_agent_backlog.py",
+    "tools/validate_agent_backlog.py",
+    "tools/validate_agent_briefings.py",
+    "tools/validate_agent_dispatch.py",
+    "tools/validate_agent_handoffs.py",
+    "tools/validate_agent_execution_queue.py",
+    "tools/validate_agent_acceptance_run.py",
+    "tools/validate_agent_runbook.py",
+    "tools/validate_technical_adoption_alignment.py",
+    "tools/validate_project_entrypoints.py",
+    "tools/validate_project_next_action.py",
+    "tools/validate_goal_completion_audit.py",
+    "tools/validate_project_contracts.py",
+    "tools/validate_agent_artifacts_refresh.py",
+    "tools/refresh_agent_artifacts.py"
+  ],
+  "not_responsible_for": [
+    "vision models",
+    "policy behavior"
+  ],
+  "deliverables": [
+    "typed AppConfig",
+    "vision_ai_event_v1",
+    "pyproject config",
+    "environment_check_v1",
+    "code_quality_check_v1",
+    "recording_readiness_v1",
+    "dota2_window_ensure_v1",
+    "live_readiness_run_v1",
+    "live_readiness_run_validation_v1",
+    "live_status_refresh_v1",
+    "live_readiness_status_v1",
+    "live_readiness_status_validation_v1",
+    "live_readiness_probe_run_validation_v1",
+    "recording_readiness_display_diagnostics_v1",
+    "config_suggestion_from_readiness_v1",
+    "config_suggestion_from_image_entrypoint",
+    "config_suggestion_apply_v1",
+    "config_suggestion_rollback_v1",
+    "recording_readiness_auto_configure_v1",
+    "recording_readiness_wait_v1",
+    "offline_pipeline_plan_v1",
+    "pipeline_step_run_v1",
+    "project_input_prepare_v1",
+    "project_input_prepare_validation_v1",
+    "detection_annotation_input_prep_v1",
+    "detection_annotation_input_prep_validation_v1",
+    "ocr_annotation_input_prep_v1",
+    "ocr_annotation_input_prep_validation_v1",
+    "agent_dependency_prepare_v1",
+    "project_input_plan_v1",
+    "remaining_input_gaps_v1",
+    "remaining_input_gaps_validation_v1",
+    "agent_execution_plan_v1",
+    "agent_execution_queue_v1",
+    "agent_runbook_v1",
+    "agent_execution_queue_run_v1",
+    "goal_completion_audit_v1",
+    "ready_agent_run_v1",
+    "project_next_action_v1",
+    "project_progress_audit_v1",
+    "project_progress_audit_validation_v1",
+    "project_advance_v1",
+    "agent_acceptance_plan_v1",
+    "agent_briefing_v1",
+    "agent_dispatch_board_v1",
+    "agent_handoff_v1",
+    "agent_status_report_v1",
+    "agent_status_report_validation_v1",
+    "agent_backlog_v1",
+    "agent_backlog_validation_v1",
+    "agent_briefings_validation_v1",
+    "agent_dispatch_validation_v1",
+    "agent_handoffs_validation_v1",
+    "agent_execution_queue_validation_v1",
+    "agent_acceptance_run_validation_v1",
+    "agent_runbook_validation_v1",
+    "technical_adoption_alignment_validation_v1",
+    "project_entrypoints_validation_v1",
+    "project_next_action_validation_v1",
+    "goal_completion_audit_validation_v1",
+    "project_contracts_validation_v1",
+    "agent_artifacts_refresh_validation_v1",
+    "agent_artifacts_refresh_v1"
+  ],
+  "acceptance_commands": [
+    "python -m pytest tests/test_config.py tests/test_events.py tests/test_check_environment.py tests/test_check_code_quality.py tests/test_check_recording_readiness.py tests/test_ensure_dota2_window.py tests/test_run_live_readiness.py tests/test_validate_live_readiness_run.py tests/test_refresh_live_status.py tests/test_export_live_readiness_status.py tests/test_validate_live_readiness_status.py tests/test_validate_live_readiness_probe_run.py tests/test_suggest_config_from_readiness.py tests/test_suggest_config_from_image.py tests/test_auto_configure_readiness.py tests/test_wait_for_recording_readiness.py tests/test_plan_offline_pipeline.py tests/test_run_pipeline_step.py tests/test_prepare_project_inputs.py tests/test_validate_project_input_prepare.py tests/test_prepare_detection_annotation_inputs.py tests/test_validate_detection_annotation_input_prep.py tests/test_prepare_ocr_annotation_inputs.py tests/test_validate_ocr_annotation_input_prep.py tests/test_prepare_agent_dependencies.py tests/test_export_project_input_plan.py tests/test_export_remaining_input_gaps.py tests/test_validate_remaining_input_gaps.py tests/test_export_agent_execution_plan.py tests/test_export_agent_execution_queue.py tests/test_export_agent_runbook.py tests/test_run_agent_execution_queue.py tests/test_run_ready_agent.py tests/test_next_project_action.py tests/test_audit_project_progress.py tests/test_validate_project_progress_audit.py tests/test_advance_project.py tests/test_run_agent_acceptance.py tests/test_export_agent_briefings.py tests/test_export_agent_dispatch.py tests/test_export_agent_handoffs.py tests/test_export_agent_status_report.py tests/test_validate_agent_status_report.py tests/test_export_agent_backlog.py tests/test_validate_agent_backlog.py tests/test_validate_agent_briefings.py tests/test_validate_agent_dispatch.py tests/test_validate_agent_handoffs.py tests/test_validate_agent_execution_queue.py tests/test_validate_agent_runbook.py tests/test_validate_technical_adoption_alignment.py tests/test_validate_project_entrypoints.py"
+  ],
+  "package_safety_boundary": [
+    "configuration_only",
+    "no_real_input"
+  ],
+  "global_safety_boundary": [
+    "no_process_memory_read",
+    "no_packet_or_realtime_game_data",
+    "no_dll_injection",
+    "no_hooks",
+    "no_anti_cheat_bypass",
+    "no_network_match_automation",
+    "dry_run_by_default"
+  ],
+  "open_source_subsystems": [
+    {
+      "id": "pipeline_infra",
+      "owner": "A8",
+      "name": "Config, logging, and pipeline infrastructure",
+      "status": "integrated_baseline",
+      "primary_tools": [
+        "Pydantic",
+        "pytest",
+        "ruff"
+      ],
+      "fallback_tools": [
+        "Hydra later for large experiment matrices",
+        "structlog later for richer logging"
+      ],
+      "integration_boundary": "vision_ai/config.py, vision_ai/events.py, pyproject.toml, and tools/check_environment.py.",
+      "project_code_responsibility": "Typed config, JSONL event schema, environment checks, offline plan generation.",
+      "do_not_build": [
+        "custom config parser",
+        "custom test framework"
+      ],
+      "references": [
+        "OPEN_SOURCE_STACK_zh_CN.md#7-配置日志和测试"
+      ]
+    },
+    {
+      "id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "status": "planned",
+      "primary_tools": [
+        "asyncio"
+      ],
+      "fallback_tools": [
+        "NATS JetStream",
+        "Redis Streams",
+        "Prefect"
+      ],
+      "integration_boundary": "Keep prototype single-process until capture/perception/policy need decoupling.",
+      "project_code_responsibility": "Topic schema, message versions, and replay metadata.",
+      "do_not_build": [
+        "custom message broker",
+        "queueing full image payloads"
+      ],
+      "references": [
+        "OPEN_SOURCE_STACK_zh_CN.md#8-事件总线和服务化"
+      ]
+    }
+  ],
+  "dependency_capabilities": [
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "phase": "defer",
+      "install_after_project_inputs": false,
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "state": "deferred",
+      "recommended": [
+        {
+          "tool": "asyncio",
+          "kind": "internal_or_stdlib",
+          "available": true
+        }
+      ],
+      "fallback": [
+        {
+          "tool": "NATS JetStream",
+          "kind": "python_module",
+          "module": "nats",
+          "available": false
+        },
+        {
+          "tool": "Redis Streams",
+          "kind": "python_module",
+          "module": "redis",
+          "available": false
+        },
+        {
+          "tool": "Prefect",
+          "kind": "python_module",
+          "module": "prefect",
+          "available": false
+        }
+      ],
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "missing_python_modules": [
+        "nats",
+        "prefect",
+        "redis"
+      ],
+      "unmapped_tools": []
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "name": "Config, logging, and pipeline infrastructure",
+      "phase": "integrated",
+      "install_after_project_inputs": false,
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "state": "ready",
+      "recommended": [
+        {
+          "tool": "Pydantic",
+          "kind": "python_module",
+          "module": "pydantic",
+          "available": true,
+          "version": "2.13.4"
+        },
+        {
+          "tool": "pytest",
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "version": "9.1.1"
+        },
+        {
+          "tool": "ruff",
+          "kind": "python_module",
+          "module": "ruff",
+          "available": true,
+          "version": "0.15.20"
+        }
+      ],
+      "fallback": [
+        {
+          "tool": "Hydra later for experiment matrices",
+          "kind": "python_module",
+          "module": "hydra",
+          "available": false
+        },
+        {
+          "tool": "structlog later for richer logging",
+          "kind": "python_module",
+          "module": "structlog",
+          "available": false
+        }
+      ],
+      "blocked_until": [],
+      "missing_python_modules": [
+        "hydra",
+        "structlog"
+      ],
+      "unmapped_tools": []
+    }
+  ],
+  "dependency_state_counts": {
+    "deferred": 1,
+    "ready": 1
+  },
+  "dependency_install_actions": [
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "state": "deferred",
+      "license_review": "needs_review",
+      "risk_level": "medium",
+      "recommended_missing_python_modules": [],
+      "missing_python_modules": [
+        "nats",
+        "prefect",
+        "redis"
+      ],
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "action": "defer",
+      "command": null,
+      "reason": "Dependency is intentionally deferred by architecture decision."
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "state": "ready",
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "recommended_missing_python_modules": [],
+      "missing_python_modules": [
+        "hydra",
+        "structlog"
+      ],
+      "blocked_until": [],
+      "action": "none",
+      "command": null,
+      "reason": "No install action is required."
+    }
+  ],
+  "dependency_install_action_counts": {
+    "defer": 1,
+    "none": 1
+  },
+  "tool_selection_scorecards": [
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "state": "deferred",
+      "phase": "defer",
+      "risk_level": "medium",
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "selected_tool": "asyncio",
+      "selected_score": 68,
+      "selected_status": "defer",
+      "candidates": [
+        {
+          "tool": "asyncio",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "stdlib_event_loop_baseline",
+          "why": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+          "verification": [
+            "single-process fit",
+            "message boundary clarity",
+            "no external broker dependency"
+          ],
+          "scores": {
+            "technical_fit": 68,
+            "availability": 100,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 68,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "NATS JetStream",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "nats",
+          "available": false,
+          "role": "event_bus_later",
+          "why": "Service bus candidate for later decoupling; keep the current prototype single-process until measured pressure appears.",
+          "verification": [
+            "topic schema fit",
+            "replay semantics",
+            "operational overhead"
+          ],
+          "scores": {
+            "technical_fit": 50,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 43,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "Redis Streams",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "redis",
+          "available": false,
+          "role": "event_bus_later",
+          "why": "Useful if Redis is already operationally acceptable, but not the first choice for a local single-process prototype.",
+          "verification": [
+            "stream replay fit",
+            "local setup overhead",
+            "message schema ergonomics"
+          ],
+          "scores": {
+            "technical_fit": 46,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 42,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "Prefect",
+          "source": "fallback",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "prefect",
+          "available": false,
+          "role": "workflow_orchestration_later",
+          "why": "Workflow orchestration is premature until offline datasets and recurring experiment jobs are established.",
+          "verification": [
+            "scheduled evaluation need",
+            "artifact tracking fit",
+            "CLI complexity"
+          ],
+          "scores": {
+            "technical_fit": 42,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 40,
+          "recommendation_status": "defer"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "name": "Config, logging, and pipeline infrastructure",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "ruff",
+      "selected_score": 95,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "ruff",
+          "source": "recommended",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "ruff",
+          "available": true,
+          "role": "dev_quality_gate",
+          "why": "Best immediate infrastructure dependency because it is fast, local, and improves multi-agent code quality without runtime coupling.",
+          "verification": [
+            "repo lint command",
+            "format/check speed",
+            "CI or acceptance integration"
+          ],
+          "scores": {
+            "technical_fit": 90,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 95,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "pytest",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "role": "test_quality_gate",
+          "why": "Established local quality gate for agent acceptance and regression checks; not a runtime AI component.",
+          "verification": [
+            "acceptance command coverage",
+            "fast local failure signal",
+            "fixture clarity"
+          ],
+          "scores": {
+            "technical_fit": 70,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 88,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "pydantic",
+          "available": true,
+          "role": "config_validation_candidate",
+          "why": "Useful validation option if config and artifact schemas outgrow dataclasses, but not needed as the first infrastructure choice.",
+          "verification": [
+            "schema error clarity",
+            "serialization compatibility",
+            "runtime dependency footprint"
+          ],
+          "scores": {
+            "technical_fit": 68,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 87,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "structlog later for richer logging",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "structlog",
+          "available": false,
+          "role": "structured_logging_later",
+          "why": "Useful if JSONL events outgrow the current event helper, but not needed for the immediate pipeline.",
+          "verification": [
+            "event schema compatibility",
+            "log volume",
+            "debug readability"
+          ],
+          "scores": {
+            "technical_fit": 54,
+            "availability": 35,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 64,
+          "recommendation_status": "install_or_adapter_eval"
+        },
+        {
+          "tool": "Hydra later for experiment matrices",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "hydra",
+          "available": false,
+          "role": "experiment_config_later",
+          "why": "Defer until experiment matrices are real; current typed config is simpler and already works.",
+          "verification": [
+            "config sweep need",
+            "interaction with AppConfig",
+            "CLI complexity"
+          ],
+          "scores": {
+            "technical_fit": 48,
+            "availability": 35,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "install_or_adapter_eval"
+        }
+      ]
+    }
+  ],
+  "tool_selection_decisions": [
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "selected_tool": "asyncio",
+      "selected_role": "stdlib_event_loop_baseline",
+      "selected_score": 68,
+      "runner_up_score": 43,
+      "score_margin": 25,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+      "adoption_gate": {
+        "status": "defer",
+        "ready_to_use": false,
+        "required_before_runtime": [
+          "measured need for async decoupling"
+        ]
+      },
+      "verification": [
+        "single-process fit",
+        "message boundary clarity",
+        "no external broker dependency"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "NATS JetStream",
+          "score": 43,
+          "role": "event_bus_later",
+          "status": "defer"
+        },
+        {
+          "tool": "Redis Streams",
+          "score": 42,
+          "role": "event_bus_later",
+          "status": "defer"
+        },
+        {
+          "tool": "Prefect",
+          "score": 40,
+          "role": "workflow_orchestration_later",
+          "status": "defer"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria",
+        "risk review finds adapter complexity too high"
+      ]
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "selected_tool": "ruff",
+      "selected_role": "dev_quality_gate",
+      "selected_score": 95,
+      "runner_up_score": 88,
+      "score_margin": 7,
+      "decision_basis": [
+        "technical_fit",
+        "availability",
+        "project_timing",
+        "risk_fit",
+        "source_fit"
+      ],
+      "license_influence": "none_advisory_only",
+      "why_selected": "Best immediate infrastructure dependency because it is fast, local, and improves multi-agent code quality without runtime coupling.",
+      "adoption_gate": {
+        "status": "adopt_or_keep",
+        "ready_to_use": true,
+        "required_before_runtime": []
+      },
+      "verification": [
+        "repo lint command",
+        "format/check speed",
+        "CI or acceptance integration"
+      ],
+      "top_alternatives": [
+        {
+          "tool": "pytest",
+          "score": 88,
+          "role": "test_quality_gate",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic",
+          "score": 87,
+          "role": "config_validation_candidate",
+          "status": "adopt_or_keep"
+        },
+        {
+          "tool": "structlog later for richer logging",
+          "score": 64,
+          "role": "structured_logging_later",
+          "status": "install_or_adapter_eval"
+        }
+      ],
+      "fallback_triggers": [
+        "selected tool fails verification criteria"
+      ]
+    }
+  ],
+  "agent_execution_units": [
+    {
+      "wave": 1,
+      "priority": 1,
+      "input_id": "recording_readiness",
+      "title": "Dota 2 window and HUD readiness",
+      "owner": "A8",
+      "affected_agents": [
+        "A2",
+        "A8"
+      ],
+      "live_required": true,
+      "manual_required": false,
+      "depends_on": [],
+      "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json",
+      "missing_inputs": [
+        "recording_readiness.json:ready"
+      ]
+    }
+  ],
+  "pipeline_steps": [
+    {
+      "id": "environment_check",
+      "owner": "A8",
+      "description": "Validate Python, dependencies, and config schema.",
+      "status": "done",
+      "inputs": [
+        "config.local.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [],
+      "outputs": [
+        "environment_check.json"
+      ],
+      "command": "python tools/check_environment.py --config config.local.json --out environment_check.json"
+    },
+    {
+      "id": "code_quality_check",
+      "owner": "A8",
+      "description": "Run ruff lint and format checks when the dev tool is installed.",
+      "status": "done",
+      "inputs": [
+        "pyproject.toml"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [],
+      "outputs": [
+        "code_quality.json"
+      ],
+      "command": "python tools/check_code_quality.py --out code_quality.json"
+    },
+    {
+      "id": "check_recording_readiness",
+      "owner": "A8",
+      "description": "Check whether Dota 2 window and in-game HUD are ready for recording.",
+      "status": "ready",
+      "inputs": [
+        "config.local.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [],
+      "outputs": [
+        "recording_readiness.json"
+      ],
+      "command": "python tools/check_recording_readiness.py --config config.local.json --out recording_readiness.json --debug-dir readiness_debug"
+    },
+    {
+      "id": "auto_configure_readiness",
+      "owner": "A8",
+      "description": "Wait for Dota 2 readiness, auto-apply safe HUD ROI suggestions, and re-check.",
+      "status": "done",
+      "inputs": [
+        "config.local.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [],
+      "outputs": [
+        "readiness_auto_configure.json"
+      ],
+      "command": "python tools/auto_configure_readiness.py --config config.local.json --readiness recording_readiness.json --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --out readiness_auto_configure.json"
+    },
+    {
+      "id": "suggest_config_from_readiness",
+      "owner": "A8",
+      "description": "Generate a suggested config from readiness auto-detected HUD bar candidates.",
+      "status": "blocked",
+      "inputs": [
+        "config.local.json",
+        "recording_readiness.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [
+        "recording_readiness.json:phase=roi_mismatch_recalibration_available"
+      ],
+      "outputs": [
+        "config.suggested.json",
+        "config_suggestion.json"
+      ],
+      "command": "python tools/suggest_config_from_readiness.py --config config.local.json --readiness recording_readiness.json --out config.suggested.json --summary config_suggestion.json"
+    },
+    {
+      "id": "apply_config_suggestion",
+      "owner": "A8",
+      "description": "Apply a generated config suggestion after schema validation and backup.",
+      "status": "done",
+      "inputs": [
+        "config.local.json",
+        "config.suggested.json",
+        "config_suggestion.json"
+      ],
+      "optional_inputs": [],
+      "missing_inputs": [],
+      "outputs": [
+        "config.local.json.bak",
+        "config_apply_summary.json"
+      ],
+      "command": "python tools/apply_config_suggestion.py apply --config config.local.json --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --out config_apply_summary.json"
+    }
+  ],
+  "handoff_rules": [
+    "Work only inside owned paths unless the main agent expands scope.",
+    "Prefer listed open-source tools and thin adapters over new frameworks.",
+    "Preserve dry-run defaults and confidence gates.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run this agent's acceptance command before handoff."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "format": "agent_technical_adoption_plan_v1",
+  "valid": true,
+  "source_technical_selection": "generated",
+  "source_dependency_install_plan": "dependency_install_plan.json",
+  "agent_filter": [],
+  "agent_count": 6,
+  "action_count": 7,
+  "owner_counts": {
+    "A10": 1,
+    "A3": 2,
+    "A4": 1,
+    "A5": 1,
+    "A6": 1,
+    "A8": 1
+  },
+  "status_counts": {
+    "deferred": 1,
+    "waiting_for_project_inputs": 6
+  },
+  "actions": [
+    {
+      "owner": "A5",
+      "subsystem_id": "input_safety",
+      "state": "blocked_by_project_inputs",
+      "priority": 86,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "dry-run backend",
+      "recommended_first_role": "default_input_safety_backend",
+      "selection_reason": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "offline quality gates pass",
+        "manual local-practice-only approval"
+      ],
+      "verification": [
+        "dry-run remains default",
+        "rate limit behavior",
+        "high-risk action rejection"
+      ],
+      "verification_commands": [
+        "python -m pytest tests/test_actions.py"
+      ]
+    },
+    {
+      "owner": "A10",
+      "subsystem_id": "hud_ocr",
+      "state": "blocked_by_project_inputs",
+      "priority": 85,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "RapidOCR",
+      "recommended_first_role": "primary_ocr_engine",
+      "selection_reason": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "ocr_annotations_v1 labels for current HUD scale"
+      ],
+      "verification": [
+        "OCR sample exact-match rate",
+        "per-frame latency on cropped HUD ROIs",
+        "confidence calibration on health/mana digits"
+      ],
+      "verification_commands": [
+        "python tools/export_ocr_predictions.py --allow-missing-engine",
+        "python tools/evaluate_ocr_samples.py",
+        "python tools/summarize_ocr_technical_eval.py"
+      ]
+    },
+    {
+      "owner": "A3",
+      "subsystem_id": "world_detection",
+      "state": "blocked_by_project_inputs",
+      "priority": 82,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "RF-DETR",
+      "recommended_first_role": "modern_detector_candidate",
+      "selection_reason": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ],
+      "verification": [
+        "offline mAP on Dota labels",
+        "small-sample fine-tuning path",
+        "adapter-only inference export"
+      ],
+      "verification_commands": [
+        "python tools/export_detection_predictions.py --allow-missing-engine",
+        "python tools/evaluate_detection_predictions.py",
+        "python tools/summarize_detection_technical_eval.py"
+      ]
+    },
+    {
+      "owner": "A3",
+      "subsystem_id": "tracking",
+      "state": "blocked_by_project_inputs",
+      "priority": 78,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "Norfair",
+      "recommended_first_role": "first_tracking_library",
+      "selection_reason": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ],
+      "verification": [
+        "track ID stability on recorded clips",
+        "simple detector-output adapter",
+        "CPU latency per frame"
+      ],
+      "verification_commands": [
+        "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py"
+      ]
+    },
+    {
+      "owner": "A6",
+      "subsystem_id": "evaluation",
+      "state": "blocked_by_project_inputs",
+      "priority": 74,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "Polars",
+      "recommended_first_role": "first_large_eval_dataframe",
+      "selection_reason": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "verification": [
+        "observation corpus scan speed",
+        "metric aggregation ergonomics",
+        "CSV/Parquet export path"
+      ],
+      "verification_commands": [
+        "python tools/evaluate_observations.py",
+        "python tools/summarize_quality_gates.py"
+      ]
+    },
+    {
+      "owner": "A4",
+      "subsystem_id": "policy",
+      "state": "blocked_by_project_inputs",
+      "priority": 62,
+      "status": "waiting_for_project_inputs",
+      "recommended_first_tool": "py_trees",
+      "recommended_first_role": "policy_tree_orchestration",
+      "selection_reason": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+      "install_action": "satisfy_project_inputs",
+      "install_command": null,
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "verification": [
+        "rule parity with current strategy tests",
+        "debug trace readability",
+        "no hidden game-state assumptions"
+      ],
+      "verification_commands": [
+        "python -m pytest tests/test_policy_rules.py tests/test_strategy.py"
+      ]
+    },
+    {
+      "owner": "A8",
+      "subsystem_id": "event_bus",
+      "state": "deferred",
+      "priority": 38,
+      "status": "deferred",
+      "recommended_first_tool": "asyncio",
+      "recommended_first_role": "stdlib_event_loop_baseline",
+      "selection_reason": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+      "install_action": "defer",
+      "install_command": null,
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "verification": [
+        "single-process fit",
+        "message boundary clarity",
+        "no external broker dependency"
+      ],
+      "verification_commands": [
+        "python tools/check_code_quality.py --out code_quality.json",
+        "python tools/run_agent_acceptance.py --agent A8 --execute"
+      ]
+    }
+  ]
+}

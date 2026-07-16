@@ -1,0 +1,111 @@
+{
+  "format": "ocr_label_candidate_summary_v1",
+  "valid": true,
+  "candidate_file_count": 3,
+  "entries": [
+    {
+      "source": "dataset/ocr_label_candidates.json",
+      "engine": "rapidocr",
+      "preprocess_mode": "none",
+      "entry_count": 16,
+      "nonempty_count": 3,
+      "suspicious_count": 1,
+      "numeric_like_count": 2,
+      "nonempty_rate": 0.1875,
+      "suspicious_rate": 0.3333333333333333,
+      "nonempty_fields": [
+        {
+          "field": "item_4_quantity",
+          "suggested_text": "Q",
+          "confidence": 0.99991
+        },
+        {
+          "field": "item_5_quantity",
+          "suggested_text": "1",
+          "confidence": 0.99991
+        },
+        {
+          "field": "item_6_quantity",
+          "suggested_text": "9",
+          "confidence": 0.99924
+        }
+      ]
+    },
+    {
+      "source": "dataset/ocr_label_candidates_contrast.json",
+      "engine": "rapidocr",
+      "preprocess_mode": "contrast",
+      "entry_count": 16,
+      "nonempty_count": 3,
+      "suspicious_count": 1,
+      "numeric_like_count": 2,
+      "nonempty_rate": 0.1875,
+      "suspicious_rate": 0.3333333333333333,
+      "nonempty_fields": [
+        {
+          "field": "item_4_quantity",
+          "suggested_text": "Q",
+          "confidence": 0.99967
+        },
+        {
+          "field": "item_5_quantity",
+          "suggested_text": "1",
+          "confidence": 0.99993
+        },
+        {
+          "field": "item_6_quantity",
+          "suggested_text": "9",
+          "confidence": 0.99897
+        }
+      ]
+    },
+    {
+      "source": "dataset/ocr_label_candidates_threshold.json",
+      "engine": "rapidocr",
+      "preprocess_mode": "threshold",
+      "entry_count": 16,
+      "nonempty_count": 6,
+      "suspicious_count": 3,
+      "numeric_like_count": 3,
+      "nonempty_rate": 0.375,
+      "suspicious_rate": 0.5,
+      "nonempty_fields": [
+        {
+          "field": "health_value",
+          "suggested_text": "r",
+          "confidence": 0.68238
+        },
+        {
+          "field": "ability_1_cooldown",
+          "suggested_text": "::",
+          "confidence": 0.84654
+        },
+        {
+          "field": "item_4_quantity",
+          "suggested_text": "Q",
+          "confidence": 0.99991
+        },
+        {
+          "field": "item_5_quantity",
+          "suggested_text": "1",
+          "confidence": 0.99984
+        },
+        {
+          "field": "item_6_quantity",
+          "suggested_text": "9",
+          "confidence": 0.99976
+        },
+        {
+          "field": "gold",
+          "suggested_text": "1",
+          "confidence": 0.96266
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "action": "manual_review_required",
+    "mode": "threshold",
+    "reason": "OCR produced candidates, but suspicious non-numeric text is common for HUD number fields."
+  }
+}

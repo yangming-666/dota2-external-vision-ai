@@ -1,0 +1,492 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A10",
+    "name": "HUD OCR"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A10_hud_ocr.md",
+    "markdown": "# A10: HUD OCR\n\nStatus: `in_progress`\n\n## Scope\n\nHUD number ROI extraction, OCR adapter boundary, OCR sample/prediction/evaluation loop.\n\n## Owned Paths\n\n- `vision_ai/ocr.py`\n- `vision_ai/ocr_adapters/`\n- `vision_ai/hud_roi_extractor.py`\n- `vision_ai/ocr_preprocess.py`\n- `vision_ai/hud_resource_ocr.py`\n- `tools/seed_ocr_annotations.py`\n- `tools/export_ocr_label_sheet.py`\n- `tools/init_ocr_labels.py`\n- `tools/suggest_ocr_labels.py`\n- `tools/summarize_ocr_label_candidates.py`\n- `tools/export_ocr_label_review.py`\n- `tools/apply_ocr_labels.py`\n- `tools/build_ocr_samples.py`\n- `tools/export_ocr_predictions.py`\n- `tools/evaluate_ocr_samples.py`\n- `tools/summarize_ocr_technical_eval.py`\n\n## Not Responsible For\n\n- policy decisions\n- detector training\n\n## Open Source Stack\n\n- RapidOCR\n- PaddleOCR\n- Tesseract fallback\n\n## Deliverables\n\n- OCR reader protocol\n- RapidOCR lazy adapter\n- OCR annotation seeding from calibrated HUD ROI\n- OCR label sheet export\n- OCR labels CSV initialization\n- OCR label candidate suggestions\n- OCR crop preprocessing comparison\n- HUD resource OCR parser\n- OCR label candidate summary\n- OCR label review page\n- OCR manual labels application\n- ocr_samples_v1\n- ocr_predictions_v1\n- OCR eval\n- ocr_technical_eval_v1\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py`\n\n## Package Safety Boundary\n\n- screen_samples_only\n- offline_ocr_eval\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A10",
+      "name": "HUD OCR",
+      "status": "in_progress",
+      "scope": "HUD number ROI extraction, OCR adapter boundary, OCR sample/prediction/evaluation loop."
+    },
+    "owned_paths": [
+      "vision_ai/ocr.py",
+      "vision_ai/ocr_adapters/",
+      "vision_ai/hud_roi_extractor.py",
+      "vision_ai/ocr_preprocess.py",
+      "vision_ai/hud_resource_ocr.py",
+      "tools/seed_ocr_annotations.py",
+      "tools/export_ocr_label_sheet.py",
+      "tools/init_ocr_labels.py",
+      "tools/suggest_ocr_labels.py",
+      "tools/summarize_ocr_label_candidates.py",
+      "tools/export_ocr_label_review.py",
+      "tools/apply_ocr_labels.py",
+      "tools/build_ocr_samples.py",
+      "tools/export_ocr_predictions.py",
+      "tools/evaluate_ocr_samples.py",
+      "tools/summarize_ocr_technical_eval.py"
+    ],
+    "not_responsible_for": [
+      "policy decisions",
+      "detector training"
+    ],
+    "deliverables": [
+      "OCR reader protocol",
+      "RapidOCR lazy adapter",
+      "OCR annotation seeding from calibrated HUD ROI",
+      "OCR label sheet export",
+      "OCR labels CSV initialization",
+      "OCR label candidate suggestions",
+      "OCR crop preprocessing comparison",
+      "HUD resource OCR parser",
+      "OCR label candidate summary",
+      "OCR label review page",
+      "OCR manual labels application",
+      "ocr_samples_v1",
+      "ocr_predictions_v1",
+      "OCR eval",
+      "ocr_technical_eval_v1"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py"
+    ],
+    "package_safety_boundary": [
+      "screen_samples_only",
+      "offline_ocr_eval"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "hud_ocr",
+        "owner": "A10",
+        "name": "HUD OCR",
+        "status": "rapidocr_lazy_adapter",
+        "primary_tools": [
+          "RapidOCR",
+          "PaddleOCR"
+        ],
+        "fallback_tools": [
+          "Tesseract for fixed high-contrast numeric ROIs"
+        ],
+        "integration_boundary": "vision_ai/ocr_adapters expose OCRReader.read and tools evaluate OCR samples offline.",
+        "project_code_responsibility": "HUD ROI extraction, preprocessing, numeric post-processing, confidence thresholds.",
+        "do_not_build": [
+          "custom OCR engine",
+          "whole-screen OCR strategy"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#4-OCR",
+          "docs/HUD_OCR_PLAN_zh_CN.md"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "hud_ocr",
+        "owner": "A10",
+        "name": "HUD OCR",
+        "phase": "adapter_boundary",
+        "install_after_project_inputs": false,
+        "license_review": "verified_permissive",
+        "risk_level": "low",
+        "state": "blocked_by_project_inputs",
+        "recommended": [
+          {
+            "tool": "RapidOCR",
+            "kind": "python_module",
+            "module": "rapidocr",
+            "available": true,
+            "constraints": {
+              "numpy": ">=2"
+            },
+            "version": "3.9.1"
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "PaddleOCR",
+            "kind": "python_module",
+            "module": "paddleocr",
+            "available": false
+          },
+          {
+            "tool": "Tesseract for fixed high-contrast numeric ROIs",
+            "kind": "python_module",
+            "module": "pytesseract",
+            "available": false
+          }
+        ],
+        "blocked_until": [
+          "ocr_annotations_v1 labels for current HUD scale"
+        ],
+        "missing_python_modules": [
+          "paddleocr",
+          "pytesseract"
+        ],
+        "unmapped_tools": []
+      }
+    ],
+    "dependency_state_counts": {
+      "blocked_by_project_inputs": 1
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "hud_ocr",
+        "owner": "A10",
+        "state": "blocked_by_project_inputs",
+        "license_review": "verified_permissive",
+        "risk_level": "low",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [
+          "paddleocr",
+          "pytesseract"
+        ],
+        "blocked_until": [
+          "ocr_annotations_v1 labels for current HUD scale"
+        ],
+        "action": "satisfy_project_inputs",
+        "command": null,
+        "reason": "Project inputs or quality gates must be completed before dependency adoption."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "satisfy_project_inputs": 1
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "hud_ocr",
+        "owner": "A10",
+        "name": "HUD OCR",
+        "state": "blocked_by_project_inputs",
+        "phase": "adapter_boundary",
+        "risk_level": "low",
+        "blocked_until": [
+          "ocr_annotations_v1 labels for current HUD scale"
+        ],
+        "selected_tool": "RapidOCR",
+        "selected_score": 90,
+        "selected_status": "wait_for_project_inputs",
+        "candidates": [
+          {
+            "tool": "RapidOCR",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "rapidocr",
+            "available": true,
+            "role": "primary_ocr_engine",
+            "why": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+            "verification": [
+              "OCR sample exact-match rate",
+              "per-frame latency on cropped HUD ROIs",
+              "confidence calibration on health/mana digits"
+            ],
+            "scores": {
+              "technical_fit": 95,
+              "availability": 100,
+              "project_timing": 65,
+              "risk_fit": 90,
+              "source_fit": 100
+            },
+            "final_score": 90,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "PaddleOCR",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "python_module",
+            "module": "paddleocr",
+            "available": false,
+            "role": "ocr_fallback_or_comparison",
+            "why": "Strong OCR baseline, but heavier to install and less attractive as the first local technical-validation dependency.",
+            "verification": [
+              "same OCR sample sheet as RapidOCR",
+              "install/runtime footprint",
+              "numeric ROI false positives"
+            ],
+            "scores": {
+              "technical_fit": 70,
+              "availability": 35,
+              "project_timing": 65,
+              "risk_fit": 90,
+              "source_fit": 40
+            },
+            "final_score": 62,
+            "recommendation_status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Tesseract for fixed high-contrast numeric ROIs",
+            "source": "fallback",
+            "source_index": 1,
+            "kind": "python_module",
+            "module": "pytesseract",
+            "available": false,
+            "role": "simple_fixed_roi_fallback",
+            "why": "Useful for fixed high-contrast digits, but less flexible for Dota HUD variance and should remain a fallback benchmark.",
+            "verification": [
+              "fixed ROI digit accuracy",
+              "preprocessing sensitivity",
+              "failure cases on glow/combat overlays"
+            ],
+            "scores": {
+              "technical_fit": 55,
+              "availability": 35,
+              "project_timing": 65,
+              "risk_fit": 90,
+              "source_fit": 40
+            },
+            "final_score": 57,
+            "recommendation_status": "wait_for_project_inputs"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "hud_ocr",
+        "owner": "A10",
+        "selected_tool": "RapidOCR",
+        "selected_role": "primary_ocr_engine",
+        "selected_score": 90,
+        "runner_up_score": 62,
+        "score_margin": 28,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+        "adoption_gate": {
+          "status": "wait_for_project_inputs",
+          "ready_to_use": false,
+          "required_before_runtime": [
+            "ocr_annotations_v1 labels for current HUD scale"
+          ]
+        },
+        "verification": [
+          "OCR sample exact-match rate",
+          "per-frame latency on cropped HUD ROIs",
+          "confidence calibration on health/mana digits"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "PaddleOCR",
+            "score": 62,
+            "role": "ocr_fallback_or_comparison",
+            "status": "wait_for_project_inputs"
+          },
+          {
+            "tool": "Tesseract for fixed high-contrast numeric ROIs",
+            "score": 57,
+            "role": "simple_fixed_roi_fallback",
+            "status": "wait_for_project_inputs"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria",
+          "project inputs expose accuracy or latency limits"
+        ]
+      }
+    ],
+    "agent_execution_units": [],
+    "pipeline_steps": [
+      {
+        "id": "seed_ocr_annotations",
+        "owner": "A10",
+        "description": "Seed OCR annotation draft from calibrated HUD ROIs and a screenshot.",
+        "status": "done",
+        "inputs": [
+          "config.local.json",
+          "calibration_screenshot.png"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "ocr_annotations.json"
+        ],
+        "command": "python tools/seed_ocr_annotations.py --config config.local.json --image calibration_screenshot.png --out ocr_annotations.json"
+      },
+      {
+        "id": "export_ocr_label_sheet",
+        "owner": "A10",
+        "description": "Export cropped HUD OCR ROIs and an HTML label sheet for manual transcription.",
+        "status": "done",
+        "inputs": [
+          "ocr_annotations.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "dataset/ocr_label_sheet/manifest.json"
+        ],
+        "command": "python tools/export_ocr_label_sheet.py --annotations ocr_annotations.json --out dataset/ocr_label_sheet"
+      },
+      {
+        "id": "apply_ocr_labels",
+        "owner": "A10",
+        "description": "Apply manual OCR labels from CSV/TSV into ocr_annotations.json.",
+        "status": "done",
+        "inputs": [
+          "ocr_annotations.json",
+          "ocr_labels.csv"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "ocr_annotations.json"
+        ],
+        "command": "python tools/apply_ocr_labels.py --annotations ocr_annotations.json --labels ocr_labels.csv --out ocr_annotations.json"
+      },
+      {
+        "id": "build_ocr_samples",
+        "owner": "A10",
+        "description": "Build OCR regression samples from manual annotations.",
+        "status": "done",
+        "inputs": [
+          "ocr_annotations.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "dataset/ocr_samples.json"
+        ],
+        "command": "python tools/build_ocr_samples.py --annotations ocr_annotations.json --out dataset/ocr_samples.json"
+      },
+      {
+        "id": "export_ocr_predictions",
+        "owner": "A10",
+        "description": "Run OCR adapter and export ocr_predictions_v1.",
+        "status": "done",
+        "inputs": [
+          "dataset/ocr_samples.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "dataset/ocr_predictions.json"
+        ],
+        "command": "python tools/export_ocr_predictions.py --samples dataset/ocr_samples.json --engine rapidocr --out dataset/ocr_predictions.json --allow-missing-engine"
+      },
+      {
+        "id": "evaluate_ocr_samples",
+        "owner": "A10",
+        "description": "Evaluate OCR predictions against visible samples.",
+        "status": "done",
+        "inputs": [
+          "dataset/ocr_samples.json",
+          "dataset/ocr_predictions.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "dataset/ocr_eval.json"
+        ],
+        "command": "python tools/evaluate_ocr_samples.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --out dataset/ocr_eval.json"
+      },
+      {
+        "id": "summarize_ocr_technical_eval",
+        "owner": "A10",
+        "description": "Summarize RapidOCR technical fit and next action.",
+        "status": "done",
+        "inputs": [
+          "dataset/ocr_samples.json",
+          "dataset/ocr_predictions.json",
+          "dataset/ocr_eval.json"
+        ],
+        "optional_inputs": [],
+        "missing_inputs": [],
+        "outputs": [
+          "docs/ocr_technical_eval.json"
+        ],
+        "command": "python tools/summarize_ocr_technical_eval.py --samples dataset/ocr_samples.json --predictions dataset/ocr_predictions.json --eval dataset/ocr_eval.json --out docs/ocr_technical_eval.json"
+      }
+    ],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A10",
+    "name": "HUD OCR",
+    "package_status": "in_progress",
+    "dispatch_status": "pipeline_done",
+    "briefing_path": "docs/agent_briefings/A10_briefing.json",
+    "pipeline_counts": {
+      "done": 7,
+      "ready": 0,
+      "blocked": 0
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "hud_ocr",
+      "owner": "A10",
+      "phase": "adapter_boundary",
+      "recommended_tools": [
+        "RapidOCR"
+      ],
+      "fallback_tools": [
+        "PaddleOCR",
+        "Tesseract for fixed high-contrast numeric ROIs"
+      ],
+      "license_review": "verified_permissive",
+      "risk_level": "low",
+      "rationale": "Use OCR engines through OCRReader adapters; this project only owns ROI extraction, preprocessing, and evaluation.",
+      "evidence_urls": [
+        "https://github.com/rapidai/rapidocr",
+        "https://github.com/PaddlePaddle/PaddleOCR"
+      ],
+      "blocked_until": [
+        "ocr_annotations_v1 labels for current HUD scale"
+      ]
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

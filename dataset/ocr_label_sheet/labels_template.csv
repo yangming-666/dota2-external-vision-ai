@@ -1,0 +1,17 @@
+id,field,expected_text,visible
+000000_hero_level,hero_level,,true
+000001_health_value,health_value,,true
+000002_mana_value,mana_value,,true
+000003_ability_1_cooldown,ability_1_cooldown,,true
+000004_ability_2_cooldown,ability_2_cooldown,,true
+000005_ability_3_cooldown,ability_3_cooldown,,true
+000006_ability_4_cooldown,ability_4_cooldown,,true
+000007_ability_5_cooldown,ability_5_cooldown,,true
+000008_ability_6_cooldown,ability_6_cooldown,,true
+000009_item_1_quantity,item_1_quantity,,true
+000010_item_2_quantity,item_2_quantity,,true
+000011_item_3_quantity,item_3_quantity,,true
+000012_item_4_quantity,item_4_quantity,,true
+000013_item_5_quantity,item_5_quantity,,true
+000014_item_6_quantity,item_6_quantity,,true
+000015_gold,gold,,true

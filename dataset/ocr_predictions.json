@@ -1,0 +1,26 @@
+{
+  "format": "ocr_predictions_v1",
+  "engine": "rapidocr",
+  "status": "completed",
+  "valid": true,
+  "sample_count": 16,
+  "prediction_count": 2,
+  "predictions": [
+    {
+      "id": "000001_health_value",
+      "field": "health_value",
+      "text": "468／692",
+      "confidence": 0.99664,
+      "source": "rapidocr",
+      "result_count": 1
+    },
+    {
+      "id": "000002_mana_value",
+      "field": "mana_value",
+      "text": "2461471",
+      "confidence": 0.82447,
+      "source": "rapidocr",
+      "result_count": 1
+    }
+  ]
+}

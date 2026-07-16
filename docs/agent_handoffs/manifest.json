@@ -1,0 +1,122 @@
+{
+  "format": "agent_handoffs_manifest_v1",
+  "source_task_cards": "docs/agent_tasks/manifest.json",
+  "source_briefings": "docs/agent_briefings/manifest.json",
+  "source_dispatch": "docs/agent_dispatch.json",
+  "source_dependency_decisions": "dependency_decisions.json",
+  "output_dir": "docs/agent_handoffs",
+  "handoff_count": 10,
+  "handoffs": [
+    {
+      "id": "A1",
+      "name": "Capture/HUD",
+      "path": "docs/agent_handoffs/A1_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_hud_layout.py tests/test_config.py tests/test_screen_capture.py tests/test_window_utils.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A10",
+      "name": "HUD OCR",
+      "path": "docs/agent_handoffs/A10_handoff.json",
+      "dispatch_status": "pipeline_done",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_ocr_adapters.py tests/test_hud_roi_extractor.py tests/test_ocr_preprocess.py tests/test_hud_resource_ocr.py tests/test_seed_ocr_annotations.py tests/test_export_ocr_label_sheet.py tests/test_init_ocr_labels.py tests/test_suggest_ocr_labels.py tests/test_summarize_ocr_label_candidates.py tests/test_export_ocr_label_review.py tests/test_apply_ocr_labels.py tests/test_build_ocr_samples.py tests/test_export_ocr_predictions.py tests/test_evaluate_ocr_samples.py tests/test_summarize_ocr_technical_eval.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Dataset/Annotation",
+      "path": "docs/agent_handoffs/A2_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_record_observations.py tests/test_export_cvat_frames.py tests/test_build_detection_dataset.py tests/test_validate_detection_dataset.py tests/test_summarize_detection_annotation_plan.py tests/test_export_coco_detection.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Detection/Tracking",
+      "path": "docs/agent_handoffs/A3_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_detection_tracking.py tests/test_detector_adapters.py tests/test_export_detection_predictions.py tests/test_summarize_detection_technical_eval.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A4",
+      "name": "Policy",
+      "path": "docs/agent_handoffs/A4_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_policy_rules.py tests/test_strategy.py tests/test_policy_tree.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A5",
+      "name": "Input/Safety",
+      "path": "docs/agent_handoffs/A5_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_actions.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A6",
+      "name": "Evaluation/QA",
+      "path": "docs/agent_handoffs/A6_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_evaluate_observations.py tests/test_evaluation_tables.py tests/test_replay_policy.py tests/test_evaluate_detection_predictions.py tests/test_export_detection_overlays.py tests/test_summarize_quality_gates.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A7",
+      "name": "Research Librarian",
+      "path": "docs/agent_handoffs/A7_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python tools/validate_open_source_stack.py --input open_source_stack.json",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    },
+    {
+      "id": "A8",
+      "name": "Pipeline/Infra",
+      "path": "docs/agent_handoffs/A8_handoff.json",
+      "dispatch_status": "ready",
+      "recommended_next_action": {
+        "kind": "pipeline_step",
+        "id": "check_recording_readiness",
+        "command": "python tools/run_live_readiness.py --config config.local.json --window-out dota2_window_ensure.json --window-diagnostics live_window_diagnostics.json --window-timeout 120 --window-poll-interval 2 --stable-window-checks 2 --launch-window --readiness recording_readiness.json --history recording_readiness_history.jsonl --debug-dir readiness_debug --suggested config.suggested.json --suggestion-summary config_suggestion.json --backup config.local.json.bak --apply-summary config_apply_summary.json --auto-configure-out readiness_auto_configure.json --timeout 0 --poll-interval 2 --record-seconds 300 --record-fps 1 --max-reconfigurations 1 --execute-recording --out live_readiness_run.json",
+        "reason": "Wait for Dota 2 HUD readiness, auto-apply safe config suggestions, then record observations."
+      }
+    },
+    {
+      "id": "A9",
+      "name": "State Fusion",
+      "path": "docs/agent_handoffs/A9_handoff.json",
+      "dispatch_status": "waiting",
+      "recommended_next_action": {
+        "kind": "acceptance",
+        "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+        "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+      }
+    }
+  ]
+}

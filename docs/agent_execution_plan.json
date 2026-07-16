@@ -1,0 +1,292 @@
+{
+  "format": "agent_execution_plan_v1",
+  "valid": true,
+  "source_formats": {
+    "project_input_plan": "project_input_plan_v1",
+    "architecture_execution_map": "architecture_execution_map_v1",
+    "agent_dispatch": "agent_dispatch_board_v1"
+  },
+  "input_count": 6,
+  "wave_count": 6,
+  "current_ready_agents": [
+    "A8"
+  ],
+  "next_wave": {
+    "wave": 1,
+    "input_count": 1,
+    "live_required_count": 1,
+    "manual_required_count": 0,
+    "agent_lanes": [
+      {
+        "agent_id": "A8",
+        "inputs": [
+          "recording_readiness"
+        ]
+      }
+    ],
+    "units": [
+      {
+        "wave": 1,
+        "priority": 1,
+        "input_id": "recording_readiness",
+        "title": "Dota 2 window and HUD readiness",
+        "owner": "A8",
+        "affected_agents": [
+          "A2",
+          "A8"
+        ],
+        "affected_subsystems": [
+          "pipeline_infra"
+        ],
+        "live_required": true,
+        "manual_required": false,
+        "depends_on": [],
+        "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json",
+        "missing_inputs": [
+          "recording_readiness.json:ready"
+        ]
+      }
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "input_count": 1,
+      "live_required_count": 1,
+      "manual_required_count": 0,
+      "agent_lanes": [
+        {
+          "agent_id": "A8",
+          "inputs": [
+            "recording_readiness"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 1,
+          "priority": 1,
+          "input_id": "recording_readiness",
+          "title": "Dota 2 window and HUD readiness",
+          "owner": "A8",
+          "affected_agents": [
+            "A2",
+            "A8"
+          ],
+          "affected_subsystems": [
+            "pipeline_infra"
+          ],
+          "live_required": true,
+          "manual_required": false,
+          "depends_on": [],
+          "first_command": "python tools/refresh_live_status.py --config config.local.json --out live_status_refresh.json",
+          "missing_inputs": [
+            "recording_readiness.json:ready"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "input_count": 1,
+      "live_required_count": 1,
+      "manual_required_count": 0,
+      "agent_lanes": [
+        {
+          "agent_id": "A2",
+          "inputs": [
+            "observations"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 2,
+          "priority": 2,
+          "input_id": "observations",
+          "title": "Read-only observation corpus",
+          "owner": "A2",
+          "affected_agents": [
+            "A2",
+            "A6"
+          ],
+          "affected_subsystems": [
+            "annotation_dataset"
+          ],
+          "live_required": true,
+          "manual_required": false,
+          "depends_on": [
+            "recording_readiness"
+          ],
+          "first_command": "python record_observations.py --config config.local.json --out observations --seconds 300 --fps 1",
+          "missing_inputs": [
+            "observations/observations.jsonl"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "input_count": 1,
+      "live_required_count": 0,
+      "manual_required_count": 0,
+      "agent_lanes": [
+        {
+          "agent_id": "A2",
+          "inputs": [
+            "cvat_frames"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 3,
+          "priority": 4,
+          "input_id": "cvat_frames",
+          "title": "CVAT frame export",
+          "owner": "A2",
+          "affected_agents": [
+            "A2"
+          ],
+          "affected_subsystems": [
+            "annotation_dataset"
+          ],
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "observations"
+          ],
+          "first_command": "python tools/export_cvat_frames.py --input observations --out dataset/cvat_frames --every 5",
+          "missing_inputs": [
+            "dataset/cvat_frames/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "input_count": 1,
+      "live_required_count": 0,
+      "manual_required_count": 1,
+      "agent_lanes": [
+        {
+          "agent_id": "A2",
+          "inputs": [
+            "detection_manifest"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 4,
+          "priority": 3,
+          "input_id": "detection_manifest",
+          "title": "Detection manifest",
+          "owner": "A2",
+          "affected_agents": [
+            "A2",
+            "A3",
+            "A6"
+          ],
+          "affected_subsystems": [
+            "annotation_dataset"
+          ],
+          "live_required": false,
+          "manual_required": true,
+          "depends_on": [
+            "cvat_frames"
+          ],
+          "first_command": "python tools/build_detection_dataset.py --frames-manifest dataset/cvat_frames/manifest.json --out dataset/detection_manifest.json",
+          "missing_inputs": [
+            "dataset/detection_manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "input_count": 1,
+      "live_required_count": 0,
+      "manual_required_count": 0,
+      "agent_lanes": [
+        {
+          "agent_id": "A3",
+          "inputs": [
+            "detection_predictions"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 5,
+          "priority": 5,
+          "input_id": "detection_predictions",
+          "title": "Detection prediction stream",
+          "owner": "A3",
+          "affected_agents": [
+            "A3",
+            "A6"
+          ],
+          "affected_subsystems": [
+            "tracking",
+            "world_detection"
+          ],
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "detection_manifest"
+          ],
+          "first_command": "python tools/export_detection_predictions.py --manifest dataset/detection_manifest.json --engine rfdetr --out dataset/detection_predictions.json --allow-missing-engine",
+          "missing_inputs": [
+            "dataset/detection_predictions.json"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "input_count": 1,
+      "live_required_count": 0,
+      "manual_required_count": 0,
+      "agent_lanes": [
+        {
+          "agent_id": "A6",
+          "inputs": [
+            "quality_gates"
+          ]
+        }
+      ],
+      "units": [
+        {
+          "wave": 6,
+          "priority": 6,
+          "input_id": "quality_gates",
+          "title": "Offline quality gate inputs",
+          "owner": "A6",
+          "affected_agents": [
+            "A3",
+            "A6"
+          ],
+          "affected_subsystems": [
+            "evaluation"
+          ],
+          "live_required": false,
+          "manual_required": false,
+          "depends_on": [
+            "observations",
+            "detection_manifest",
+            "detection_predictions",
+            "ocr_samples"
+          ],
+          "first_command": "python tools/summarize_quality_gates.py --dataset-validation dataset/validation_summary.json --observation-summary observations/summary.json --policy-replay observations/policy_replay.json --detection-eval dataset/detection_eval.json --ocr-eval dataset/ocr_eval.json --out quality_gates.json",
+          "missing_inputs": [
+            "dataset/detection_eval.json",
+            "dataset/validation_summary.json",
+            "observations/summary.json",
+            "observations/policy_replay.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

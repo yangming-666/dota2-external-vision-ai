@@ -1,0 +1,194 @@
+{
+  "format": "ocr_label_candidates_v1",
+  "engine": "rapidocr",
+  "status": "completed",
+  "valid": true,
+  "source_sheet": "dataset/ocr_label_sheet/manifest.json",
+  "csv_out": "ocr_labels.candidates.contrast.csv",
+  "preprocess": {
+    "mode": "contrast",
+    "scale": 3,
+    "threshold": 180,
+    "preprocessed_dir": "dataset/ocr_label_sheet/preprocessed_contrast"
+  },
+  "entry_count": 16,
+  "candidate_count": 16,
+  "candidates": [
+    {
+      "id": "000000_hero_level",
+      "field": "hero_level",
+      "crop": "dataset/ocr_label_sheet/crops/000_hero_level.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/000_hero_level.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000001_health_value",
+      "field": "health_value",
+      "crop": "dataset/ocr_label_sheet/crops/001_health_value.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/001_health_value.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000002_mana_value",
+      "field": "mana_value",
+      "crop": "dataset/ocr_label_sheet/crops/002_mana_value.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/002_mana_value.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000003_ability_1_cooldown",
+      "field": "ability_1_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/003_ability_1_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/003_ability_1_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000004_ability_2_cooldown",
+      "field": "ability_2_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/004_ability_2_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/004_ability_2_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000005_ability_3_cooldown",
+      "field": "ability_3_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/005_ability_3_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/005_ability_3_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000006_ability_4_cooldown",
+      "field": "ability_4_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/006_ability_4_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/006_ability_4_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000007_ability_5_cooldown",
+      "field": "ability_5_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/007_ability_5_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/007_ability_5_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000008_ability_6_cooldown",
+      "field": "ability_6_cooldown",
+      "crop": "dataset/ocr_label_sheet/crops/008_ability_6_cooldown.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/008_ability_6_cooldown.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000009_item_1_quantity",
+      "field": "item_1_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/009_item_1_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/009_item_1_quantity.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000010_item_2_quantity",
+      "field": "item_2_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/010_item_2_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/010_item_2_quantity.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000011_item_3_quantity",
+      "field": "item_3_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/011_item_3_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/011_item_3_quantity.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    },
+    {
+      "id": "000012_item_4_quantity",
+      "field": "item_4_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/012_item_4_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/012_item_4_quantity.png",
+      "visible": true,
+      "suggested_text": "Q",
+      "confidence": 0.99967,
+      "source": "rapidocr",
+      "result_count": 1
+    },
+    {
+      "id": "000013_item_5_quantity",
+      "field": "item_5_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/013_item_5_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/013_item_5_quantity.png",
+      "visible": true,
+      "suggested_text": "1",
+      "confidence": 0.99993,
+      "source": "rapidocr",
+      "result_count": 2
+    },
+    {
+      "id": "000014_item_6_quantity",
+      "field": "item_6_quantity",
+      "crop": "dataset/ocr_label_sheet/crops/014_item_6_quantity.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/014_item_6_quantity.png",
+      "visible": true,
+      "suggested_text": "9",
+      "confidence": 0.99897,
+      "source": "rapidocr",
+      "result_count": 1
+    },
+    {
+      "id": "000015_gold",
+      "field": "gold",
+      "crop": "dataset/ocr_label_sheet/crops/015_gold.png",
+      "preprocessed_crop": "dataset/ocr_label_sheet/preprocessed_contrast/015_gold.png",
+      "visible": true,
+      "suggested_text": "",
+      "confidence": 0.0,
+      "source": "rapidocr",
+      "result_count": 0
+    }
+  ]
+}

@@ -1,0 +1,1320 @@
+{
+  "format": "tool_selection_scorecard_v1",
+  "valid": true,
+  "source_dependency_matrix": "generated",
+  "subsystem_count": 12,
+  "entries": [
+    {
+      "subsystem_id": "capture",
+      "owner": "A1",
+      "name": "Window and screen capture",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "medium",
+      "blocked_until": [],
+      "selected_tool": "mss",
+      "selected_score": 88,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "mss",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "mss",
+          "available": true,
+          "role": "primary_window_capture_backend",
+          "why": "Best first capture backend because it is lightweight, already available, and keeps multi-monitor screenshots behind the ScreenCapture adapter.",
+          "verification": [
+            "Dota window crop correctness",
+            "multi-monitor selection",
+            "missing-window fallback"
+          ],
+          "scores": {
+            "technical_fit": 78,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 88,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pillow ImageGrab",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "PIL",
+          "available": true,
+          "role": "capture_fallback_backend",
+          "why": "Useful fallback capture path through Pillow, but mss remains the preferred backend for local screen capture throughput.",
+          "verification": [
+            "capture parity with mss",
+            "Windows availability",
+            "ROI crop compatibility"
+          ],
+          "scores": {
+            "technical_fit": 66,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 84,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "DXcam",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "dxcam",
+          "available": true,
+          "role": "capture_performance_candidate",
+          "why": "Good follow-up capture backend if mss/Pillow latency becomes the bottleneck on Windows multi-monitor capture.",
+          "verification": [
+            "Dota window crop latency",
+            "multi-monitor correctness",
+            "fallback behavior when the game window is missing"
+          ],
+          "scores": {
+            "technical_fit": 64,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 74,
+          "recommendation_status": "fallback_candidate"
+        },
+        {
+          "tool": "windows-capture",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "windows_capture",
+          "available": false,
+          "role": "capture_backend_later",
+          "why": "Windows-native capture candidate, best evaluated only after the existing mss baseline has measured latency limits.",
+          "verification": [
+            "window selection API fit",
+            "frame latency",
+            "adapter complexity"
+          ],
+          "scores": {
+            "technical_fit": 60,
+            "availability": 35,
+            "project_timing": 100,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 63,
+          "recommendation_status": "install_or_adapter_eval"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "hud_ocr",
+      "owner": "A10",
+      "name": "HUD OCR",
+      "state": "blocked_by_project_inputs",
+      "phase": "adapter_boundary",
+      "risk_level": "low",
+      "blocked_until": [
+        "ocr_annotations_v1 labels for current HUD scale"
+      ],
+      "selected_tool": "RapidOCR",
+      "selected_score": 90,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "RapidOCR",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "rapidocr",
+          "available": true,
+          "role": "primary_ocr_engine",
+          "why": "Best first OCR candidate for HUD numerals because the adapter is already lazy-loaded and the dependency footprint is lighter than full training-oriented OCR stacks.",
+          "verification": [
+            "OCR sample exact-match rate",
+            "per-frame latency on cropped HUD ROIs",
+            "confidence calibration on health/mana digits"
+          ],
+          "scores": {
+            "technical_fit": 95,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 90,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "PaddleOCR",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "paddleocr",
+          "available": false,
+          "role": "ocr_fallback_or_comparison",
+          "why": "Strong OCR baseline, but heavier to install and less attractive as the first local technical-validation dependency.",
+          "verification": [
+            "same OCR sample sheet as RapidOCR",
+            "install/runtime footprint",
+            "numeric ROI false positives"
+          ],
+          "scores": {
+            "technical_fit": 70,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Tesseract for fixed high-contrast numeric ROIs",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "pytesseract",
+          "available": false,
+          "role": "simple_fixed_roi_fallback",
+          "why": "Useful for fixed high-contrast digits, but less flexible for Dota HUD variance and should remain a fallback benchmark.",
+          "verification": [
+            "fixed ROI digit accuracy",
+            "preprocessing sensitivity",
+            "failure cases on glow/combat overlays"
+          ],
+          "scores": {
+            "technical_fit": 55,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 57,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "annotation_dataset",
+      "owner": "A2",
+      "name": "Annotation and dataset conversion",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "CVAT",
+      "selected_score": 92,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "CVAT",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "external_service_or_format",
+          "module": null,
+          "available": null,
+          "role": "primary_annotation_platform",
+          "why": "Best first annotation tool because it is a mature open-source platform and avoids building a custom labeling UI.",
+          "verification": [
+            "frame export compatibility",
+            "box label workflow",
+            "COCO/detection manifest round trip"
+          ],
+          "scores": {
+            "technical_fit": 88,
+            "availability": 85,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 92,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "COCO",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "external_service_or_format",
+          "module": null,
+          "available": null,
+          "role": "primary_detection_dataset_format",
+          "why": "Best interchange format for detection labels because it is widely supported by detector frameworks and dataset tools.",
+          "verification": [
+            "COCO export validation",
+            "class mapping stability",
+            "bbox coordinate round trip"
+          ],
+          "scores": {
+            "technical_fit": 82,
+            "availability": 85,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 90,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Roboflow supervision",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "supervision",
+          "available": true,
+          "role": "dataset_utility_candidate",
+          "why": "Useful for dataset and overlay utilities, but not needed while CVAT/COCO export remains enough.",
+          "verification": [
+            "COCO utility value",
+            "overlay/debug helpers",
+            "dependency footprint"
+          ],
+          "scores": {
+            "technical_fit": 62,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 76,
+          "recommendation_status": "fallback_candidate"
+        },
+        {
+          "tool": "Label Studio",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "external_service_or_format",
+          "module": null,
+          "available": null,
+          "role": "annotation_platform_fallback",
+          "why": "Mature open-source annotation fallback, but CVAT remains a better first fit for detection boxes and COCO-oriented workflows.",
+          "verification": [
+            "bbox labeling workflow",
+            "COCO export parity",
+            "local setup overhead"
+          ],
+          "scores": {
+            "technical_fit": 60,
+            "availability": 85,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 73,
+          "recommendation_status": "fallback_candidate"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "tracking",
+      "owner": "A3",
+      "name": "Multi-object tracking",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "risk_level": "medium",
+      "blocked_until": [
+        "stable detection_predictions_v1 stream"
+      ],
+      "selected_tool": "Norfair",
+      "selected_score": 84,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "Norfair",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "norfair",
+          "available": true,
+          "role": "first_tracking_library",
+          "why": "Best first tracking dependency because it is lightweight and easy to put behind the existing track protocol.",
+          "verification": [
+            "track ID stability on recorded clips",
+            "simple detector-output adapter",
+            "CPU latency per frame"
+          ],
+          "scores": {
+            "technical_fit": 88,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 84,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "ByteTrack",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "role": "mot_algorithm_reference",
+          "why": "Strong MOT algorithm reference, but current project should adopt it after detector prediction streams are stable.",
+          "verification": [
+            "ID switch rate",
+            "adapter complexity",
+            "confidence threshold behavior"
+          ],
+          "scores": {
+            "technical_fit": 80,
+            "availability": 45,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 73,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Roboflow supervision trackers",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "supervision",
+          "available": true,
+          "role": "tracking_utility_fallback",
+          "why": "Convenient utilities for datasets and tracking experiments, but not the first core tracking dependency.",
+          "verification": [
+            "tracker API fit",
+            "overlay/debug utility value",
+            "extra dependency footprint"
+          ],
+          "scores": {
+            "technical_fit": 68,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 68,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "world_detection",
+      "owner": "A3",
+      "name": "World object detection",
+      "state": "blocked_by_project_inputs",
+      "phase": "adapter_boundary",
+      "risk_level": "medium",
+      "blocked_until": [
+        "labeled detection_manifest_v1 samples",
+        "offline detection evaluation baseline"
+      ],
+      "selected_tool": "RF-DETR",
+      "selected_score": 76,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "RF-DETR",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "rfdetr",
+          "available": false,
+          "role": "modern_detector_candidate",
+          "why": "Best first detector experiment when dataset samples exist because it represents a modern detector family without tying the main loop to one framework.",
+          "verification": [
+            "offline mAP on Dota labels",
+            "small-sample fine-tuning path",
+            "adapter-only inference export"
+          ],
+          "scores": {
+            "technical_fit": 92,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 76,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "YOLOX",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "yolox",
+          "available": false,
+          "role": "fast_realtime_detector_candidate",
+          "why": "Good realtime detector candidate for screen observations and a useful speed baseline for local hardware tests.",
+          "verification": [
+            "offline mAP/latency tradeoff",
+            "Windows setup complexity",
+            "prediction export compatibility"
+          ],
+          "scores": {
+            "technical_fit": 82,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 63,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "MMDetection",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "mmdet",
+          "available": false,
+          "role": "broad_detector_framework",
+          "why": "Mature detector framework with many models, but heavier than a focused adapter experiment and better as the comparison framework.",
+          "verification": [
+            "training config reproducibility",
+            "model zoo fit for Dota classes",
+            "adapter isolation from main loop"
+          ],
+          "scores": {
+            "technical_fit": 78,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Ultralytics YOLO",
+          "source": "fallback",
+          "source_index": 2,
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "role": "detector_speed_baseline",
+          "why": "Strong practical detector baseline for latency comparisons, but keep it as a comparison path behind the detector adapter.",
+          "verification": [
+            "offline mAP/latency baseline",
+            "adapter output parity",
+            "Windows install path"
+          ],
+          "scores": {
+            "technical_fit": 74,
+            "availability": 45,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "policy",
+      "owner": "A4",
+      "name": "Policy and decision logic",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "risk_level": "low",
+      "blocked_until": [
+        "stable GameState confidence fields"
+      ],
+      "selected_tool": "py_trees",
+      "selected_score": 82,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "py_trees",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "py_trees",
+          "available": true,
+          "role": "policy_tree_orchestration",
+          "why": "Useful as a thin selector around the current visible-state rules without rewriting policy logic.",
+          "verification": [
+            "rule parity with current strategy tests",
+            "debug trace readability",
+            "no hidden game-state assumptions"
+          ],
+          "scores": {
+            "technical_fit": 72,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 82,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pure Python rule functions",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "policy_rule_baseline",
+          "why": "Best transparent fallback for Dota-visible-state decisions; py_trees can orchestrate these rules without hiding assumptions.",
+          "verification": [
+            "rule trace readability",
+            "unit-test coverage",
+            "no hidden game-state inputs"
+          ],
+          "scores": {
+            "technical_fit": 64,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 79,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "rule-engine for configurable predicates",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "rule_engine",
+          "available": false,
+          "role": "configurable_policy_fallback",
+          "why": "Only useful if designers need editable predicates; pure Python rules are simpler for the current technical validation.",
+          "verification": [
+            "predicate expressiveness",
+            "error messages",
+            "testability of rule configs"
+          ],
+          "scores": {
+            "technical_fit": 58,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 58,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "input_safety",
+      "owner": "A5",
+      "name": "Native input and safety gating",
+      "state": "blocked_by_project_inputs",
+      "phase": "integrated",
+      "risk_level": "high",
+      "blocked_until": [
+        "offline quality gates pass",
+        "manual local-practice-only approval"
+      ],
+      "selected_tool": "dry-run backend",
+      "selected_score": 83,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "dry-run backend",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "default_input_safety_backend",
+          "why": "Best default input backend because it exercises the action queue and safety gates without sending native input.",
+          "verification": [
+            "dry-run remains default",
+            "rate limit behavior",
+            "high-risk action rejection"
+          ],
+          "scores": {
+            "technical_fit": 96,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 40,
+            "source_fit": 100
+          },
+          "final_score": 83,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "Windows SendInput",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "gated_local_input_api",
+          "why": "Native Windows input API for isolated local hardware tests only after offline quality gates and explicit local-practice approval.",
+          "verification": [
+            "dry-run fallback",
+            "manual approval gate",
+            "rate-limited action execution"
+          ],
+          "scores": {
+            "technical_fit": 78,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 40,
+            "source_fit": 100
+          },
+          "final_score": 76,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pyserial HID bridge only for isolated hardware tests",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "serial",
+          "available": true,
+          "role": "isolated_hid_fallback",
+          "why": "Keep as a fallback for separate hardware-loop experiments; it should not be part of the default software path.",
+          "verification": [
+            "separate hardware test profile",
+            "manual approval gate",
+            "no network match automation"
+          ],
+          "scores": {
+            "technical_fit": 45,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 40,
+            "source_fit": 40
+          },
+          "final_score": 56,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "evaluation",
+      "owner": "A6",
+      "name": "Offline evaluation and experiment analysis",
+      "state": "blocked_by_project_inputs",
+      "phase": "candidate",
+      "risk_level": "medium",
+      "blocked_until": [
+        "non-trivial observations.jsonl corpus"
+      ],
+      "selected_tool": "Polars",
+      "selected_score": 83,
+      "selected_status": "wait_for_project_inputs",
+      "candidates": [
+        {
+          "tool": "Polars",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "polars",
+          "available": true,
+          "role": "first_large_eval_dataframe",
+          "why": "Best first analytics upgrade after JSON summaries because it gives fast local dataframe processing without requiring a service.",
+          "verification": [
+            "observation corpus scan speed",
+            "metric aggregation ergonomics",
+            "CSV/Parquet export path"
+          ],
+          "scores": {
+            "technical_fit": 84,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 83,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "DuckDB",
+          "source": "recommended",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "duckdb",
+          "available": true,
+          "role": "queryable_eval_store",
+          "why": "Good local SQL engine for larger observation corpora, best paired after Polars or when ad-hoc queries dominate.",
+          "verification": [
+            "SQL metric queries",
+            "joining observations/predictions",
+            "portable local files"
+          ],
+          "scores": {
+            "technical_fit": 78,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 81,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "pytest",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "role": "test_quality_gate",
+          "why": "Established local quality gate for agent acceptance and regression checks; not a runtime AI component.",
+          "verification": [
+            "acceptance command coverage",
+            "fast local failure signal",
+            "fixture clarity"
+          ],
+          "scores": {
+            "technical_fit": 70,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 78,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "plain JSON summaries for early prototype",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "early_metrics_artifact_format",
+          "why": "Good first artifact format for small local evaluation outputs before Polars/DuckDB volume justifies richer querying.",
+          "verification": [
+            "schema version fields",
+            "human-readable summaries",
+            "conversion path to tabular reports"
+          ],
+          "scores": {
+            "technical_fit": 56,
+            "availability": 100,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 64,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "future Rerun",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "rerun",
+          "available": false,
+          "role": "visual_debug_timeline",
+          "why": "Useful for visual debugging after predictions and OCR samples exist; not required for the first metrics loop.",
+          "verification": [
+            "timeline debugging value",
+            "image/box overlay workflow",
+            "storage footprint"
+          ],
+          "scores": {
+            "technical_fit": 66,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 58,
+          "recommendation_status": "wait_for_project_inputs"
+        },
+        {
+          "tool": "future MLflow",
+          "source": "fallback",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "mlflow",
+          "available": false,
+          "role": "experiment_tracking_later",
+          "why": "Useful after repeated model experiments exist, but too heavy before the dataset/evaluation loop has volume.",
+          "verification": [
+            "run metadata schema",
+            "artifact storage path",
+            "model comparison reports"
+          ],
+          "scores": {
+            "technical_fit": 52,
+            "availability": 35,
+            "project_timing": 65,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 53,
+          "recommendation_status": "wait_for_project_inputs"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "research_governance",
+      "owner": "A7",
+      "name": "Open-source research and dependency governance",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "official documentation",
+      "selected_score": 94,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "official documentation",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "primary_research_evidence_source",
+          "why": "Best first research source because dependency claims should be anchored to upstream documentation before secondary commentary.",
+          "verification": [
+            "source URL traceability",
+            "decision rationale coverage",
+            "version or release context"
+          ],
+          "scores": {
+            "technical_fit": 86,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 94,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "official repositories",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "primary_source_code_evidence",
+          "why": "Best code-level evidence source for dependency capability, activity, and integration boundaries.",
+          "verification": [
+            "repository link present",
+            "adapter/API fit evidence",
+            "maintenance signal"
+          ],
+          "scores": {
+            "technical_fit": 84,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 93,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "ADR",
+          "source": "recommended",
+          "source_index": 2,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "architecture_decision_record",
+          "why": "Best local record format for preserving why a tool was selected, deferred, or rejected.",
+          "verification": [
+            "decision context",
+            "consequence section",
+            "linked implementation boundary"
+          ],
+          "scores": {
+            "technical_fit": 76,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 90,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "release notes",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "external_service_or_format",
+          "module": null,
+          "available": null,
+          "role": "release_context_fallback",
+          "why": "Useful follow-up source for recent changes, but not the primary evidence base for adoption decisions.",
+          "verification": [
+            "change relevance",
+            "version impact",
+            "migration risk"
+          ],
+          "scores": {
+            "technical_fit": 58,
+            "availability": 85,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 73,
+          "recommendation_status": "fallback_candidate"
+        },
+        {
+          "tool": "license files",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "external_service_or_format",
+          "module": null,
+          "available": null,
+          "role": "license_evidence_fallback",
+          "why": "Useful for license review context, while technical adoption should remain driven by fit and boundary evidence.",
+          "verification": [
+            "license file link",
+            "package metadata consistency",
+            "review note"
+          ],
+          "scores": {
+            "technical_fit": 55,
+            "availability": 85,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 72,
+          "recommendation_status": "fallback_candidate"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "event_bus",
+      "owner": "A8",
+      "name": "Event bus and workflow orchestration",
+      "state": "deferred",
+      "phase": "defer",
+      "risk_level": "medium",
+      "blocked_until": [
+        "measured need for async decoupling"
+      ],
+      "selected_tool": "asyncio",
+      "selected_score": 68,
+      "selected_status": "defer",
+      "candidates": [
+        {
+          "tool": "asyncio",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "stdlib_event_loop_baseline",
+          "why": "Best default orchestration baseline because it is stdlib, local, and does not force a service split before measured need.",
+          "verification": [
+            "single-process fit",
+            "message boundary clarity",
+            "no external broker dependency"
+          ],
+          "scores": {
+            "technical_fit": 68,
+            "availability": 100,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 100
+          },
+          "final_score": 68,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "NATS JetStream",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "nats",
+          "available": false,
+          "role": "event_bus_later",
+          "why": "Service bus candidate for later decoupling; keep the current prototype single-process until measured pressure appears.",
+          "verification": [
+            "topic schema fit",
+            "replay semantics",
+            "operational overhead"
+          ],
+          "scores": {
+            "technical_fit": 50,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 43,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "Redis Streams",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "redis",
+          "available": false,
+          "role": "event_bus_later",
+          "why": "Useful if Redis is already operationally acceptable, but not the first choice for a local single-process prototype.",
+          "verification": [
+            "stream replay fit",
+            "local setup overhead",
+            "message schema ergonomics"
+          ],
+          "scores": {
+            "technical_fit": 46,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 42,
+          "recommendation_status": "defer"
+        },
+        {
+          "tool": "Prefect",
+          "source": "fallback",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "prefect",
+          "available": false,
+          "role": "workflow_orchestration_later",
+          "why": "Workflow orchestration is premature until offline datasets and recurring experiment jobs are established.",
+          "verification": [
+            "scheduled evaluation need",
+            "artifact tracking fit",
+            "CLI complexity"
+          ],
+          "scores": {
+            "technical_fit": 42,
+            "availability": 35,
+            "project_timing": 20,
+            "risk_fit": 70,
+            "source_fit": 40
+          },
+          "final_score": 40,
+          "recommendation_status": "defer"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "pipeline_infra",
+      "owner": "A8",
+      "name": "Config, logging, and pipeline infrastructure",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "ruff",
+      "selected_score": 95,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "ruff",
+          "source": "recommended",
+          "source_index": 2,
+          "kind": "python_module",
+          "module": "ruff",
+          "available": true,
+          "role": "dev_quality_gate",
+          "why": "Best immediate infrastructure dependency because it is fast, local, and improves multi-agent code quality without runtime coupling.",
+          "verification": [
+            "repo lint command",
+            "format/check speed",
+            "CI or acceptance integration"
+          ],
+          "scores": {
+            "technical_fit": 90,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 95,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "pytest",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "pytest",
+          "available": true,
+          "role": "test_quality_gate",
+          "why": "Established local quality gate for agent acceptance and regression checks; not a runtime AI component.",
+          "verification": [
+            "acceptance command coverage",
+            "fast local failure signal",
+            "fixture clarity"
+          ],
+          "scores": {
+            "technical_fit": 70,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 88,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "pydantic",
+          "available": true,
+          "role": "config_validation_candidate",
+          "why": "Useful validation option if config and artifact schemas outgrow dataclasses, but not needed as the first infrastructure choice.",
+          "verification": [
+            "schema error clarity",
+            "serialization compatibility",
+            "runtime dependency footprint"
+          ],
+          "scores": {
+            "technical_fit": 68,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 87,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "structlog later for richer logging",
+          "source": "fallback",
+          "source_index": 1,
+          "kind": "python_module",
+          "module": "structlog",
+          "available": false,
+          "role": "structured_logging_later",
+          "why": "Useful if JSONL events outgrow the current event helper, but not needed for the immediate pipeline.",
+          "verification": [
+            "event schema compatibility",
+            "log volume",
+            "debug readability"
+          ],
+          "scores": {
+            "technical_fit": 54,
+            "availability": 35,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 64,
+          "recommendation_status": "install_or_adapter_eval"
+        },
+        {
+          "tool": "Hydra later for experiment matrices",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "python_module",
+          "module": "hydra",
+          "available": false,
+          "role": "experiment_config_later",
+          "why": "Defer until experiment matrices are real; current typed config is simpler and already works.",
+          "verification": [
+            "config sweep need",
+            "interaction with AppConfig",
+            "CLI complexity"
+          ],
+          "scores": {
+            "technical_fit": 48,
+            "availability": 35,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "install_or_adapter_eval"
+        }
+      ]
+    },
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "name": "Observation state fusion",
+      "state": "ready",
+      "phase": "integrated",
+      "risk_level": "low",
+      "blocked_until": [],
+      "selected_tool": "Python dataclasses",
+      "selected_score": 92,
+      "selected_status": "adopt_or_keep",
+      "candidates": [
+        {
+          "tool": "Python dataclasses",
+          "source": "recommended",
+          "source_index": 0,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "state_schema_baseline",
+          "why": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+          "verification": [
+            "GameState serialization",
+            "confidence field preservation",
+            "policy replay compatibility"
+          ],
+          "scores": {
+            "technical_fit": 82,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 92,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "typed JSON schemas",
+          "source": "recommended",
+          "source_index": 1,
+          "kind": "internal_or_stdlib",
+          "module": null,
+          "available": true,
+          "role": "state_contract_format",
+          "why": "Good contract layer for persisted observations and evaluation artifacts without forcing runtime model dependencies.",
+          "verification": [
+            "artifact version fields",
+            "schema drift detection",
+            "round-trip compatibility"
+          ],
+          "scores": {
+            "technical_fit": 74,
+            "availability": 100,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 100
+          },
+          "final_score": 89,
+          "recommendation_status": "adopt_or_keep"
+        },
+        {
+          "tool": "Pydantic models if schema enforcement grows",
+          "source": "fallback",
+          "source_index": 0,
+          "kind": "unmapped",
+          "module": null,
+          "available": null,
+          "role": "schema_validation_later",
+          "why": "Only adopt in state fusion if dataclasses and typed JSON schemas stop being enough.",
+          "verification": [
+            "schema drift frequency",
+            "runtime validation need",
+            "serialization compatibility"
+          ],
+          "scores": {
+            "technical_fit": 45,
+            "availability": 45,
+            "project_timing": 100,
+            "risk_fit": 90,
+            "source_fit": 40
+          },
+          "final_score": 62,
+          "recommendation_status": "fallback_candidate"
+        }
+      ]
+    }
+  ]
+}

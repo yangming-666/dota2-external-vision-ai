@@ -1,0 +1,332 @@
+{
+  "format": "agent_handoff_v1",
+  "agent": {
+    "id": "A9",
+    "name": "State Fusion"
+  },
+  "task_card": {
+    "path": "docs/agent_tasks/A9_state_fusion.md",
+    "markdown": "# A9: State Fusion\n\nStatus: `in_progress`\n\n## Scope\n\nFuse HUD, detection, and tracking into strategy-facing GameState.\n\n## Owned Paths\n\n- `vision_ai/state_fusion.py`\n- `vision_ai/types.py`\n\n## Not Responsible For\n\n- detector training\n- input backends\n\n## Open Source Stack\n\n- Python dataclasses\n- typed JSON schemas\n- Pydantic models if schema enforcement grows\n\n## Deliverables\n\n- state_fusion_v1\n- FusionMetadata\n- tracks/detections to visible enemies\n\n## Acceptance Commands\n\n- `python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py`\n\n## Package Safety Boundary\n\n- confidence_preserving\n- no_game_api_assumptions\n\n## Global Safety Boundary\n\n- no_process_memory_read\n- no_packet_or_realtime_game_data\n- no_dll_injection\n- no_hooks\n- no_anti_cheat_bypass\n- no_network_match_automation\n- dry_run_by_default\n\n## Handoff Rules\n\n- Work only inside owned paths unless the main agent explicitly expands scope.\n- Keep outputs verifiable with the acceptance commands above.\n- Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.\n- Prefer existing open-source stack boundaries over inventing new frameworks.\n"
+  },
+  "briefing": {
+    "format": "agent_briefing_v1",
+    "agent": {
+      "id": "A9",
+      "name": "State Fusion",
+      "status": "in_progress",
+      "scope": "Fuse HUD, detection, and tracking into strategy-facing GameState."
+    },
+    "owned_paths": [
+      "vision_ai/state_fusion.py",
+      "vision_ai/types.py"
+    ],
+    "not_responsible_for": [
+      "detector training",
+      "input backends"
+    ],
+    "deliverables": [
+      "state_fusion_v1",
+      "FusionMetadata",
+      "tracks/detections to visible enemies"
+    ],
+    "acceptance_commands": [
+      "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py"
+    ],
+    "package_safety_boundary": [
+      "confidence_preserving",
+      "no_game_api_assumptions"
+    ],
+    "global_safety_boundary": [
+      "no_process_memory_read",
+      "no_packet_or_realtime_game_data",
+      "no_dll_injection",
+      "no_hooks",
+      "no_anti_cheat_bypass",
+      "no_network_match_automation",
+      "dry_run_by_default"
+    ],
+    "open_source_subsystems": [
+      {
+        "id": "state_fusion",
+        "owner": "A9",
+        "name": "Observation state fusion",
+        "status": "protocol_baseline",
+        "primary_tools": [
+          "Python dataclasses",
+          "typed JSON schemas"
+        ],
+        "fallback_tools": [
+          "Pydantic models if schema enforcement grows"
+        ],
+        "integration_boundary": "vision_ai/state_fusion.py converts HUD OCR, detections, and tracks into GameState.",
+        "project_code_responsibility": "Preserve confidence, timestamps, stale-data flags, and strategy-facing fields.",
+        "do_not_build": [
+          "hidden game-state readers",
+          "memory-based entity synchronization"
+        ],
+        "references": [
+          "OPEN_SOURCE_STACK_zh_CN.md#11-状态融合"
+        ]
+      }
+    ],
+    "dependency_capabilities": [
+      {
+        "subsystem_id": "state_fusion",
+        "owner": "A9",
+        "name": "Observation state fusion",
+        "phase": "integrated",
+        "install_after_project_inputs": false,
+        "license_review": "stdlib_or_internal",
+        "risk_level": "low",
+        "state": "ready",
+        "recommended": [
+          {
+            "tool": "Python dataclasses",
+            "kind": "internal_or_stdlib",
+            "available": true
+          },
+          {
+            "tool": "typed JSON schemas",
+            "kind": "internal_or_stdlib",
+            "available": true
+          }
+        ],
+        "fallback": [
+          {
+            "tool": "Pydantic models if schema enforcement grows",
+            "kind": "unmapped",
+            "available": null
+          }
+        ],
+        "blocked_until": [],
+        "missing_python_modules": [],
+        "unmapped_tools": [
+          "Pydantic models if schema enforcement grows"
+        ]
+      }
+    ],
+    "dependency_state_counts": {
+      "ready": 1
+    },
+    "dependency_install_actions": [
+      {
+        "subsystem_id": "state_fusion",
+        "owner": "A9",
+        "state": "ready",
+        "license_review": "stdlib_or_internal",
+        "risk_level": "low",
+        "recommended_missing_python_modules": [],
+        "missing_python_modules": [],
+        "blocked_until": [],
+        "action": "none",
+        "command": null,
+        "reason": "No install action is required."
+      }
+    ],
+    "dependency_install_action_counts": {
+      "none": 1
+    },
+    "tool_selection_scorecards": [
+      {
+        "subsystem_id": "state_fusion",
+        "owner": "A9",
+        "name": "Observation state fusion",
+        "state": "ready",
+        "phase": "integrated",
+        "risk_level": "low",
+        "blocked_until": [],
+        "selected_tool": "Python dataclasses",
+        "selected_score": 92,
+        "selected_status": "adopt_or_keep",
+        "candidates": [
+          {
+            "tool": "Python dataclasses",
+            "source": "recommended",
+            "source_index": 0,
+            "kind": "internal_or_stdlib",
+            "module": null,
+            "available": true,
+            "role": "state_schema_baseline",
+            "why": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+            "verification": [
+              "GameState serialization",
+              "confidence field preservation",
+              "policy replay compatibility"
+            ],
+            "scores": {
+              "technical_fit": 82,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 100
+            },
+            "final_score": 92,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "typed JSON schemas",
+            "source": "recommended",
+            "source_index": 1,
+            "kind": "internal_or_stdlib",
+            "module": null,
+            "available": true,
+            "role": "state_contract_format",
+            "why": "Good contract layer for persisted observations and evaluation artifacts without forcing runtime model dependencies.",
+            "verification": [
+              "artifact version fields",
+              "schema drift detection",
+              "round-trip compatibility"
+            ],
+            "scores": {
+              "technical_fit": 74,
+              "availability": 100,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 100
+            },
+            "final_score": 89,
+            "recommendation_status": "adopt_or_keep"
+          },
+          {
+            "tool": "Pydantic models if schema enforcement grows",
+            "source": "fallback",
+            "source_index": 0,
+            "kind": "unmapped",
+            "module": null,
+            "available": null,
+            "role": "schema_validation_later",
+            "why": "Only adopt in state fusion if dataclasses and typed JSON schemas stop being enough.",
+            "verification": [
+              "schema drift frequency",
+              "runtime validation need",
+              "serialization compatibility"
+            ],
+            "scores": {
+              "technical_fit": 45,
+              "availability": 45,
+              "project_timing": 100,
+              "risk_fit": 90,
+              "source_fit": 40
+            },
+            "final_score": 62,
+            "recommendation_status": "fallback_candidate"
+          }
+        ]
+      }
+    ],
+    "tool_selection_decisions": [
+      {
+        "subsystem_id": "state_fusion",
+        "owner": "A9",
+        "selected_tool": "Python dataclasses",
+        "selected_role": "state_schema_baseline",
+        "selected_score": 92,
+        "runner_up_score": 89,
+        "score_margin": 3,
+        "decision_basis": [
+          "technical_fit",
+          "availability",
+          "project_timing",
+          "risk_fit",
+          "source_fit"
+        ],
+        "license_influence": "none_advisory_only",
+        "why_selected": "Best first state-fusion schema because it is stdlib, typed enough for the current GameState, and avoids premature runtime model complexity.",
+        "adoption_gate": {
+          "status": "adopt_or_keep",
+          "ready_to_use": true,
+          "required_before_runtime": []
+        },
+        "verification": [
+          "GameState serialization",
+          "confidence field preservation",
+          "policy replay compatibility"
+        ],
+        "top_alternatives": [
+          {
+            "tool": "typed JSON schemas",
+            "score": 89,
+            "role": "state_contract_format",
+            "status": "adopt_or_keep"
+          },
+          {
+            "tool": "Pydantic models if schema enforcement grows",
+            "score": 62,
+            "role": "schema_validation_later",
+            "status": "fallback_candidate"
+          }
+        ],
+        "fallback_triggers": [
+          "selected tool fails verification criteria"
+        ]
+      }
+    ],
+    "agent_execution_units": [],
+    "pipeline_steps": [],
+    "handoff_rules": [
+      "Work only inside owned paths unless the main agent expands scope.",
+      "Prefer listed open-source tools and thin adapters over new frameworks.",
+      "Preserve dry-run defaults and confidence gates.",
+      "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+      "Run this agent's acceptance command before handoff."
+    ]
+  },
+  "dispatch": {
+    "id": "A9",
+    "name": "State Fusion",
+    "package_status": "in_progress",
+    "dispatch_status": "waiting",
+    "briefing_path": "docs/agent_briefings/A9_briefing.json",
+    "pipeline_counts": {
+      "done": 0,
+      "ready": 0,
+      "blocked": 0
+    },
+    "ready_pipeline_steps": [],
+    "acceptance": {
+      "command_count": 1,
+      "safe_command_count": 1,
+      "commands": [
+        {
+          "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+          "safe_to_execute": true,
+          "status": "planned"
+        }
+      ]
+    }
+  },
+  "dependency_decisions": [
+    {
+      "subsystem_id": "state_fusion",
+      "owner": "A9",
+      "phase": "integrated",
+      "recommended_tools": [
+        "Python dataclasses",
+        "typed JSON schemas"
+      ],
+      "fallback_tools": [
+        "Pydantic models if schema enforcement grows"
+      ],
+      "license_review": "stdlib_or_internal",
+      "risk_level": "low",
+      "rationale": "Use lightweight typed structures until schema complexity requires runtime validation.",
+      "evidence_urls": [
+        "https://docs.python.org/3/library/dataclasses.html",
+        "https://docs.pydantic.dev/"
+      ],
+      "blocked_until": []
+    }
+  ],
+  "recommended_next_action": {
+    "kind": "acceptance",
+    "command": "python -m pytest tests/test_state_fusion.py tests/test_replay_policy.py",
+    "reason": "No ready pipeline step; run acceptance before handoff or code changes."
+  },
+  "handoff_checklist": [
+    "Read task_card.markdown and briefing before editing.",
+    "Stay within owned_paths unless scope is explicitly expanded.",
+    "Use recommended open-source tools through thin adapters.",
+    "Do not add memory reads, hooks, injection, anti-cheat bypass, or network match automation.",
+    "Run acceptance commands before returning work."
+  ]
+}

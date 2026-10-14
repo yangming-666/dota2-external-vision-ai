@@ -82,3 +82,9 @@ This prototype does not read Dota 2 process memory, inject DLLs, hook the game, 
 Strategy research for this prototype references the GPL-licensed [Ranked Matchmaking AI](https://github.com/adamqqqplay/dota2ai) project. This standalone repository does not include its Lua source files.
 
 Review the dependency and dataset licensing records before redistributing trained models or third-party assets.
+
+## Development and project status
+
+See [project status](PROJECT_STATUS.md) for unfinished acceptance work and [contribution guidelines](CONTRIBUTING.md) for changes. Run offline tests with `python -m pytest -q` after installing the documented development dependencies.
+
+No repository-wide open-source license has been selected for the original code. Third-party software, models and datasets retain their own terms.

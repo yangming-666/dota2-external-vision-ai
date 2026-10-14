@@ -45,7 +45,8 @@
 ## 安装
 
 ```powershell
-cd "D:\DOTA2 AI\external_vision_ai"
+git clone https://github.com/yangming-666/dota2-external-vision-ai.git
+cd dota2-external-vision-ai
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
